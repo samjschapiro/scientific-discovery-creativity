@@ -1,0 +1,27 @@
+output_dir: data/shaky_foundations/framework_figure_v1
+loadings_path: data/shaky_foundations/factors_v3/loadings.csv
+
+# Stage -> factor column in loadings.csv, and colour (dataviz reference palette, categorical slots 1-3).
+stages:
+  - {name: Variation, factor: F2, color: "#257de0", gloss: "unusual combinations of ideas"}
+  - {name: Selection, factor: F1, color: "#f47230", gloss: "the field converges on those ideas"}
+  - {name: Retention, factor: F3, color: "#00b894", gloss: "later work builds on the paper"}
+
+# Grid cells: (what is measured, when). Each metric is placed by its strongest loading in factors_v3.
+rows: ["Paper content", "Citations"]
+cols: ["At publication", "After publication"]
+cells:
+  - {row: 0, col: 0, metrics: [dsi, novel_pair_frac]}
+  - {row: 0, col: 1, metrics: [novel_pair_adoption, emergence, prescience]}
+  - {row: 1, col: 1, metrics: [log_citers5, fang_f, cd, fang_g]}
+  - {row: 1, col: 0, metrics: [], empty_text: "No creativity signal.\nOnly reference counts,\nwhich measure embeddedness."}
+metric_labels:
+  dsi: "Divergent semantic integration"
+  novel_pair_frac: "New concept pairs"
+  novel_pair_adoption: "New pairs later adopted"
+  emergence: "Emergence"
+  prescience: "Prescience"
+  log_citers5: "Citations"
+  fang_f: "Foundation share"
+  cd: "Disruption (CD index)"
+  fang_g: "Generalization share"

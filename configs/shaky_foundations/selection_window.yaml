@@ -1,0 +1,12 @@
+output_dir: data/shaky_foundations/selection_window_v1
+measures_path: data/shaky_foundations/measures_v4/measures.parquet
+extra_measures_paths: [data/shaky_foundations/prescience_v2/prescience.parquet]   # 5-year forward measures
+tenyear_path: data/shaky_foundations/prescience_10y_v1/prescience.parquet          # 10-year forward measures
+long_window_years: 10
+factors_dir: data/shaky_foundations/factors_v6
+selection_factor: F1
+forward_measures: [prescience, novel_pair_adoption, emergence]
+max_year: 2015          # 10-year window t+1..t+10 complete through 2025
+landmarks_config: configs/shaky_foundations/taxonomy_figures_v4.yaml
+notable_pct: 0.01       # top 1% of 2025 citations within year (as factor_case_studies)
+hi: 0.67                # "high on selection"

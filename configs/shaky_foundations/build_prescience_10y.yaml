@@ -1,0 +1,14 @@
+output_dir: data/shaky_foundations/prescience_10y_v1
+
+lacuna_dir: data/lacuna-recombination-2026-11-06-v2
+lacuna_package: lacuna-recombination-2026-11-06-v2
+measures_path: data/shaky_foundations/measures_v3/measures.parquet   # the 1990-2019 pool (same papers as measures_v4)
+# 10-year selection window: does a longer window change selection for pre-2010 papers (delayed uptake)?
+
+layer: f20000        # frozen at 2014: no hindsight in the concept boundaries
+future_years: 10     # future window t+1 .. t+10: complete for papers up to 2015 (2025 is the last full year)
+recent_years: 3      # emergence baseline: concept share in t-2 .. t (as the 5-year version)
+adoption_min: 3      # a new pair is "adopted" if >= this many papers use it in the future window
+eps: 1.0e-5          # floor on concept shares in the emergence log-ratio
+debug_sample_size: 3000
+seed: 0

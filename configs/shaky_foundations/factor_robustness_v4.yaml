@@ -1,0 +1,29 @@
+output_dir: data/shaky_foundations/factor_robustness_v4
+measures_path: data/shaky_foundations/measures_v4/measures.parquet
+extra_measures_paths: [data/shaky_foundations/prescience_v2/prescience.parquet]
+baseline_loadings: data/shaky_foundations/factors_v6/loadings.csv   # the published result; re-run must match it
+landmarks_config: configs/shaky_foundations/taxonomy_figures_v4.yaml   # landmark titles + labels
+measures: [cd_nok, fang_f, fang_g, dsi, novel_pair_frac, prescience, novel_pair_adoption, emergence, log_citers5, log_refs]
+factor_names: {F1: Selection, F2: Variation, F3: Dispersal, F4: Consolidation}
+k: 4
+bootstrap_n: 200
+seed: 0
+
+# Venue -> subfield, for the subfield split. Unlisted venues go to "other venues" (journals across the sciences,
+# arXiv, AAAI/IJCAI, ...).
+subfields:
+  computer vision: [cvpr, cvpr2019, iccv, eccv, "workshops @ cvpr", "workshops @ iccv", wacv, bmvc,
+                    "ieee trans. pattern anal. mach. intell.", "ieee trans. image process.", "int. j. comput. vis.",
+                    "pattern recognit."]
+  nlp and speech: [acl, emnlp, naacl, eacl, coling, conll, "semeval @ naacl", "trans. assoc. comput. linguistics",
+                   interspeech, icassp]
+  machine learning: [neurips, icml, iclr, aistats, uai, colt, "j. mach. learn. res.", "mach. learn."]
+
+# Measure swaps: alternative operationalisations of the same construct.
+swaps:
+  dsi -> pm_distance: {dsi: pm_distance}
+  new pairs -> pair PMI p10: {novel_pair_frac: pmi_p10}
+  CD-nok -> standard CD: {cd_nok: cd}
+
+# Sample splits by publication year (inclusive).
+year_splits: [[1990, 1999], [2000, 2009], [2010, 2014], [2015, 2019]]

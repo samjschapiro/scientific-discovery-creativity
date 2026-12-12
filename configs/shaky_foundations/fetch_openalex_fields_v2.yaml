@@ -1,0 +1,8 @@
+output_dir: data/shaky_foundations/openalex_fields_v2
+measures_path: data/shaky_foundations/measures_v4/measures.parquet
+extra_measures_paths: [data/shaky_foundations/prescience_v2/prescience.parquet]
+# The factors_v6 sample (1990-2019). Starts from a copy of the openalex_fields_v1 cache, so only new papers are fetched.
+measures: [cd_nok, fang_f, fang_g, dsi, novel_pair_frac, prescience, novel_pair_adoption, emergence, log_citers5, log_refs]
+batch_size: 100      # OpenAlex OR-filter maximum; one request per batch ($0.0001 each without a key)
+seed: 0              # random fetch order, so a budget stop leaves a random subset
+sleep_s: 0.15

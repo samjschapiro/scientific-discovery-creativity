@@ -7,7 +7,7 @@ the random sample.
 
 Measures:
     ours      cd (+ n_i, n_j, n_k), dsi, pm_distance, novel_pair_frac, pmi_p10, pmi_median
-    external  fang_f/e/g (+ fang_c5), kedrick_class, kedrick_cd (for validating our cd)
+    external  fang_f/e/g (+ fang_c5, fang_id, fang_alt), kedrick_class, kedrick_cd (for validating our cd)
 
 Outputs to output_dir: config.yaml, measures.parquet, summary.txt
 
@@ -25,12 +25,13 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 from src.shaky_foundations.atom_measures import embedding_measures, pair_novelty
 from src.shaky_foundations.data import open_lacuna
 from src.shaky_foundations.disruption import build_edges, compute_cd
-from src.shaky_foundations.external import create_external_views
+from src.shaky_foundations.external import create_external_views, create_fang_matches
 from src.utils import init_directory, load_config
 
 REQUIRED = ["output_dir", "lacuna_dir", "lacuna_package", "year_min", "year_max", "sample_size",
             "debug_sample_size", "seed", "include_all_gap_openers", "cd_window_years", "vector_layer",
-            "novelty_layer", "fang_efg_path", "kedrick_labels_path", "kedrick_cd_path"]
+            "novelty_layer", "fang_efg_path", "kedrick_labels_path", "kedrick_cd_path", "fang_match_all_ids",
+            "fang_alt_min_share"]
 
 
 def validate_config(config: dict) -> None:
@@ -93,6 +94,13 @@ def main():
     select_focal(con, config, n)
     print(con.sql("SELECT count(*) AS focal, sum(in_random_sample::INT) AS random FROM focal").fetchall())
 
+    if config["fang_match_all_ids"]:   # v4: Fang & Evans record under any of the paper's OpenAlex ids
+        create_fang_matches(con, config["fang_alt_min_share"])
+    else:                              # v1-v3: only the id Lacuna chose
+        con.execute("""CREATE OR REPLACE TEMP TABLE fang_pid AS
+                       SELECT f.pid, fa.openalex_id AS fang_id, false AS fang_alt, fa.fang_c5, fa.fang_f, fa.fang_e, fa.fang_g
+                       FROM focal f JOIN fang fa USING (openalex_id)""")
+
     timed("edges", build_edges, con)
     timed("cd", compute_cd, con, config["cd_window_years"])
     timed("pair novelty", pair_novelty, con, config["novelty_layer"], config["year_max"])
@@ -106,14 +114,14 @@ def main():
                cd.n_i, cd.n_j, cd.n_k, cd.cd,
                emb.n_atoms_used, emb.n_unique_concepts, emb.dsi, emb.pm_distance,
                nv.n_pairs, nv.novel_pair_frac, nv.pmi_p10, nv.pmi_median,
-               fa.fang_c5, fa.fang_f, fa.fang_e, fa.fang_g,
+               fa.fang_c5, fa.fang_f, fa.fang_e, fa.fang_g, fa.fang_id, fa.fang_alt,
                k.kedrick_class, k.kedrick_conflict, kc.kedrick_cd
         FROM focal f
         JOIN papers p USING (pid)
         LEFT JOIN cd USING (pid)
         LEFT JOIN emb USING (pid)
         LEFT JOIN novelty nv USING (pid)
-        LEFT JOIN fang fa ON fa.openalex_id = f.openalex_id
+        LEFT JOIN fang_pid fa USING (pid)
         LEFT JOIN kedrick k ON k.openalex_id = f.openalex_id
         LEFT JOIN kedrick_cd kc ON kc.openalex_id = f.openalex_id
         ORDER BY f.pid

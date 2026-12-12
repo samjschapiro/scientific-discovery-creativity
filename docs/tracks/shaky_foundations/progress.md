@@ -766,3 +766,117 @@ N >= 5); covers 458/500 foundations at N >= 5 vs 190 at N >= 20. Raw top share i
   **No relation to fixer premium:** 78 limitations with >= 5 critics, rho 0.04 [-0.17, 0.23], permutation p 0.71
   (tau 0.78: 0.08, p 0.48); terciles -2.3 / +0.4 / -1.1. The foundation-level hint (Section 4 of the report) does
   not survive measuring the right quantity; it likely reflected foundation type (crowded general-purpose tools).
+
+## 2026-12-09: gap filling (Luo & Evans hole fillers) vs the four factors (`hole_fillers_v1`)
+
+Jerry Luo shared persistent-homology hole-filler labels for OpenAlex CS, 2010–2019. They were copied from Midway3 to `data/shaky_foundations/cs_hole_fillers_raw/` (checksums verified). A hole is a gap between concept clusters (H0) or a loop (H1) in that year's CS concept-embedding space. A paper fills a hole if its OpenAlex concepts include the hole's closing concepts.
+
+The sample is factor-sample papers with OpenAlex field = CS, 2010–19: 62,879. Of these, 23.0% fill an H0 hole and 1.5% fill an H1 hole. Papers absent from Jerry's files are counted as non-fillers. This assumes they are in his CS corpus; his corpus list was not shared.
+
+- **Hole filling is nearly independent of all four factors.** Within-year Spearman |r| ≤ 0.07 with every factor and measure.
+- **The largest link is negative, with variation.** H0 filling falls from 26.6% in the bottom variation decile to 18.8% in the top; H1 falls from 2.3% to 1.0%. New concept pairs give r = −0.07. Papers that fill holes in OpenAlex concept space use less unusual combinations of our text-derived concepts. Selection's top decile fills H0 slightly more (25.8% vs 24%).
+- **H0 size forms a fifth, weak factor.** Added as an 11th measure, parallel analysis keeps 5 factors (fifth eigenvalue 1.02 vs a threshold of 1.01). The fifth factor is hole size plus references (−0.84, −0.52). The four published factors are unchanged (congruence ≥ 0.99).
+- **H1 adds nothing.** Parallel analysis keeps 4 factors, H1's communality in the 4-factor solution is 0.03, and a forced fifth factor is H1 alone.
+- **Reading:** gap filling measures something none of the ten metrics capture. It is not a form of variation. It is partly a function of how many concepts and references a paper has.
+- **Caveats:** OpenAlex concepts are not our atoms. Filling depends on how many OpenAlex concepts a paper is tagged with, which this analysis does not control for. The 2019 fill rate drops (16.6% vs about 24–27% earlier).
+
+Figure: `hole_fillers_v1_deciles`. Run with `bash scripts/shaky_foundations/hole_fillers.sh`.
+
+## 2026-12-09: do divergent and convergent recombination form separate factors? (`convergence_v1`, `divergent_convergent_v1`)
+
+Prompted by an analogy: hole filling is to the Remote Associates Test (convergent) as surprising combinations are to the Divergent Association Task (divergent).
+
+- **New measure (`build_convergence`).** On the same frozen concept layer as new pairs, each paper's new pairs are graded by how much the two concepts' earlier co-occurrence neighbourhoods overlapped, relative to chance.
+  - Each year's new pairs are split at that year's median: high overlap is "expected" (convergent: closing a gap the network implied), low overlap is "remote" (divergent: a jump between unconnected regions).
+  - The two shares add up exactly to the new-pair share (checked).
+  - A binary "shares any neighbour" flag is useless: after 2008, more than 90% of new pairs share at least one neighbour.
+- **Factors (14 measures, all papers).** Parallel analysis keeps 6, and the four published factors recur (congruence 0.93–1.00).
+  - **Divergent recombination stays inside variation:** semantic spread 0.91, problem–method distance 0.90, remote new pairs 0.42, closeness of new pairs −0.64.
+  - **Convergence forms its own factor:** expected new pairs +0.88, remote new pairs −0.70, closeness of new pairs +0.44, prescience +0.36.
+  - **Atypicality is a sixth factor:** low-PMI tail 0.90, prescience −0.41.
+  - **Convergence and variation are opposed:** promax φ = −0.45 (−0.53 in CS). Part of this is built in, because expected and remote share one total.
+- **Convergent new pairs are the ones that catch on.** Spearman correlation with prescience: expected +0.21, remote −0.43; with overlap strength (lift) +0.46.
+- **CS 2010–19 with Luo & Evans hole filling (16 measures).**
+  - Parallel analysis keeps 6. Hole filling (H0 0.78, H1 0.75) is its own factor, with φ ≈ 0 with everything, including our convergence factor (0.01).
+  - So the two "convergent" measures do not agree: OpenAlex-concept holes and our structural gap-closing are unrelated.
+
+Figure: `divergent_convergent_v1_loadings`. Run with `bash scripts/shaky_foundations/build_convergence.sh` and then `divergent_convergent.sh`.
+
+## 2026-12-09: the taxonomy with established metrics only (`established_only_v1`)
+
+This drops our own two measures (new pairs later adopted, emergence) and refits on all 121,823 papers.
+
+- **Established core (8 measures).**
+  - Parallel analysis keeps **3** factors: variation (new pairs 0.80, semantic spread 0.77), dispersal (CD 0.82, generalization 0.88) and consolidation (foundation 0.80, citations 0.83). Each matches its published factor (congruence ≥ 0.94).
+  - Prescience loads **−0.68 on variation**: with only established metrics, "later taken up" is the opposite pole of "novel at publication", not its own stage.
+  - Forced to 4 or 5 factors, the extra factors are single measures: references alone (0.97), then prescience alone (0.96).
+- **Plus atypicality (9).** Parallel analysis keeps 4. The fourth is atypicality (0.85), with prescience −0.60, not selection.
+- **Without the reference control (7).** Parallel analysis keeps 3. Forced to 4, selection appears as prescience alone (0.96).
+- **Reading:** variation, dispersal and consolidation hold with established metrics only. **Selection as a separate dimension rests on our two measures.** With only prescience it is a single measure, not a factor. Selection needs more established measures of later uptake, or our two need to be justified as versions of established ones (adoption as a simpler prescience; emergence as Small, Boyack & Klavans's emerging-topic indicator at paper level).
+
+Run with `bash scripts/shaky_foundations/established_only.sh`.
+
+**Literature check (2026-12-09, three web searches; not a full review).**
+- "New pairs later adopted" has a close published counterpart. Arts, Melluso & Veugelers (arXiv 2309.16437) identify a paper's first-appearing keyword combinations and count the later papers that reuse them, as a text-based measure of an idea's impact. They validate it on Nobel papers and reviews.
+- Emergence's closest established counterpart is term-level: Carley, Newman, Porter & Garner (2018), "An Indicator of Technical Emergence" (novelty, persistence, community, growth). Small, Boyack & Klavans (2014, *Research Policy*) work at topic-cluster level. Neither is paper-level.
+- Next: reframe adoption as the Arts et al. reuse measure and emergence as a paper-level aggregation of the term-emergence indicator, or replace emergence with a closer implementation of Carley et al.
+
+## 2026-12-12 — Established-only taxonomy with Lockhart's own measures (lockhart_established_v1)
+
+- Extracted Jeff Lockhart's OpenAlex surprise/prescience (`/project/jevans/tip/data/output_scores`, model12_all_oa) and DiscAtoms emergence for our papers on Midway3 (job 65043487, partition `jevans`); raw copies in `data/shaky_foundations/lockhart_scores_raw/`. `build_lockhart.py` → `lockhart_v1/lockhart.parquet`: 227,515 papers matched; prescience covers ~75–79% per 5-year bin, emergence ~95–97% from 1995 (starts 1993).
+- Join check: his citation counts vs ours ρ = 0.87; publication year agrees for 90%.
+- **His measures do not track ours.** Spearman with our prescience −0.01 (within-year 0.0–0.16), our emergence vs his 0.08, our adoption vs his prescience 0.11. Same names, different constructs.
+- FA (`divergent_convergent.py` + `lockhart_established.yaml`, n = 114,559): parallel analysis keeps 4 in every spec. Variation, Dispersal, Consolidation reproduce (congruence ≥ 0.93). The fourth factor is Lockhart prescience (0.80) + Lockhart emergence (0.80); adding his surprise, it joins (0.85). Congruence with our Selection < 0.85. Reuse of new pairs (Arts et al.-style adoption) splits: Consolidation 0.44, Lockhart factor 0.30, Variation −0.28. Factor is near-orthogonal to the others (promax |φ| ≤ 0.19).
+- Journal-based versions (oajs) load with log_refs (0.73) — reference-count artefact; emergence then separates out alone. Prefer the concept-based (oac26s) version.
+- Lockhart surprise does not load on Variation (−0.06) — his surprise is not the same thing as novel pairs / DSI.
+
+### v2 — Lockhart surprise + emergence only (lockhart_established_v2)
+- Lockhart prescience dropped (= surprise(t−1) − surprise(t+2), so partly a copy of surprise). Surprise is the hypergraph-embedding model (`/project/jevans/tip/model12_all_oa`): −log(propensity/popularity) of the paper's whole concept set under the model from the year before publication.
+- Full v6 taxonomy + l_surprise + l_emergence (12 measures): parallel analysis keeps 5. Selection, Variation, Dispersal, Consolidation all reproduce at congruence 1.00; the fifth factor is Lockhart surprise (0.79) + Lockhart emergence (0.81). Promax |φ| ≤ 0.20.
+- Established only (9) and + reuse of new pairs (10): keep 4 — Variation, Dispersal, Consolidation, and the same Lockhart factor. Reuse splits (Consolidation 0.50, Variation −0.28).
+- Lockhart surprise vs our novelty: ρ = −0.01 with novel_pair_frac; vs emergence 0.28; concept vs journal surprise 0.01.
+- Top-10%-cited (within year) hit rate by decile: Lockhart surprise 8.4% → 13.7% (1.6×, monotone); journal surprise U-shaped 12.8% → 16.5%; novel_pair_frac 10.2% → 9.3%; DSI inverted U (8.2% peak 11.2% → 6.8%). Evans, Petroff & King (Science 2026) cite ~5× for the most surprising papers; we see far less with these scores in this sample.
+
+### v3 — Lockhart surprise replaces our DSI (and new-pair share); his prescience kept (lockhart_established_v3)
+- (Correction of intent: user wants his surprise in place of DSI, not his prescience dropped.)
+- Full taxonomy with l_surprise for DSI + l_prescience + l_emergence (12): keeps 5 — Selection, Dispersal, Consolidation, Variation (now new-pair share alone, 0.86, prescience −0.56), and a Lockhart factor (surprise 0.85, prescience 0.85, emergence 0.62). Promax |φ| ≤ 0.21.
+- Without new-pair share (11): keeps 4 — Selection, Dispersal, Consolidation, Lockhart factor. No separate variation factor.
+- Established only (8: Lockhart trio + CD, Fang G, refs, Fang F, citers): keeps 3 — Lockhart factor, Dispersal, Consolidation. Plus reuse of new pairs: still 3; reuse goes to Consolidation (0.51).
+- His surprise and prescience never separate: prescience = surprise(t−1) − surprise(t+2), so they share the t−1 term.
+
+## 2026-12-12 — New report: five factors with Lockhart measures (stage 1 only)
+- `docs/reports/2026-12-12_creativity_taxonomy_lockhart/report.{md,html}`. factors_v7 (12 measures; Lockhart surprise replaces atom DSI; his prescience and emergence added; `factor_order` keeps F1–F4 = Selection, Variation, Dispersal, Consolidation; F5 = Surprise). n = 114,559; 5 factors, 68% variance.
+- Figures: taxonomy_figures_v6 (loadings, selection vs variation; 61/124 landmarks — BERT, BLAST, scikit-learn, Sentence-BERT unscored by Lockhart), landmarks_3d_v4 (colour = Surprise), context papers from factor_case_studies_v4.
+- Landmarks: 44/61 above median surprise; of 20 recent low-variation landmarks, 11 in top third of surprise (ResNet .96, Faster R-CNN .81, VGG .74); GloVe .00, Adam .33.
+- Downstream analyses (time, fields, eclipses, profiles, peer review) not rerun. Old report untouched.
+
+### lockhart_established_v4 — no duplicates (user: use Lockhart's versions instead of ours, not alongside)
+- The 2026-12-12 five-factor report double-counted: it had our prescience/emergence AND Lockhart's. To be rewritten as a standalone report.
+- Established set (9): new pairs, Lockhart surprise/prescience/emergence, CD(no n_k), Fang G, refs, Fang F, citations. Parallel analysis keeps 3 (4th eigenvalue 0.96 vs null 1.00): Lockhart factor (surprise .85, prescience .85, emergence .63), Dispersal, Consolidation. Forced k = 4: new pairs is a singleton (.90; refs −.40).
+- Plus our adoption (10): keeps 4; new pairs (.82) and adoption (−.66) form a bipolar factor.
+- Gap opening (Kedrick labels): only 424 gap-openers in the random sample (19,605 novel-pair non-openers, 47,301 neither, 167,467 unlabelled) — binary and rare, used as a validation (AUCs ~0.44–0.59 on every factor), not a factor input.
+- Gap closing (Luo & Evans hole filling), established set on CS 2010–19 (n = 59,390, 11 measures): parallel analysis keeps 4 — Lockhart factor, Dispersal, Consolidation, and a hole-filling factor (H1 .86, H0 .56). H0 also loads .44 on the Lockhart factor; promax φ(holes, Lockhart) = 0.19. Forced 5: new pairs singleton (.92).
+
+## 2026-12-12 — Standalone report rewritten: established measures only, CS 2010–2019 (user chose option 2)
+- Report `docs/reports/2026-12-12_creativity_taxonomy_lockhart/` replaced (flawed 5-factor draft backed up in scratchpad). factors_v8: 11 established measures incl. Luo & Evans hole sizes; n = 59,390; 4 factors: F1 Surprise (Lockhart trio + H0), F2 Gap closing (H1 .86, H0 .56), F3 Dispersal, F4 Consolidation; rotated variance 19/10/16/14% (59%). New pairs loads nowhere.
+- Landmarks 2010–19: 42 in sample; all above median consolidation; 28 above median surprise; gap closing split (ResNet/VGG/Faster R-CNN/AlexNet/VAE high; GANs/BatchNorm low).
+- Bug fixed: taxonomy_figures labelled each factor with the unrotated eigenvalue share, not the rotated factor's variance. The 2026-11-21 report's Figure 2 and its "Variance" column carry this bug (not yet corrected there).
+- hole_fillers.py now also writes hole_sizes.parquet; taxonomy_figures.py has an optional `scatter` config.
+- 2026-12-12: factors renamed in the established-measures report: F1 Surprise, F2 Convergence, F3 Generalization, F4 Impact (figures rebuilt; divergent/convergent interpretation added: loop closing = convergent, gap closing straddles).
+- 2026-12-12: factors renumbered by descending variance: F1 Surprise 19%, F2 Generalization 16%, F3 Impact 14%, F4 Convergence 10% (factor_order [1,2,3,4] in analyze_factors_v8).
+
+## 2026-12-12 — Expanded to all OpenAlex CS 2010–2019 (3.26M papers)
+
+- Midway3 build (`scripts/shaky_foundations/midway/build_oa_cs.py`, job 65045413, ~3 min on 32 CPUs): 31.4M works with level-0
+  concept Computer science (any score; covers 86% of Luo & Evans hole fillers). Fang F/G, CD5 (standard, full OpenAlex graph),
+  5-y citations, references, Lockhart surprise/prescience/emergence, and new concept pairs recomputed on OpenAlex level 2–5
+  concepts. 3,256,886 works have all measures (Fang F/G is the binding constraint, 3.47M). Local join
+  (`build_openalex_cs.py`) adds hole sizes and Kedrick labels (4,320 gap-openers).
+- factors_v9: same four factors, now by variance F1 Generalization 18.1%, F2 Surprise 17.9%, F3 Impact 12.0%, F4 Convergence
+  11.4% (eigenvalues 2.13, 2.02, 1.24, 1.15 vs null 1.00). New concept pairs now loads on Surprise (.59, −.28 on Convergence);
+  CD5 joins Generalization (.84). Promax |φ| ≤ 0.17.
+- Gap-openers score low on Convergence (AUC 0.34 vs neither, 0.42 vs novel-pair non-openers); other factors 0.50–0.53.
+- Surprise top/bottom decile hit rate 13.8% / 7.5% (1.8×); gap closing no effect.
+- Landmarks (top 0.01%/year of all CS) = 3,151, 2,262 in sample; figures draw only the 10 named ones prominently. GANs 2014
+  not CS-tagged in OpenAlex. OpenAlex duplicate records: label goes to the most-cited record.
+- Figure 1 (landmarks_3d_v6) now shows Surprise, Convergence and Impact, coloured by Generalization. Report updated in place.

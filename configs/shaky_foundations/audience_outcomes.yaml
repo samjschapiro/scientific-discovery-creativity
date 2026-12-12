@@ -1,0 +1,16 @@
+# Where does a paper's audience come from? Within-reference comparisons of several audience outcomes.
+output_dir: data/shaky_foundations/audience_outcomes_v1
+scan_dir: data/shaky_foundations/eclipse_scan_v2     # factor-sample pairs (pairs.parquet, papers.parquet)
+lacuna_dir: data/lacuna-recombination-2026-11-06-v2
+lacuna_package: lacuna-recombination-2026-11-06-v2
+factor_names: [Selection, Variation, Dispersal, Consolidation]
+window_years: 5
+topic_layer: f2800
+min_post_citers: 5
+outcomes:                  # column: panel title (also available: topic_match, breadth, log_breadth, newcomers; topic_match is Figure 16 via eclipse_audience)
+  people_match: "Later citers with an author who\ncited the reference before (share)"
+  own_match: "Topic match of the paper's own\nconcepts with the reference's audience"
+  drift: "Drift: the paper's own match\nminus its later citers' match"
+  breadth_adj: "Topics among later citers\n(log, vs papers with as many citers)"
+duckdb_temp_dir: /private/tmp/claude-501/s/106556625048/scratchpad/duckdb_tmp
+duckdb_memory_limit: 24GB

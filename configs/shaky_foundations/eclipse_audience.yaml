@@ -1,0 +1,6 @@
+# Within-reference comparison: do papers reach the audience of the work they cite, or a new one?
+output_dir: data/shaky_foundations/eclipse_audience_v1
+scan_dir: data/shaky_foundations/eclipse_scan_v2     # pairs.parquet, papers.parquet from eclipse_scan
+factor_names: [Selection, Variation, Dispersal, Consolidation]
+min_post_citers: 5          # paper needs >= 5 later citers with a topic for a meaningful audience mix
+min_field_pairs: 5000       # fit the per-field model only for fields with this many pairs

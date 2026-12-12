@@ -40,7 +40,28 @@ LABELS = {"cd": "CD₅ disruption", "fang_f": "Foundation share", "fang_e": "Ext
           "novel_pair_frac": "Novel concept pairs", "pmi_p10": "Pair PMI p10", "log_citers5": "log citations (5y)",
           "log_refs": "log references", "n_unique_concepts": "# distinct concepts",
           "prescience": "Prescience", "novel_pair_adoption": "Novel pairs later adopted", "emergence": "Emergence",
-          "novel_share": "Novel pair share"}
+          "novel_share": "Novel pair share", "cd_nok": "CD₅ disruption (no n_k)",
+          "l_surprise": "Surprise (Lockhart)", "l_prescience": "Prescience (Lockhart)", "l_emergence": "Emergence (Lockhart)", "cd5": "CD₅ disruption",
+          "size_H0": "Gap closing (H0)", "size_H1": "Loop closing (H1)"}
+
+
+def add_derived(raw: pl.DataFrame) -> pl.DataFrame:
+    """Measures derived from build_measures columns.
+
+    log_citers5  log(1 + in-corpus citers within 5 years) = log(1 + n_i + n_j)
+    log_refs     log(1 + reference count)
+    cd_nok       CD without n_k: (n_i - n_j) / (n_i + n_j), null when the paper has no citers. In this corpus n_k
+                 (citers of the references only) is in the thousands, so standard CD is ~(n_i - n_j) / n_k and its
+                 rank tracks citation volume; dropping n_k leaves the share-based contrast disruption is meant to
+                 capture (the "DI^nok" variant evaluated by Bornmann et al.).
+    Measure tables built from OpenAlex (build_openalex_cs.py) carry log_citers5 and log_refs already and have no
+    n_i / n_j / n_refs_total; only what can be derived is added.
+    """
+    if not {"n_i", "n_j", "n_refs_total"} <= set(raw.columns):
+        return raw
+    cited = pl.col("n_i") + pl.col("n_j")
+    return raw.with_columns(log_citers5=(cited + 1).log(), log_refs=(pl.col("n_refs_total") + 1).log(),
+                            cd_nok=pl.when(cited > 0).then((pl.col("n_i") - pl.col("n_j")) / cited).otherwise(None))
 
 
 def validate_config(config: dict) -> None:
@@ -124,8 +145,7 @@ def main():
     rng = np.random.default_rng(config["seed"])
     cols = config["measures"]
 
-    raw = pl.read_parquet(config["measures_path"]).with_columns(
-        log_citers5=(pl.col("n_i") + pl.col("n_j") + 1).log(), log_refs=(pl.col("n_refs_total") + 1).log())
+    raw = add_derived(pl.read_parquet(config["measures_path"]))
     for extra in config.get("extra_measures_paths", []):   # e.g. prescience.parquet, joined on pid
         raw = raw.join(pl.read_parquet(extra), on="pid", how="left")
     df = raw.filter(pl.col("in_random_sample") & pl.col("fang_f").is_not_null() & pl.col("cd").is_not_null()).drop_nulls(cols)
@@ -152,6 +172,11 @@ def main():
     loadings = eigvec[:, :k] * np.sqrt(eigval[:k])
     rot = varimax(loadings)
     rot = rot * np.sign(rot[np.abs(rot).argmax(axis=0), np.arange(k)])  # largest loading positive
+    if "factor_order" in config:   # optional: 1-based varimax columns, renumbered to keep earlier runs' F1..Fk meanings
+        order = [i - 1 for i in config["factor_order"]]
+        if sorted(order) != list(range(k)):
+            raise ValueError(f"FATAL: factor_order must be a permutation of 1..{k}")
+        rot = rot[:, order]
     pl.DataFrame(rot, schema=[f"F{i + 1}" for i in range(k)]).insert_column(0, pl.Series("measure", cols)) \
         .write_csv(out / "loadings.csv")
     plot(eigval, null95, rot, cols, figure_path(out, "factors.png"))

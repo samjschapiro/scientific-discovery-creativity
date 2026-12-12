@@ -1,0 +1,26 @@
+output_dir: data/shaky_foundations/factor_relations_v1
+measures_path: data/shaky_foundations/measures_v4/measures.parquet
+extra_measures_paths: [data/shaky_foundations/prescience_v2/prescience.parquet]
+factors_dir: data/shaky_foundations/factors_v6
+factor_names: {F1: Selection, F2: Variation, F3: Dispersal, F4: Consolidation}
+citation_measure: log_citers5      # five-year citations (one of the ten factor inputs)
+
+bins: [[1990, 1999], [2000, 2004], [2005, 2009], [2010, 2012], [2013, 2015], [2016, 2019]]   # as factor_trends
+fields_path: data/shaky_foundations/openalex_fields_v2/fields.parquet
+min_n: 1500            # as factor_heterogeneity_v2
+cs_field: Computer Science
+field_labels:
+  "Biochemistry, Genetics and Molecular Biology": "Biochemistry, genetics, mol. biology"
+  "Computer Vision and Pattern Recognition": "CS: computer vision"
+  "Artificial Intelligence": "CS: artificial intelligence"
+  "Computer Graphics and Computer-Aided Design": "CS: graphics"
+  "Computer Networks and Communications": "CS: networks"
+  "Signal Processing": "CS: signal processing"
+  "Information Systems": "CS: information systems"
+  "Human-Computer Interaction": "CS: human–computer interaction"
+  "Computational Theory and Mathematics": "CS: theory and mathematics"
+  "Hardware and Architecture": "CS: hardware"
+  "Software": "CS: software"
+  "Computer Science Applications": "CS: applications"
+bootstrap_n: 200
+seed: 0

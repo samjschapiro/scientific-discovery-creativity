@@ -1,0 +1,33 @@
+output_dir: data/shaky_foundations/factor_heterogeneity_v2
+measures_path: data/shaky_foundations/measures_v4/measures.parquet
+extra_measures_paths: [data/shaky_foundations/prescience_v2/prescience.parquet]
+fields_path: data/shaky_foundations/openalex_fields_v2/fields.parquet
+baseline_loadings: data/shaky_foundations/factors_v6/loadings.csv
+measures: [cd_nok, fang_f, fang_g, dsi, novel_pair_frac, prescience, novel_pair_adoption, emergence, log_citers5, log_refs]
+factor_names: {F1: Selection, F2: Variation, F3: Dispersal, F4: Consolidation}
+k: 4
+min_n: 1500            # smallest group analysed (sampling SE of a correlation ~ 0.026)
+cs_field: Computer Science
+merge_threshold: 0.6   # two global factors best-matching one group factor, both >= this, count as merged
+parallel_reps: 20
+bootstrap_n: 300
+seed: 0
+# Pairwise correlations to compare across groups: does citation see selection; blind variation (new pairs vs
+# prescience); disruption and generalization as one dispersal signal; foundation and citations as consolidation.
+pairs:
+  - [log_citers5, novel_pair_adoption]
+  - [log_citers5, novel_pair_frac]
+  - [novel_pair_frac, prescience]
+  - [cd_nok, fang_g]
+  - [fang_f, log_citers5]
+measure_labels:
+  cd_nok: "Disruption"
+  fang_f: "Foundation"
+  fang_g: "Generalization"
+  dsi: "DSI"
+  novel_pair_frac: "New pairs"
+  prescience: "Prescience"
+  novel_pair_adoption: "Adoption"
+  emergence: "Emergence"
+  log_citers5: "Citations"
+  log_refs: "References"

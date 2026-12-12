@@ -1,0 +1,17 @@
+# What did each high-dispersal paper displace? (references whose audience declined beyond expectation after it)
+output_dir: data/shaky_foundations/displaced_references_v1
+lacuna_dir: data/lacuna-recombination-2026-11-06-v2
+lacuna_package: lacuna-recombination-2026-11-06-v2
+landmarks_config: configs/shaky_foundations/taxonomy_figures_v4.yaml
+landmark_scores_path: data/shaky_foundations/taxonomy_figures_v4/landmark_scores.csv      # factors_v6
+notable_scores_path: data/shaky_foundations/factor_case_studies_v3/scores_notable.parquet # factors_v6
+window_years: 5          # pre = [T-5, T-1], post = [T+1, T+5], as in the measures
+min_pre: 10              # reference had an established audience before the focal paper
+min_cocite: 3            # and shares an audience with it after
+top_k: 3
+min_shortfall: 0.3       # displaced: growth at least 0.3 log units (26%) below expected
+hi: 0.67                 # notable papers high on dispersal
+notable_top_n: 20        # most-cited notable papers high on dispersal, besides the landmarks
+figure_n: 6              # clearest eclipse cases, one per focal paper and reference
+figure_min_pre: 30       # established references only, for the figure
+figure_max_year: 2024    # 2025 is incomplete

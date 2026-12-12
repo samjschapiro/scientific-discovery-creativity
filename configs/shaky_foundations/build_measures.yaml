@@ -18,3 +18,7 @@ novelty_layer: f20000   # frozen at 2014 (no hindsight)
 fang_efg_path: data/fang_2025_efg/openalex_efg_y5.parquet
 kedrick_labels_path: data/kedrick_2025_gap_openers/gap_openers_open_access/data/figure2_real.csv
 kedrick_cd_path: data/kedrick_2025_gap_openers/gap_openers_open_access/data/figure4_data_cdtile.csv
+
+# Fang & Evans join: false = only the OpenAlex id Lacuna chose (v1-v3).
+fang_match_all_ids: false
+fang_alt_min_share: null

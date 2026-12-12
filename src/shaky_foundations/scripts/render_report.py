@@ -4,7 +4,15 @@ Image links in the markdown are resolved relative to the report and inlined, so 
 anywhere (the figures themselves stay in the track figures folder; data/ is gitignored). Writes
 <report>.html next to the markdown file.
 
-    uv run --with markdown python src/shaky_foundations/scripts/render_report.py docs/reports/<dir>/report.md
+Interactive figures: a line `<!-- embed: path/to/fragment.html -->` (path relative to the report) is replaced by
+that file's contents (a div + script, e.g. a plotly figure). Put it right after the figure's static image: the
+fragment shows itself and hides the image when its script loads (it needs a network connection), so offline
+readers still see the static figure.
+
+Math: $...$ inline and $$...$$ display, LaTeX syntax. pymdownx.arithmatex shields it from markdown, and MathJax
+(loaded from a CDN, so math needs a network connection to render) typesets it in the browser.
+
+    uv run --with markdown --with pymdown-extensions python src/shaky_foundations/scripts/render_report.py docs/reports/<dir>/report.md
 """
 
 import argparse
@@ -38,6 +46,9 @@ blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--rul
 @media (max-width: 600px) { main { padding: 28px 16px 64px; } h1 { font-size: 24px; } }
 """
 
+MATHJAX = ('<script>window.MathJax = {tex: {inlineMath: [["\\\\(", "\\\\)"]], displayMath: [["\\\\[", "\\\\]"]]}};</script>'
+           '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>')
+
 
 def inline_images(html: str, base: Path) -> str:
     def repl(m):
@@ -53,6 +64,15 @@ def inline_images(html: str, base: Path) -> str:
     return re.sub(r'(<img[^>]*?src=")([^"]+)(")', repl, html)
 
 
+def embed_fragments(html: str, base: Path) -> str:
+    def repl(m):
+        path = (base / m.group(1).strip()).resolve()
+        if not path.exists():
+            raise FileNotFoundError(f"FATAL: embed fragment not found: {path}")
+        return path.read_text()
+    return re.sub(r"<!--\s*embed:\s*(.+?)\s*-->", repl, html)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("report_path")
@@ -63,14 +83,15 @@ def main():
         raise FileNotFoundError(f"FATAL: {md_path} not found")
     text = md_path.read_text()
     title = next((l[2:].strip() for l in text.splitlines() if l.startswith("# ")), md_path.stem)
-    body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
-    body = inline_images(body, md_path.parent)
+    body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "pymdownx.arithmatex"],
+                             extension_configs={"pymdownx.arithmatex": {"generic": True}})
+    body = embed_fragments(inline_images(body, md_path.parent), md_path.parent)
     # Paragraphs that are entirely italic (figure captions, the subtitle line) get the caption style;
     # inline emphasis inside ordinary text is left alone.
     body = re.sub(r"<p><em>(.*?)</em></p>", r'<p class="caption">\1</p>', body, flags=re.DOTALL)
     html = (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{title}</title><style>{CSS}</style></head>\n<body><main>\n{body}\n</main></body></html>\n')
+            f'<title>{title}</title><style>{CSS}</style>{MATHJAX}</head>\n<body><main>\n{body}\n</main></body></html>\n')
     out = md_path.with_suffix(".html")
     out.write_text(html)
     print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")

@@ -1,0 +1,58 @@
+# v4: established measures only. Lockhart's surprise, prescience and emergence replace our DSI, prescience and
+# emergence (no duplicates); our 'new pairs later adopted' tested as an add-on only.
+output_dir: data/shaky_foundations/lockhart_established_v4
+measures_path: data/shaky_foundations/measures_v4/measures.parquet
+extra_measures_paths: [data/shaky_foundations/prescience_v2/prescience.parquet]
+convergence_path: data/shaky_foundations/convergence_v1/convergence.parquet
+holes_papers_path: data/shaky_foundations/hole_fillers_v1/papers.parquet   # Luo & Evans hole filling, CS 2010-19
+factors_dir: data/shaky_foundations/factors_v6
+fields_path: data/shaky_foundations/openalex_fields_v2/fields.parquet
+cs_field: Computer Science
+
+extra_measure_files: [data/shaky_foundations/lockhart_v1/lockhart.parquet]
+
+specs:
+  - name: established
+    title: "a  Established measures, Lockhart's surprise, prescience and emergence (9)"
+    sample: all
+    measures: [novel_pair_frac, l_surprise, l_prescience, l_emergence, cd_nok, fang_g, log_refs, fang_f, log_citers5]
+  - name: established_adoption
+    title: "b  As a, plus our new pairs later adopted (10)"
+    sample: all
+    measures: [novel_pair_frac, l_surprise, l_prescience, l_emergence, novel_pair_adoption, cd_nok, fang_g, log_refs, fang_f, log_citers5]
+
+  - name: established_cs_holes
+    title: "c  As a, computer science 2010-2019, plus hole filling (Luo & Evans) (11)"
+    sample: cs_2010_2019
+    measures: [novel_pair_frac, l_surprise, l_prescience, l_emergence, cd_nok, fang_g, log_refs, fang_f, log_citers5, size_H0, size_H1]
+
+measure_labels:
+  l_prescience: "Prescience (Lockhart, concepts)"
+  l_prescience_j: "Prescience (Lockhart, journals)"
+  l_emergence: "Emergence (Lockhart)"
+  l_surprise: "Surprise (Lockhart, concepts)"
+  l_surprise_j: "Surprise (Lockhart, journals)"
+  novel_pair_adoption: "New pairs later adopted"
+  emergence: "Emergence"
+  prescience: "Prescience"
+  cd_nok: "Disruption"
+  fang_g: "Generalization"
+  log_refs: "References"
+  fang_f: "Foundation"
+  log_citers5: "Citations (5 y)"
+  novel_pair_frac: "New concept pairs"
+  dsi: "Semantic spread (DSI)"
+  pm_distance: "Problem–method distance"
+  atypicality: "Atypical pairs (low PMI tail)"
+  remote_new_frac: "New pairs, remote (divergent)"
+  expected_new_frac: "New pairs, expected (convergent)"
+  new_sim: "Closeness of new pairs"
+  size_H0: "Fills a gap (H0, Luo & Evans)"
+  size_H1: "Fills a loop (H1, Luo & Evans)"
+new_factor_names:   # top-loading measure -> [factor name, measure that must load positively]
+  l_prescience: [Prescience, l_prescience]
+  l_emergence: [Emergence, l_emergence]
+  l_surprise: [Surprise, l_surprise]
+  atypicality: [Atypicality, atypicality]
+parallel_n: 30
+seed: 0

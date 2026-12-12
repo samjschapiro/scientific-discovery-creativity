@@ -1,0 +1,14 @@
+output_dir: data/shaky_foundations/factors_v8
+measures_path: data/shaky_foundations/measures_v4/measures.parquet
+extra_measures_paths: [data/shaky_foundations/lockhart_v1/lockhart.parquet, data/shaky_foundations/hole_fillers_v1/hole_sizes.parquet]
+
+# v8: established measures only, computer science 2010-2019. The sample is set by the hole-filling file (Luo & Evans,
+# CS 2010-19 factor-sample papers): papers outside it have no hole sizes and drop out. Lockhart's surprise,
+# prescience and emergence replace our DSI, prescience and emergence; our adoption measure is left out.
+measures: [novel_pair_frac, l_surprise, l_prescience, l_emergence, cd_nok, fang_g, log_refs, fang_f, log_citers5, size_H0, size_H1]
+parallel_reps: 20
+bootstrap_n: 300
+seed: 0
+# Factors in descending order of rotated variance, which here is varimax's own order: F1 Surprise, F2 Generalization,
+# F3 Impact, F4 Convergence.
+factor_order: [1, 2, 3, 4]

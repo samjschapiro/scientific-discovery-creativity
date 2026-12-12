@@ -31,13 +31,16 @@ from matplotlib.colors import LinearSegmentedColormap
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
 from src.shaky_foundations.figures import figure_path
+from src.shaky_foundations.scripts.analyze_factors import add_derived
 from src.utils import init_directory, load_config
 
-REQUIRED = ["output_dir", "measures_path", "measures", "covariates", "bootstrap_n", "seed"]
+REQUIRED = ["output_dir", "measures_path", "extra_measures_paths", "measures", "covariates", "bootstrap_n", "seed"]
 LABELS = {"cd": "CD₅ disruption", "fang_f": "Foundation", "fang_e": "Extension", "fang_g": "Generalization",
           "dsi": "Atom DSI", "pm_distance": "Problem–mechanism dist.", "novel_pair_frac": "Novel concept pairs",
           "pmi_p10": "Pair PMI p10 (low=atypical)", "log_citers5": "log citations (5y)",
-          "log_refs": "log references", "n_unique_concepts": "# distinct concepts"}
+          "log_refs": "log references", "n_unique_concepts": "# distinct concepts",
+          "cd_nok": "CD₅ disruption (no n_k)", "prescience": "Prescience", "novel_pair_adoption": "New pairs adopted",
+          "emergence": "Emergence"}
 
 
 def validate_config(config: dict) -> None:
@@ -106,8 +109,9 @@ def main():
     shutil.copy(args.config_path, out / "config.yaml")
     rng = np.random.default_rng(config["seed"])
 
-    raw = pl.read_parquet(config["measures_path"]).with_columns(
-        log_citers5=(pl.col("n_i") + pl.col("n_j") + 1).log(), log_refs=(pl.col("n_refs_total") + 1).log())
+    raw = add_derived(pl.read_parquet(config["measures_path"]))   # log_citers5, log_refs, cd_nok
+    for extra in config["extra_measures_paths"]:   # e.g. prescience.parquet
+        raw = raw.join(pl.read_parquet(extra).drop("n_pairs"), on="pid", how="left")
     measures, covs = config["measures"], config["covariates"]
     cols = measures + covs
 

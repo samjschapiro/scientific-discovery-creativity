@@ -1,0 +1,27 @@
+# 3-D figure: landmark papers on variation (x), selection (y) and dispersal (z, height).
+# v3: colour = consolidation (4th factor); report teaser. v2: landmarks by rule (top 0.01% cited per year, taxonomy_figures_v5). Landmark percentiles from taxonomy_figures_v5; context = notable papers from factor_case_studies_v3 (both factors_v6).
+output_dir: data/shaky_foundations/landmarks_3d_v3
+landmark_scores_path: data/shaky_foundations/taxonomy_figures_v5/landmark_scores.csv
+notable_scores_path: data/shaky_foundations/factor_case_studies_v3/scores_notable.parquet
+axes:
+  x: {landmark_col: F2_pct, notable_col: Variation, label: "Variation (F2)"}
+  y: {landmark_col: F1_pct, notable_col: Selection, label: "Selection (F1)"}
+  z: {landmark_col: F3_pct, notable_col: Dispersal, label: "Dispersal (F3)"}
+color:                   # 4th dimension, landmarks only
+  landmark_col: F4_pct
+  label: "Consolidation (F4)"
+  range: [0.0, 1.0]      # percentile; diverging map centred on the median (0.5)
+  cmap: RdBu             # red = low, white = median, blue = high
+view: {elev: 22, azim: -58}          # static figure (matplotlib)
+camera_eye: {x: 1.0, y: -1.6, z: 0.75}   # interactive figure's starting view (plotly), close to the static one
+label_offsets:          # label -> [dx, dy, dz] in percentile units; default [0, 0, 0.035] (centred above)
+  BLEU: [-0.03, 0, -0.01]
+  VAE: [0.03, 0, -0.01]
+  Sentence-BERT: [-0.03, 0, -0.01]
+  Random Forests: [0.03, 0, -0.01]
+  Faster R-CNN: [-0.02, 0, -0.08]
+  ResNet: [0.02, 0, -0.08]
+  word2vec: [0.0, 0, 0.06]
+  BatchNorm: [0.03, 0, -0.05]
+  scikit-learn: [-0.03, 0, 0.0]
+plotly_cdn: https://cdn.plot.ly/plotly-2.35.2.min.js

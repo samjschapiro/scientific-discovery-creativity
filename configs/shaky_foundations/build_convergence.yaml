@@ -1,0 +1,11 @@
+# Expected (convergent, gap-closing) vs remote (divergent) new concept pairs, per paper.
+output_dir: data/shaky_foundations/convergence_v1
+lacuna_dir: data/lacuna-recombination-2026-11-06-v2
+lacuna_package: lacuna-recombination-2026-11-06-v2
+measures_path: data/shaky_foundations/measures_v4/measures.parquet   # focal papers (and novel_pair_frac check)
+novelty_layer: f20000      # as measures_v4: frozen at 2014, no hindsight
+n_concepts: 20000
+year_max: 2019
+centroids_path: data/lacuna-recombination-2026-11-06-v2/centroids_f20000.npy   # concept centroids, same layer
+chunk: 200000              # new pairs per popcount batch
+debug_n: 2000
