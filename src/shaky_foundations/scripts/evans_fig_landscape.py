@@ -115,8 +115,6 @@ def main():
         ax = fig.add_axes([x0 + i * (w + gap), 0.13, w, w * 183 / 96])
         im = ax.imshow(e, origin="lower", extent=(0, 100, 0, 100), cmap=cmap, vmin=-lim, vmax=lim,
                        interpolation="bilinear", aspect="auto")
-        ax.contour(np.linspace(0, 100, bins), np.linspace(0, 100, bins), np.nan_to_num(e), levels=[1],
-                   colors=[INK], linewidths=0.6)
         ax.axvline(c_min, color=INK, lw=0.8, ls=(0, (3, 2)))
         ax.text(c_min + 2, 3, "Papers that close a gap", rotation=90, ha="left", va="bottom", fontsize=6.3,
                 color=INK, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8))
@@ -138,9 +136,6 @@ def main():
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=6, length=2)
     cb.set_label("How common, relative to\nthe average paper", fontsize=6.5)
-    fig.text(0.985, 0.01, "Solid line: twice as common as the average paper. Dashed line: papers that close a gap lie to "
-             "its right. a: compared with papers from the same fields; b: compared with all papers Kedrick et al. labelled.", ha="right", fontsize=5.8,
-             color=GREY_TEXT)
     save_camera_ready(fig, out, "landscape")
     print(f"done -> {out}")
 

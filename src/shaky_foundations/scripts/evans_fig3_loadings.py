@@ -115,8 +115,6 @@ def plot(config, out, cols, P, dims, colors, titles, per):
     axes[0].set_yticks(ys, [config["metric_labels"][m] for m in order], fontsize=6.4)
     axes[0].invert_yaxis()
     fig.text(0.645, 0.045, "Loading", ha="center", fontsize=8)
-    fig.text(0.99, 0.012, "Bars: pooled over 19 fields. Dots: each field fitted separately.", ha="right", fontsize=6,
-             color=GREY_TEXT)
     save_camera_ready(fig, out, "loadings")
     print(f"done -> {out}")
     print(pl.DataFrame({"measure": cols, **{d: P[:, j] for j, d in enumerate(dims)}}).with_columns(pl.col(dims).round(2)))

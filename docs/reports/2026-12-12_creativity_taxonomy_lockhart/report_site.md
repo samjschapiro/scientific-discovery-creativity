@@ -107,7 +107,8 @@ dimensions match the pooled ones at 0.99 or more, and no field in any period fal
 averaged over 19 fields; boxes mark the metrics that define each dimension, and the dashed box the reference-list
 factor. **b**, One award-winning paper that scores high on each dimension. **c**, For each field, how closely its own
 dimensions match those of all fields pooled (congruence; 1 means identical, the red ring 0.95 is the usual bar for
-calling two dimensions the same).
+calling two dimensions the same). Each corner of a diamond is one dimension (D disruption, S surprise, I impact,
+C convergence), running from 0.8 at the centre to 1 at the edge.
 
 ### Award-winning papers are low on disruption
 
@@ -194,7 +195,7 @@ everything else.
 
 *Figure 5.* **Award-winning work is surprising, and comes from both opening and closing gaps.** How much more or less
 common each group is than the average paper at each point on the plane of convergence and surprise (red, more common;
-blue, less common; solid line, twice as common). **a**, The 856 award-winning papers, compared with papers from the
+blue, less common). **a**, The 856 award-winning papers, compared with papers from the
 same fields. **b**, The 158,220 papers that opened a gap later work took up (Kedrick et al.), compared with all papers
 they labelled. The dashed line marks where papers that close a gap begin; because closing a gap is part of the
 convergence score, all such papers lie to its right. Gap-openers concentrate where surprise is high and convergence

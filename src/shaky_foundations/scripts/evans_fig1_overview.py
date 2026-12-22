@@ -155,7 +155,7 @@ def main():
     fig = plt.figure(figsize=(183 * MM, 150 * MM))
     # b (right): example cards
     panel_letter(fig, 0.405, 0.995, "b")
-    fig.text(0.70, 0.985, "Award-winning papers on the four dimensions (percentile)", ha="center", va="top",
+    fig.text(0.70, 0.985, "Example award-winning papers (percentile)", ha="center", va="top",
              fontsize=8.5)
     draw_cards(fig, (0.42, 0.50, 0.56, 0.455), ex)
     # a (left): correlation heatmap, so the factor blocks lead the figure
@@ -183,7 +183,7 @@ def main():
         k += n
     nwords = {10: "Ten", 14: "Fourteen"}.get(len(cols), str(len(cols)))
     bwords = {4: "four", 5: "five"}.get(len(blocks), str(len(blocks)))
-    fig.text(0.20, 0.985, f"{nwords} metrics, {bwords} blocks",
+    fig.text(0.20, 0.985, "Correlations between the 14 metrics",
              ha="center", va="top", fontsize=8.5)
     cax = fig.add_axes([0.18, 0.505, 0.18, 0.008])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[-1, 0, 1])
@@ -192,7 +192,7 @@ def main():
     cax.set_xlabel("Correlation of percentiles, mean over 19 fields", fontsize=6.2, labelpad=1)
     # c: radars
     panel_letter(fig, 0.005, 0.43, "c")
-    fig.text(0.5, 0.425, "The same four dimensions in every field (congruence with the pooled solution)",
+    fig.text(0.5, 0.425, "How closely each field matches the pooled result",
              ha="center", va="top", fontsize=8.5)
     ang = np.linspace(0, 2 * np.pi, 5)[:-1] + np.pi / 2
     r0 = config.get("radar_min", 0.8)
@@ -233,9 +233,6 @@ def main():
     ax.set_yticks([])
     ax.spines["polar"].set_visible(False)
     fig.text(0.012 + 9 * 0.0985 + w / 2, 0.215 - 0.18 + hgt + 0.004, "Key", ha="center", fontsize=6.5)
-    fig.text(0.5, 0.008, f"D disruption · S surprise · I impact · C convergence. Each axis runs from {r0:g} (centre) "
-             "to 1.0 (edge); grey rings 0.85, 0.9, 1.0; red ring 0.95, conventionally \"equal\" factors.",
-             ha="center", fontsize=6, color=GREY_TEXT)
     save_camera_ready(fig, out, "overview")
     print(f"done -> {out}")
 

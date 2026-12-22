@@ -112,7 +112,6 @@ def main():
     ax.minorticks_off()
     ax.set_xlabel("More common in high-disruption papers (×)", color=DIM_COLORS["Disruption"])
     ax.set_ylabel("More common in high-impact papers (×)", color=DIM_COLORS["Impact"])
-    ax.set_title("Title keywords, above vs below the median", pad=6)
     # b: decile curves for a few keywords
     panel_letter(fig, 0.5, 0.985, "b")
     kws_b = config["curve_keywords"]
@@ -143,8 +142,6 @@ def main():
             axb.set_xlabel("Percentile", fontsize=6.5)
     fig.legend([Line2D([], [], color=DIM_COLORS[d], lw=1.3) for d in DIMS], DIMS, loc="upper right",
                bbox_to_anchor=(0.99, 1.0), ncol=2, fontsize=6.5, handlelength=1.4)
-    fig.text(0.985, 0.005, "Pooled over 19 fields; percentiles within field and year. Keywords after Fang & Evans.",
-             ha="right", fontsize=5.8, color=GREY_TEXT)
     save_camera_ready(fig, out, "paper_types")
     print(f"done -> {out}")
 
