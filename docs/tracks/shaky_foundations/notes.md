@@ -88,3 +88,34 @@ ids to NULL with `kedrick_conflict = true`. Only 2 such ids are in our pool.
 All figures for this track are written to `data/shaky_foundations/figures/`, named
 `<run output dir>_<figure>.png` (e.g. `factors_v2_factors.png`), via
 `src/shaky_foundations/figures.py:figure_path`. Never save figures inside a run's output directory.
+
+## Interpretation notes (2026-12-17 to 12-20)
+
+- **Prescience was dropped** (factors_v10). It is surprise the year before publication minus surprise two years
+  after, so it shares a term with surprise (ρ 0.57 partly by construction) and reads the field's later response.
+  Dropping surprise instead would not remove the shared term. With it gone, surprise predicts the most-cited tenth
+  only 1.4× (top vs bottom decile), down from 1.8×.
+- **Uzzi's atypicality vs Surprise are unrelated (loadings ≈ 0)** because they read different layers: Uzzi reads the
+  reference list (which literatures a paper draws on; journals are containers, and CS venues span many topics),
+  Surprise reads the paper's own concepts. Diversity of references sits with Uzzi and against Convergence, never
+  with Surprise ("bridging is not novelty"). Framing: Surprise = novelty of content; Epistemic location = where a
+  paper's sources sit among literatures. Earlier work suggests atypical journal combinations track
+  interdisciplinarity more than novelty. Caveat: CS conferences/arXiv blur what a "journal" is.
+- **Patent citations load on Impact** (≈0.5), slightly on Convergence (≈0.2); own factor only when forced to k=8.
+- **Problem-openers vs gap-closing.** Openers close a gap 9% vs 12% of all papers (raw difference modest); their
+  convergence median is the 23rd percentile, widened by rare loop closing and by new concept pairs loading −0.15 on
+  convergence. With openers ~0.3% of labelled papers, any correlation is near zero: "negatively associated", not a
+  tight inverse. "Gap" means different things: Kedrick = open question later taken up; Luo & Evans = empty space
+  between concept clusters. Openers' higher Surprise comes from new pairs (built into Kedrick's labels: every opener
+  has a novel pair in their scheme) and emergence; model-based surprise alone is average (48th percentile).
+- **Cross-field invariance flipped with ten metrics**: ESEM metric vs configural ΔCFI 0.007 (< 0.01, Chen 2007), so
+  equal loadings across fields are acceptable; with eleven it was 0.08. Scores are still ranked within field-year.
+- **Reuse effective rank** (from Lav Varshney's bialgebra paper and a collaborator's proposal): effective rank of a
+  paper's embedded citation contexts = number of separable things others take from it; backward version over the
+  paper's own contexts citing its references; alignment between the two = whether decomposition matches
+  composition. Design: one point per citing paper (merge near-duplicate snippets), fixed m (e.g. 20), centre
+  before SVD, singular values of the m×d matrix (squared eigenvalues of the similarity matrix down-weight minor
+  uses). It is a new metric, so frame it as a separate contribution.
+- **Data on Midway:** lab S2AG Dec 2024 snapshot `/project/jevans/S2AG_Dec_2024_snapshot/`: `citations/` (217
+  gzip JSONL named .zip, with contexts and intents); `citations_parquet/` has only the id pairs; `papers.parquet`
+  externalids carry DOI and MAG. Public ODC-BY data downloaded by a lab member.

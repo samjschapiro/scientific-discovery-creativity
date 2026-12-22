@@ -202,8 +202,10 @@ def main():
         ax.spines[s].set_visible(False)
     for s in ["left", "bottom"]:
         ax.spines[s].set_color(GRID)
-    # Quadrant captions sit inside each quadrant, clear of the landmark band at the top.
-    for (xq, yq), txt in zip([(0.98, 0.56), (0.02, 0.56), (0.98, 0.015), (0.02, 0.015)], sc["quadrants"]):
+    # Quadrant captions sit inside each quadrant, clear of the landmark band at the top. Optional scatter
+    # `quadrant_top_y` (axes fraction, default 0.56) moves the two upper captions.
+    ty = sc.get("quadrant_top_y", 0.56)
+    for (xq, yq), txt in zip([(0.98, ty), (0.02, ty), (0.98, 0.015), (0.02, 0.015)], sc["quadrants"]):
         ax.text(xq, yq, txt, transform=ax.transAxes, fontsize=6.5, color=MUTED, style="italic",
                 ha="right" if xq > 0.5 else "left", va="bottom")
     fig.tight_layout()

@@ -139,8 +139,10 @@ def plotly_spec(land: pl.DataFrame, notable: pl.DataFrame, config: dict) -> tupl
     r4 = lambda s: [round(v, 4) for v in s.to_list()]
     traces = [{"type": "scatter3d", "mode": "markers", "name": "other top-1% cited papers",
                "x": r4(notable[nc["x"]]), "y": r4(notable[nc["y"]]), "z": r4(notable[nc["z"]]),
-               "customdata": [f"{(t or "untitled")[:80]}{"…" if len(t or "") > 80 else ""} ({y})" for t, y in zip(notable["title"], notable["year"])],
-               **({"hovertemplate": hover} if config.get("context_hover", True) else {"hoverinfo": "skip"}),
+               **({"hovertemplate": hover,
+                   "customdata": [f"{(t or 'untitled')[:80]}{'…' if len(t or '') > 80 else ''} ({y})"
+                                  for t, y in zip(notable["title"], notable["year"])]}
+                  if config.get("context_hover", True) else {"hoverinfo": "skip"}),
                "marker": {"size": 2.5, "color": CONTEXT, "opacity": acc.get("context_opacity", 0.6)}}]
     stems = {"x": [], "y": [], "z": []}
     for r in land.iter_rows(named=True):

@@ -1,0 +1,21 @@
+# Creativity measures for ICLR-linked papers dated by first public appearance (min(first ICLR year - 1, corpus year)).
+output_dir: data/peer_review/redate_measures_v1
+link_dir: data/peer_review/link_iclr_v1
+lacuna_dir: data/lacuna-recombination-2026-11-06-v2
+lacuna_package: lacuna-recombination-2026-11-06-v2
+ref_measures_path: data/shaky_foundations/measures_v4/measures.parquet     # validation reference (same definitions)
+ref_prescience_path: data/shaky_foundations/prescience_v2/prescience.parquet
+cd_window_years: 5
+novelty_layer: f20000     # frozen at 2014, as in shaky_foundations
+vector_layer: c200000     # DSI centroid proxy, as in shaky_foundations
+future_years: 5
+recent_years: 3
+adoption_min: 3
+eps: 1.0e-5
+validation_years: [2016, 2019]
+n_validation: 2000
+population_years: [2020, 2021]   # reference papers for variation percentiles beyond measures_v4 (ICLR 2021-2022)
+n_population: 30000
+seed: 0
+duckdb_memory_limit: 24GB
+duckdb_temp_dir: /private/tmp/claude-501/s/106556625048/scratchpad/duckdb_tmp

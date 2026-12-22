@@ -46,6 +46,105 @@ blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--rul
 @media (max-width: 600px) { main { padding: 28px 16px 64px; } h1 { font-size: 24px; } }
 """
 
+CIRCUITS_CSS = """
+:root { --ink: rgba(0,0,0,0.84); --muted: rgba(0,0,0,0.56); --rule: rgba(0,0,0,0.1); --tint: #f7f7f5;
+        --accent: #b5532b; --toc-w: 230px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink);
+       font: 18px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+       -webkit-font-smoothing: antialiased; }
+header.title { border-bottom: 1px solid var(--rule); background: linear-gradient(#faf9f6, #fff); }
+header.title .inner { max-width: 1150px; margin: 0 auto; padding: 72px 24px 36px; }
+header.title h1 { font-size: 46px; line-height: 1.12; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 28px;
+                  max-width: 900px; color: rgba(0,0,0,0.9); }
+.byline { display: flex; gap: 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule);
+          padding-top: 14px; }
+.byline b { display: block; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; font-weight: 600;
+            color: rgba(0,0,0,0.45); margin-bottom: 2px; }
+main { max-width: 700px; margin: 0 auto; padding: 40px 24px 120px; }
+h2 { font-size: 27px; font-weight: 600; line-height: 1.25; margin: 64px 0 16px; padding-bottom: 10px;
+     border-bottom: 1px solid var(--rule); color: rgba(0,0,0,0.9); }
+h3 { font-size: 20px; font-weight: 600; margin: 40px 0 10px; color: rgba(0,0,0,0.88); }
+h2, h3 { scroll-margin-top: 24px; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(181,83,43,0.3); }
+strong { color: rgba(0,0,0,0.9); }
+li { margin: 6px 0; }
+table { border-collapse: collapse; width: 100%; margin: 20px 0 28px; font-size: 14.5px; line-height: 1.45;
+        display: block; overflow-x: auto; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+     border-bottom: 1px solid rgba(0,0,0,0.25); }
+:root { --wide: min(1150px, calc(100vw - 48px)); }
+figure, .wide { width: var(--wide); margin: 40px 0 8px calc(50% - var(--wide) / 2); }
+figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+p.caption { font-size: 14.5px; line-height: 1.55; color: var(--muted); margin: 10px 0 36px; }
+p.caption strong { color: rgba(0,0,0,0.75); }
+div[id$="_interactive"] { width: var(--wide) !important; margin-left: calc(50% - var(--wide) / 2) !important;
+                          height: 760px !important; }
+code { background: var(--tint); padding: 1px 5px; border-radius: 4px; font-size: 0.88em; }
+nav.toc { display: none; }
+@media (min-width: 1280px) {
+  body { padding-left: var(--toc-w); }
+  header.title { margin-left: calc(-1 * var(--toc-w)); padding-left: var(--toc-w); }
+  :root { --wide: min(1150px, calc(100vw - var(--toc-w) - 64px)); }
+  nav.toc { display: block; position: fixed; top: 0; left: 0; width: var(--toc-w); height: 100vh; overflow-y: auto;
+            padding: 40px 18px 40px 28px; font-size: 13px; line-height: 1.4; border-right: 1px solid var(--rule);
+            background: #fff; z-index: 5; }
+  nav.toc .toc-title { text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; font-weight: 600;
+                       color: rgba(0,0,0,0.45); margin-bottom: 12px; }
+  nav.toc a { display: block; color: var(--muted); border: none; padding: 4px 0 4px 10px;
+              border-left: 2px solid transparent; }
+  nav.toc a.h3 { padding-left: 22px; font-size: 12.5px; }
+  nav.toc a:hover { color: var(--ink); }
+  nav.toc a.active { color: var(--accent); border-left-color: var(--accent); }
+}
+#zoom { position: fixed; inset: 0; background: rgba(255,255,255,0.97); display: none; align-items: center;
+        justify-content: center; z-index: 50; cursor: zoom-out; padding: 24px; }
+#zoom img { max-width: 100%; max-height: 100%; }
+@media (max-width: 700px) { header.title h1 { font-size: 32px; } body { font-size: 17px; } .byline { gap: 24px; } }
+"""
+
+CIRCUITS_JS = """<script>
+document.querySelectorAll("figure img").forEach(function (im) {
+  im.addEventListener("click", function () { var z = document.getElementById("zoom");
+    z.querySelector("img").src = im.src; z.style.display = "flex"; });
+});
+document.getElementById("zoom").addEventListener("click", function () { this.style.display = "none"; });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.getElementById("zoom").style.display = "none"; });
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function update() { var i = 0;
+    heads.forEach(function (h, j) { if (h && h.getBoundingClientRect().top < 120) i = j; });
+    links.forEach(function (a, j) { a.classList.toggle("active", j === i); }); }
+  document.addEventListener("scroll", update, {passive: true}); update();
+})();
+</script>"""
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>", "", text).lower()).strip("-")
+
+
+def circuits_layout(body: str, title: str, byline: list[tuple[str, str]]) -> str:
+    """Wide figures with captions, a sticky table of contents and a title block (Transformer Circuits style)."""
+    body = re.sub(r"<h1>.*?</h1>\s*", "", body, count=1, flags=re.DOTALL)
+    toc = []
+    def head(m):
+        level, text = m.group(1), m.group(2)
+        sid = slug(text)
+        toc.append(f'<a class="h{level}" href="#{sid}">{re.sub(r"<[^>]+>", "", text)}</a>')
+        return f'<h{level} id="{sid}">{text}</h{level}>'
+    body = re.sub(r"<h([23])>(.*?)</h\1>", head, body)
+    body = re.sub(r"<p>(<img[^>]*>)</p>", r"<figure>\1</figure>", body)
+    body = re.sub(r"<p><em>(Figure \d+\.)</em>", r'<p class="caption"><strong>\1</strong>', body)
+    by = "".join(f"<div><b>{k}</b>{v}</div>" for k, v in byline)
+    return (f'<nav class="toc"><div class="toc-title">Contents</div>{"".join(toc)}</nav>\n'
+            f'<header class="title"><div class="inner"><h1>{title}</h1><div class="byline">{by}</div></div></header>\n'
+            f'<main>\n{body}\n</main><div id="zoom"><img alt=""></div>{CIRCUITS_JS}')
+
+
 MATHJAX = ('<script>window.MathJax = {tex: {inlineMath: [["\\\\(", "\\\\)"]], displayMath: [["\\\\[", "\\\\]"]]}};</script>'
            '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>')
 
@@ -76,6 +175,10 @@ def embed_fragments(html: str, base: Path) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("report_path")
+    parser.add_argument("--style", choices=["plain", "circuits"], default="plain",
+                        help="circuits: wide figures, sticky contents, title block (Transformer Circuits style)")
+    parser.add_argument("--byline", action="append", default=[], metavar="LABEL=TEXT",
+                        help="title-block entry for --style circuits, e.g. --byline 'Updated=22 December 2026'")
     args = parser.parse_args()
 
     md_path = Path(args.report_path)
@@ -89,9 +192,14 @@ def main():
     # Paragraphs that are entirely italic (figure captions, the subtitle line) get the caption style;
     # inline emphasis inside ordinary text is left alone.
     body = re.sub(r"<p><em>(.*?)</em></p>", r'<p class="caption">\1</p>', body, flags=re.DOTALL)
+    if args.style == "circuits":
+        byline = [tuple(b.split("=", 1)) for b in args.byline]
+        inner, css = circuits_layout(body, title, byline), CIRCUITS_CSS
+    else:
+        inner, css = f"<main>\n{body}\n</main>", CSS
     html = (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{title}</title><style>{CSS}</style>{MATHJAX}</head>\n<body><main>\n{body}\n</main></body></html>\n')
+            f'<title>{title}</title><style>{css}</style>{MATHJAX}</head>\n<body>\n{inner}\n</body></html>\n')
     out = md_path.with_suffix(".html")
     out.write_text(html)
     print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")

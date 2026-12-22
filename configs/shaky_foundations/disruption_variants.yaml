@@ -1,0 +1,10 @@
+output_dir: data/shaky_foundations/disruption_variants_v1
+# CS factor model (factors_v9) refitted with CD5 replaced by DI^nok, DI5 and DI5^nok (build_oa_cs_disruption, Midway3).
+measures_path: data/shaky_foundations/openalex_cs_v1/measures.parquet
+variants_path: data/shaky_foundations/openalex_cs_v1/disruption_variants.parquet
+factors_dir: data/shaky_foundations/factors_v9
+factor_names: {F1: Disruption, F2: Surprise, F3: Impact, F4: Convergence}
+variants: [cd5_re, di_nok5, di5, di5_nok]
+parallel_n: 200000
+parallel_reps: 10
+seed: 0

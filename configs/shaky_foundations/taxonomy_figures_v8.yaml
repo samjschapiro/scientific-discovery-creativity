@@ -8,14 +8,14 @@ extra_measures_paths: []
 # v6: factors_v9 (Lockhart surprise replaces atom DSI; his prescience and emergence added; fifth factor F5 Surprise).
 # v5: landmarks by rule (the most-cited 0.01% of each year), replacing v4's hand-picked list.
 # v3: factors_v9, window 1990-2019 (v2: factors_v4, 2010-2019). Same four factors.
-factor_names: ["F1 | Disruption", "F2 | Surprise", "F3 | Impact", "F4 | Convergence"]
+factor_names: ["Disruption", "Surprise", "Impact", "Convergence"]   # plain names (no F-numbers) for the report
 measure_labels:   # Figure 2 rows: measure name and the work that introduced it
   l_surprise: "Surprise (Lockhart et al. 2026)"
   l_prescience: "Prescience (Lockhart et al. 2026)"
   l_emergence: "Emergence (Lockhart et al. 2026)"
   size_H1: "Loop closing (Luo & Evans 2026)"
   size_H0: "Gap closing (Luo & Evans 2026)"
-  cd5: "Disruption, CD5 (Funk & Owen-Smith 2017)"
+  cd5: "Disruption index (Funk & Owen-Smith 2017)"
   fang_g: "Generalization share (Fang & Evans 2025)"
   log_refs: "References"
   fang_f: "Foundation share (Fang & Evans 2025)"
@@ -29,8 +29,8 @@ scatter:
   y: F2
   name: surprise_vs_convergence
   unlabelled_landmarks: {size: 4, alpha: 0.35}   # 2,262 landmarks in the full corpus
-  xlabel: "Convergence (F4): closes a gap or loop in the field's concept space, percentile"
-  ylabel: "Surprise (F2): unexpected to the field a year before, percentile"
+  xlabel: "Convergence: closes a gap or loop in the field's concept space, percentile"
+  ylabel: "Surprise: unexpected to the field a year before, percentile"
   quadrants: ["surprising and convergent", "surprising, not convergent", "convergent, not surprising", "neither"]
 
 landmark_rule:

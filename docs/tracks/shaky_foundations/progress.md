@@ -880,3 +880,232 @@ Run with `bash scripts/shaky_foundations/established_only.sh`.
 - Landmarks (top 0.01%/year of all CS) = 3,151, 2,262 in sample; figures draw only the 10 named ones prominently. GANs 2014
   not CS-tagged in OpenAlex. OpenAlex duplicate records: label goes to the most-cited record.
 - Figure 1 (landmarks_3d_v6) now shows Surprise, Convergence and Impact, coloured by Generalization. Report updated in place.
+
+### 2026-12-12 report: reproduction (moved out of the report)
+```
+sbatch scripts/shaky_foundations/midway/build_oa_cs.sbatch   # on Midway3
+bash scripts/shaky_foundations/build_openalex_cs.sh
+bash scripts/shaky_foundations/analyze_factors_v9.sh
+bash scripts/shaky_foundations/taxonomy_figures_v8.sh
+bash scripts/shaky_foundations/factor_case_studies_v6.sh
+bash scripts/shaky_foundations/landmarks_3d_v6.sh
+bash scripts/shaky_foundations/report_numbers.sh
+bash scripts/shaky_foundations/render_report.sh docs/reports/2026-12-12_creativity_taxonomy_lockhart/report.md
+```
+Report rewritten to docs/claude_writing_context.md: plain factor names (no F-numbers, also in figures), "metric"/"dimension"
+throughout, Kedrick labels called "papers that opened a problem" (avoids clash with Luo & Evans gaps), no code or paths.
+
+## 2026-12-17: all 19 disciplines, 1993–2019 (`build_oa_fields`, Midway job 65358306)
+
+Jerry Luo approved using his persistent-homology outputs for every discipline (`/project/jevans/jerryluo8/openalex_embeddings/ph_info/<field>/homology_papers_<y>.p`, 19 OpenAlex level-0 fields, 1990–2025) and his per-field corpora (`works_for_<field>_with_concepts.parquet`). His pipeline code (`homology_paper_gather.py`) is not readable from our account and is not needed: the outputs exist.
+
+- `scripts/shaky_foundations/midway/build_oa_fields.py` (+ `.sbatch`): build_oa_cs.py widened to all fields and 1993–2019 (emergence starts 1993; Fang & Evans F/G end 2019).
+- Field membership = Jerry's corpora, so a corpus work that fills no hole is a true non-filler (the CS 2010–19 build had to assume this). Hole sizes are per (work, field): each field has its own concept map. NULL where a field-year has no homology file.
+- Smoke test: hole step on CS 2015 reproduces Jerry's `cs_hole_fillers_per_work_2010_2019` exactly (190,182 work-dimension rows, identical death percentiles and counts).
+- Outputs in `~/sdc_tmp/oa_fields/`: `measures.parquet` (work-level), `fields.parquet` (work × field holes), `notable.parquet` (top 1% per field-year), `holes_missing.txt`.
+
+## 2026-12-17: four dimensions in every field and era (`factors_by_field_v1`)
+
+factors_v9 settings refit in each of 19 fields × 4 eras (all 1993–2019, 1993–2001, 2002–2010, 2011–2019); within field-year percentile ranks; 4 varimax factors; random 2M rows per cell above that size; congruence with the CS 2010–19 loadings after one-to-one matching. Biology and medicine have no hole data before 2005 (no early cell).
+
+- **Disruption, Surprise and Impact are universal:** congruence ≥ .96 in all 74 cells (median .99).
+- **CS reproduces the paper's solution** (1.00 on all four) despite Jerry's narrower CS corpus and the longer window.
+- **No drift across eras:** each field's congruences move ≤ .04 between eras, except chemistry Convergence (.82 → .73) and environmental science (.84 → .65, small n).
+- **Convergence: same core everywhere, different companions.** ≥ .94 in 15 of 19 fields (all eras); .87 psychology, .75 chemistry and biology, .70 environmental science. In those fields gap and loop closing still define the factor (H0 .64–.70, H1 .47–.71), but long reference lists load positively on it (biology and chemistry +.49 vs −.20 in CS; citations +.20) and, in environmental science, emergence (−.51) and new pairs (−.42) load negatively.
+- **Parallel analysis keeps 4 in 15 fields, 5 in medicine, materials science, chemistry and environmental science** (fifth eigenvalue 1.00–1.06, barely above the null).
+- Figure `factors_by_field_v1_congruence`. Run with `bash scripts/shaky_foundations/factors_by_field.sh` (~5 min locally on the copied Midway outputs in `data/shaky_foundations/openalex_fields_raw/`).
+
+## 2026-12-17: Cross-field rigor (cross_field_rigor_v1) and factor interactions (factor_interactions_v1)
+
+**Cross-field.** 19 fields × 1993–2019, compared with an equal-weight pooled solution (pooled vs CS v9: .997/.996/.998/.957).
+- Disruption, Surprise, Impact ≥ .97 in every field. Split-half ceiling ≥ .9996; chance floor (95th pct, permuted measures) ≤ .79; bootstrap CIs ±.01.
+- Convergence (four factors): .81 environmental science, .88 biology, .89 chemistry, .91 mathematics, ≥ .95 elsewhere.
+- With five factors, Convergence is .97–.99 in all of those fields. The fifth factor is reference/citation volume in biology and CS (log_refs −.86/−.87), emergence + new pairs in environmental science, and H1 alone in art (art five-factor Convergence .73). When forced to four, this factor is absorbed into Convergence in some fields and into Disruption in others. Disruption drops to ~.90 in natural sciences with five factors.
+- Annual: medicine 2011 Convergence .27 is a near-tie of the 4th/5th eigenvalues (1.145 vs 1.101), not a data fault (hole-filling shares normal); five factors recover .92–.99.
+- Invariance (ML, CFI/RMSEA): simple-structure CFA configural CFI .85 (cross-loadings). ESEM configural CFI .95, RMSEA .072; metric (equal loadings) CFI .88, RMSEA .072. ΔCFI −.08 fails Chen's .01 rule, ΔRMSEA ≈ 0 passes. Same pattern without the four outlying fields. Independence-model RMSEA .18, so CFI is interpretable. Scalar step uninformative (percentiles within field-year).
+- Robustness (promax, within-year-only ranks, ≥5 citations): same picture.
+- Figure: figures/nature_cross_field_figure_v1_cross_field.
+
+**Interactions (CS 2010–2019, 3.26M).**
+- Low Impact (≤20th pct) & high (≥80th) Disruption, Surprise, Convergence: 8,713 papers vs 5,211 expected under independence (1.67×). They have short reference lists (median 9 vs 22), 99% fill a hole, median 5 citers. Long-run citation percentile is lower than other low-impact papers (.10 vs .19 median) and none reaches the 2025 top 10%. Among low-impact papers, the mean long-run citation percentile falls with each additional high factor (.24, .18, .17, .13): no delayed-recognition signal.
+- Surprise × Convergence: the score-based interaction (OR 1.10–1.19 for top-1%) is an artifact. The regression Convergence score for the ~88% of papers that fill no hole is set by small weights on other measures (non-monotone grid). Using hole filling directly: Surprise × fills OR 1.015 (z 0.8) for top 1%, 0.97 (z −0.2) for landmarks. Surprise's slope is the same for fillers and non-fillers.
+
+## 2026-12-17: Disruption-index variants (build_oa_cs_disruption, Midway job 65366930; disruption_variants_v1)
+
+- Counts recomputed from OpenAlex references for all 3,257,167 CS works. The window is citing years t+1..t+5, which reproduces Jeff's cd5 for 98.9% of works (corr .998); the t..t+5 window gives 24.6%. Output ~/sdc_tmp/oa_cs/disruption_variants.parquet → data/shaky_foundations/openalex_cs_v1/.
+- Refit on the 3,250,436 works with ≥1 citer (same sample for all):
+
+  | variant | ρ refs | ρ citers | Disruption congruence | index loading | refs loading | citers loading | fang_g loading |
+  |---|---|---|---|---|---|---|---|
+  | CD5 | −.27 | −.26 | 1.000 | .84 | −.63 | −.38 | .84 |
+  | DI^nok | −.41 | −.12 | .994 | .93 | −.64 | −.26 | .87 |
+  | DI5 | −.67 | −.13 | .979 | .91 | −.83 | −.31 | .69 |
+  | DI5^nok | −.56 | −.26 | .989 | .89 | −.78 | −.39 | .72 |
+
+- DI5 = 1 by construction for papers with <5 references (no citer can share 5), so it encodes reference length more, not less. DI^nok falls steadily with reference count (mean .53 for 1–4 refs to −.60 for 80+). Reference dependence is intrinsic to citer-overlap indices; DI^nok reduces only the citation-volume dependence.
+- Other factors unchanged (≥ .974). Disruption is robust to the choice of index; only a null-model-normalized CD would remove the reference link by construction.
+
+## 2026-12-17: Citation-time measures added to the CS factor model (build_oa_cs_temporal, job 65376390; factors_extended_v1)
+
+- From cites_per_year. Last complete citing year L = 2022 (2023 is 75% of 2022; 2024 nearly empty), so windows run 4 years (2019 papers) to 13 years (2010). Within-year ranks make them comparable.
+- half_life (median citation age, interpolated; median 2.75 y) and sb_B (Ke et al. 2015; median 0.5, 99th pct 12.2; 3.4% peak in the publication year). 3,253,612 of 3,256,886 papers have both.
+- 13 measures: parallel analysis keeps 5 (eigenvalues 2.19 2.07 1.39 1.15 1.08 vs null ~1.01).
+  - k=4: published factors .975–1.000; the two new measures go to Impact negatively (−.59/−.65; communality .40/.45).
+  - k=5: published four 0.998–1.000. New factor: half_life +.82, sb_B +.79, 5-y citations −.20. Promax max |φ| .23.
+  - k=6: references/citations split off as well (as in forced-5 on 11 measures).
+- Only two indicators, both from the same yearly citation series, so the factor is partly a shared-source factor; a third, independent indicator would strengthen it.
+- Negative citations not yet added: no full-coverage source (repo critique atoms cover pilot foundations only).
+
+## 2026-12-17: Uzzi, Rao-Stirling, reference age, patent citations (build_oa_cs_extra, job 65377131; factors_extended_v2)
+
+- Uzzi z: journal pairs of references per citing year, population = that year's CS sample. Null: 10 permutations of reference journals within (citing year, reference year). sd floored at 1. uzzi_z10 median −5.6, uzzi_zmed median 2.6; 97% coverage.
+- Rao-Stirling: top level-1 concept (284 fields); distance = 1 − cosine of citing profiles (1/20 sample of 2010–2019 citations; mean distance .92). rs_refs median .51, rs_citers .47.
+- Reference age: mean (median 8.6 y) and CV. Patent citations from Reliance on Science (pcs_oa_uspto, all rows conf ≥ 4): 9.0% of CS works cited.
+- 20 measures, 3,146,877 papers. Parallel analysis keeps 7 (eigenvalues 2.31 2.16 2.00 1.60 1.42 1.12 1.09; null ≈1.01).
+- k=7: published four .995/.999/.980/.970. New factors:
+  - Interdisciplinarity: rs_citers .84, rs_refs .78, citations .38, references .35.
+  - Journal-pair conventionality: uzzi_zmed .86, uzzi_z10 .85, ref_age_cv −.34. High = conventional.
+  - Delayed recognition: half_life .81, sb_B .78.
+- Uzzi atypicality does not load on Surprise (−.03/−.01). Rao-Stirling does not load on Convergence (−.05/−.01). Patent citations go to Impact (.53); mean reference age to Impact (−.51); reference-age spread is weak (−.34 conventionality, −.33 disruption).
+- Variance (20 measures): D 10.4, S 9.9, Interdisc 8.9, Conventionality 8.6, Impact 7.6, Delayed 7.0, Convergence 6.1; total 58.5%.
+- With k=4 the diversity measures pull Convergence apart (congruence .54), so k=7 is the right model with these measures.
+- Each new factor is a doublet whose two indicators share construction: z10/zmed come from the same pair z-scores; rs_refs/rs_citers share the field map.
+
+## 2026-12-17: Creativity-only extension (factors_extended_v3): eleven + Uzzi z10/zmed + Rao-Stirling of references
+
+- The reception metrics (half-life, sleeping beauty, citer diversity, reference age, patents) were dropped: they measure reception, not creativity.
+- 14 measures, 3,156,436 papers; parallel analysis keeps 5 (eigenvalues 2.15 2.02 1.76 1.25 1.18 vs ≈1.01).
+- k=5: published four .999/.998/1.000/.974. Fifth = journal-pair conventionality (zmed .87, z10 .85; diversity of references −.45). 12.4% of variance; total 59.8%. Promax max |φ| .19.
+- Uzzi scores on Surprise: .00/−.02. Diversity of references splits: −.50 Convergence, −.45 Conventionality, ≈0 elsewhere.
+- Convergence is slightly diluted: H0 .64, H1 .58, plus references −.35, new pairs −.34.
+- With k=4, the Uzzi scores take over the Convergence slot (congruence .45), so k=5 is the right model with these measures.
+
+## 2026-12-17 — Creativity extension plus patent citations (factors_extended_v4)
+- Config `configs/shaky_foundations/factors_extended_v4.yaml`: v3 (eleven + uzzi_z10, uzzi_zmed, rs_refs) plus patent_cites. 15 measures, 3,156,436 papers.
+- Parallel analysis keeps 5 (eigenvalues 2.15 2.05 1.76 1.34 1.18 vs null ≈1.01). k=5 congruence D .999, S .997, I .997, C .970; promax max |φ| .19.
+- Patent citations join Impact (.50, communality .32; Convergence .22); they get their own factor only at k=8. Impact: foundation share .80, citers .70, patents .50.
+- Fifth factor unchanged (Conventionality: uzzi_zmed .86, z10 .85, rs_refs −.45). Variance D 13.1, S 13.4, I 9.5, C 9.0, Conventionality 11.6; total 56.6%.
+
+## 2026-12-20 — Site update; citation-context extraction for reuse effective rank
+- schapiro.ai/science-review updated (site repo commit 32467a5) with the cross-field results only (19 fields, 1993–2019: abstract sentence, main finding 2, Results section + Figure 3, field-relative limitation, Methods "Fields" and "Testing equal weights", refs Asparouhov & Muthén, Chen, Lorenzo-Seva & ten Berge). Excluded: added metrics, disruption variants, interaction/low-impact. Source: `docs/reports/2026-12-12_creativity_taxonomy_lockhart/report_site.md` (+ rendered `report_site.html`); `report.md` keeps the full version.
+- Reuse effective rank (idea from Lav's bialgebra paper and a follow-up proposal): effective rank of the embedded citation contexts of the papers citing a work (forward) and of the work's contexts citing its references (backward). Data: lab S2AG Dec 2024 snapshot on Midway (`/project/jevans/S2AG_Dec_2024_snapshot/citations/`, 217 gzip JSONL files with contexts + intents; the parquet copy lacks contexts). ~37% of links carry contexts in a 300k-link sample (all fields).
+- Job 65602790: `scripts/shaky_foundations/midway/build_oa_cs_contexts.py` maps CS works to S2 corpus ids (DOI, then MAG) and extracts forward/backward links with contexts + a coverage table. Design notes for the next step: unit = citing paper (merge its near-duplicate snippets), fixed number of citers per work (e.g. 20), centre before SVD, rank from singular values of the m×d matrix.
+
+## 2026-12-20 — Prescience dropped (factors_v10)
+- `configs/shaky_foundations/analyze_factors_v10.yaml` (+ `scripts/shaky_foundations/analyze_factors_v10.sh`): v9 without l_prescience (it is surprise(t−1) − surprise(t+2): shares a term with surprise and uses post-publication data). 10 measures, 3,256,886 papers.
+- Parallel analysis keeps 4 (eigenvalues 2.07 1.60 1.24 1.14 vs null ≈1.00; 5th 0.92). Varimax order already D, S, I, C. Congruence with v9: D .999, S .984, I .998, C .982.
+- Surprise: new concept pairs .71, surprise .70, emergence .66 (balanced; v9 was surprise .79, prescience .76, pairs .59, emergence .56). Surprise also loads .27 on Convergence. Convergence H0 .75, H1 .76. Disruption cd5 .84, fang_g .83, refs −.64. Impact fang_f .90, citers .70.
+- Variance D 19.7, S 14.9, I 13.1, C 12.7; total 60.5%.
+- Gap-opener AUC vs neither: Surprise .568 (v9 .526), Convergence .332 (v9 .343).
+- Downstream analyses (landmarks, figures, cross-field, extensions, report) still use v9.
+
+## 2026-12-20 — Downstream rerun on factors_v10; report updated
+- New configs (all point at factors_v10, prescience removed from measure lists/labels): taxonomy_figures_v9 (+ VGG label offset, new optional scatter `quadrant_top_y` = 0.51 in taxonomy_figures.py), factor_case_studies_v7, landmarks_3d_v7 (+ word2vec offset), report_numbers_v2, factor_interactions_v2, disruption_variants_v2, cross_field_rigor_v2, nature_cross_field_figure_v2, factors_extended_v5 (= v2 measures, 19 metrics), factors_extended_v6 (= v4 creativity-only).
+- Key changes vs v9: surprise top/bottom decile hit rate 8.3% → 11.8% (1.42×; was 1.84×). Landmarks: 1,332/2,262 above median on surprise (was 1,487); convergence top third 655, bottom third 1,014; median convergence pct .38. Promax max |φ| .19 (D–I); S–C .10. Low-impact & high D+S+C: 6,330 vs 5,211 expected (1.21×; was 8,713). Surprise × fills OR .97 (z −1.8). Problem-openers AUC vs neither: Surprise .57, Convergence .33.
+- Cross-field (v2): D ≥ .98, S ≥ .99, I ≥ .99 in all 19 fields; Convergence ≥ .95 in 16, .90/.91/.92 in chemistry, biology, mathematics (fifth factor = refs + citations everywhere it matters, incl. environmental science, which is now .96). Shuffled floor ≤ .82. ESEM configural CFI .956 RMSEA .072 → metric CFI .948 (ΔCFI .007 < .01) RMSEA .044: metric invariance now holds by Chen's rule (RMSEA_null .17, so CFI informative).
+- Extended v5: PA 7; congruence .97–.99; shares D 10.9, Interdisciplinarity 9.3, Conventionality 9.0, S 7.9, I 7.9, Delayed recognition 7.4, C 6.5 (total 58.9%); Uzzi on S .00/−.01; patents → I .54; ref age → I −.50; max |φ| .24. Extended v6: PA 5, Epistemic location unchanged.
+- report.md and report_site.md updated to ten metrics (backups in the session scratchpad); rendered. Site NOT yet republished.
+- Problem-opener commentary added (finding 6 retitled "Opening a problem is divergent; closing one is convergent"; Results section adds surprise AUCs .57 vs no new combination, .52 vs other papers with one, plus an interpretive paragraph). Site republished with the ten-metric version (site repo commit b76781e).
+- Opener profile (`src/shaky_foundations/scripts/opener_profile.py`, config `opener_profile.yaml`, output `opener_profile_v1`): readable stats replacing AUCs. Openers vs no-new-combination vs other new-combination papers: Convergence median pct 23/47/35, bottom fifth 46%/22%/33%, close a gap 9%/15%/11%; Surprise dimension median 60/48/55, top fifth 30%/18%/26%; new concept pair 47%/26%/39%; emergence median pct 54/44/50; **model-based surprise median 48/60/56 (openers lower)**; Disruption/Impact ~50. So the Surprise-dimension gain comes from new pairs (built into Kedrick's labels) and emergence, not model-based surprise; the "openers combine unexpected concepts" commentary published earlier was wrong. Report rewritten (finding 6 back to "opposite of closing one"; Results table). Site not yet republished.
+- Site republished with the corrected problem-opener section (site repo commit 26727a5).
+- Opener section simplified to openers vs the average paper (new pair 47% vs 28%, gap 9% vs 12%, model-based surprise pct 48 vs 50 against the full sample); site republished (26727a5 → next commit).
+
+## 2026-12-20 — Session wrap-up: naming, extraction results, site history, open items
+- **Fifth dimension named "Epistemic location"** (user's choice, 2026-12-17) in factors_extended_v4/v6 (Uzzi z10/zmed + rs_refs; high = familiar source mix from an established region, low = sources spanning distant regions). Not "Conventionality". See notes.md for the interpretation.
+- **Citation-context extraction (job 65602790) finished** in 3.5 min, 0 failed files. 3,171,604 of 3,257,167 CS works mapped to S2 (3,033,896 by DOI, 137,708 by MAG). Forward links 139.8M (62.3M with contexts, 45%); backward 106.4M (48.1M with contexts). Works with ≥5/10/20/50 citing papers with contexts: 2.36M / 1.49M / 726K / 212K; with ≥5/10/20/50 references with contexts: 1.98M / 1.65M / 989K / 148K. Outputs on Midway in `/scratch/midway3/$USER/sdc_oa_cs_contexts/` (s2_map.parquet, forward/, backward/, coverage.parquet). Scratch is purged periodically: copy or rebuild before relying on it. Next step (not started): embed contexts on a GPU node, compute forward/backward effective rank.
+- **Site (schapiro.ai/science-review) history this session**, all from `report_site.md` via a builder that strips the added-metrics section, disruption variants and interaction/low-impact analyses from `report.md`: 32467a5 cross-field results; e575a59 abstract rewritten for the 19-field scope; b76781e ten-metric version + opener commentary (later found wrong); 26727a5 corrected opener section; 19a4adb openers vs the average paper.
+- **Open decisions / not done:** restructure the report's extension section around the five-dimension creativity-only fit (v6) with reception metrics in a supplement (offered, not approved; report still shows the seven-dimension v5); negative citations (scite vs own classifier vs skip); main finding 6 wording "opposite of closing one" is stronger than the data (user: fine for now); Google Doc not updated with any 12-17/12-20 results; Owen's comments; Huadong 6/7; bialgebra Discussion paragraph; nature_figures and approach_schematic configs (Google Doc figures) still on factors_v9 with prescience; nothing in this repo committed since 6a69a71.
+
+## 2026-12-20 — Reuse effective-rank chain submitted (Midway jobs 65609555 → 65609557 → 65609558)
+- Scratch was over its 100 GB soft quota (122 GB); deleted the DuckDB working databases of finished builds (sdc_oa_cs, sdc_oa_cs_disr, sdc_oa_cs_extra, sdc_oa_fields work.duckdb; sdc_oa_cs_contexts map.duckdb; ~94 GB, all re-creatable by rerunning the builds). Now 31 GB.
+- `build_oa_cs_reuse_units.py` (CPU): one unit per (focal work, other paper), distinct contexts joined, ≤1,000 chars; works with ≥10 units keep 20 in hash order (first m = random sample); forward (citers' contexts) and backward (the work's contexts about its references); 16 shards by hash(focal).
+- `embed_reuse_units.py` (4 × GPU array on jevans-gpu): all-MiniLM-L6-v2 via transformers, mean pooling + L2 norm, fp16, 128 tokens; weights cached at /scratch/midway3/$USER/hf (offline on compute nodes).
+- `reuse_rank.py` (CPU): per work and direction, effective rank (Roy & Vetterli: exp entropy of normalised singular values of the centred m×d matrix) at m = 10 and 20; mean pairwise cosine at m = 10; forward/backward alignment = share of centred forward variance in the top-3 backward principal directions, with a null pairing each work's forward units with another work's backward units. Output reuse_rank.parquet (scratch + ~/sdc_tmp/oa_cs).
+- Submit with `scripts/shaky_foundations/midway/submit_reuse_rank.sh` from ~/sdc_tmp/oa_cs.
+- **v1 ranking (65609558, 4 min):** er_sv at m=10 sits near its ceiling (forward median 8.63 of 9, p10–p90 8.08–8.78); backward 7.76 (5.87–8.72), pulled down by identical texts (one sentence citing several references). Alignment median .076 vs null .017. corr(er_f10, er_b10) .06.
+- **v2 ranking (`reuse_rank_v2.py`, job 65611432, 7.5 min)** → reuse_rank_v2.parquet: dedupe (normalised exact text, then cosine ≥ .95), then per m ∈ {10, 20}: average-linkage cluster counts cut at similarity .5/.6, er_sv, er_sq, er_sim (eigenvalues of the uncentred similarity matrix, the original proposal), mean cosine. Median distinct of 20 sampled: forward 20, backward 17. Forward m=10: clusters50 median 6 (p10 4, p90 8), clusters60 8 (5–9), er_sv 8.65 (8.41–8.79), er_sq 7.77, er_sim 6.19 (4.98–7.31). Backward m=10: clusters50 6 (4–8), er_sim 6.45. Spearman: er_sim vs mean cosine −.96 (it is a similarity index); clusters50 vs cosine −.83; clusters50 vs er_sim .90. Alignment .079 vs null .017 (n 851K). Forward vs backward clusters60 ρ .16. Recommendation: clusters50 at m=10 as "distinct uses out of 10"; drop er_sv/er_sq.
+
+## 2026-12-20 — Distinct uses vs the four dimensions (reuse_relations_v1, factors_extended_v7)
+- Distinct uses = clusters of 10 contexts at cosine 0.5 (reuse_rank_v2). Forward 1.46M papers, backward 1.49M, alignment 0.85M of 3.26M.
+- Spearman with dimensions all |rho| <= .06: forward D .05, I .05, S .00, C -.03; backward D .05, I .06, C -.04. Decile means move 5.67 -> 5.85 (forward, D) and 6.11 -> 6.46 (backward, I). OLS on four dims + citers + refs: R2 .012-.013; largest beta Disruption .13 (forward).
+- Landmarks (331 with data) median 6 distinct uses, same as everyone (forward pct .51 vs .54); alignment lower (pct .19 vs .50).
+- Coverage depends on impact: forward measure exists for 10% of the bottom impact decile, 83% of the top.
+- Factor fit (851K papers with both): parallel analysis keeps 5 (5th eigenvalue 1.10 vs null 1.00); 5th factor = the two reuse measures (.70 each), four dimensions intact (congruence >= .977). But forward and backward correlate only .19, so the factor is thin.
+- Profile (reuse_relations_v2, opener-style; percentiles among papers with the measure, many >= 9 of 10, few <= 3): forward many (78K) vs average: Disruption 55 vs 50, Impact 54, Convergence 46, Surprise 49; largest single metric generalization share 57 (d .18), disruption index 56 (d .14). Few (139K) mirror image (D 45, I 47, C 52). Backward many (135K): D 55, I 54, C 45, S 51; disruption index 57 (d .16). All d <= .18, vs openers' Convergence 23 vs 50.
+
+## 2026-12-22 — Landmark robustness and award-defined landmarks (landmark_robustness_v1)
+- Award list (cs_awards_v1.csv): 98 test-of-time (13 venues, 2010–2016 papers) + 697 best-paper (Jeff Huang list, 2010–2019), gathered from public pages by a subagent; some pub_years inferred as award_year − 10 (matched with ±1 year). Matched by normalised title, most-cited record: 73/98 test-of-time, 166/697 best paper (CHI 26/193; unmatched papers are mostly absent from the analysed sample, not title mismatches: 4 of 556 found under another year).
+- Citation landmarks robust to cutoff (0.01/0.1/1%), window (cites to 2025 vs 5-year citers) and ranking base: surprise median 54–60, convergence median 38–42, bottom third 43–45% vs top third 24–32%.
+- Award landmarks differ on convergence: test-of-time median 65 (47% top third, 27% bottom), best paper 56 (44% / 33%); surprise 69–70; disruption 21. Only 31 of 73 test-of-time and 6 of 166 best papers are citation landmarks.
+- Report's "2,262 landmarks" = top 0.01% among all CS works of the year (notable.parquet), not the 3.26M sample (331 there).
+- Site: award section added (site commit 7a69dfb), then corrected (b6a0a2c).
+- Matching bug fixed: measures.parquet stores titles for only ~8% of works (top-cited), so v1 title matching missed most award papers. Midway lookup of the OpenAlex works snapshot by normalised title (lookup_oa_works.py, job 65725719, 2 min; award_lookup_v1/lookup.parquet) → landmark_robustness_v2: 441 best papers (was 166) and 75 test-of-time (was 73) with all ten metrics.
+- v2 results: best paper surprise 66, convergence 59 (45% top third, 29% bottom; ~5 SE), disruption 27, impact 84; test-of-time surprise 65, convergence 64 (45% / 29%; ~2 SE), disruption 24. Overlap with top 0.01%: 31/75 and 6/441. Without ICSE (62) median 58; without CHI (59) 64; CHI best papers alone median 33.
+- Still unmatched: 197 best + 20 test-of-time not found by title in OpenAlex ±1 year; 44+2 in OpenAlex as CS but lacking a metric; 11 not CS-tagged.
+- Nobel prize papers (Li, Yin, Fortunato & Wang 2019, Harvard Dataverse doi:10.7910/DVN/6NJ5RN, MAG ids): Dataverse returned 504 all afternoon from both local and Midway; not yet downloaded. lookup_oa_works.py already accepts MAG ids (mags.csv).
+
+## 2026-12-22 (cont.) — Awards 1996–2019, Cozzarelli, field-data scoring (award_profile_v1)
+- cs_awards_v2.csv = v1 + Jeff Huang best papers 1996–2009 (1,061 best + 98 test-of-time). cozzarelli_v1.csv: 79 PNAS Cozzarelli papers 2006–2019 (2005 and most of 2012 missing; pnas.org blocked, list from NAS/press copies; 9 DOIs).
+- Midway lookup v2 (job 65727037; titles 1990–2020) → award_lookup_v1/lookup_v2.parquet.
+- award_profile.py: scores in the 19-field data (within field-year ranks, pooled cross-field loadings, field's own correlations). Scored: CS best 692, CS test-of-time 74, Cozzarelli 68.
+- Disruption, surprise, impact agree with CS-data scores (rho .98–.99); convergence only .76 and medians differ (51 vs 61) although gap/loop labels are identical in both builds (2.9M overlapping papers, 100% agreement). ~89% of papers close no gap, so convergence percentiles are mostly ties and medians are scoring-sensitive → report the share closing a gap instead.
+- Gap closing: CS best 32.8% vs 11.6% base (2.8×), test-of-time 33.8% (3.0×), Cozzarelli 27.9% vs 17.9% (1.6×). CS top-cited comparison: 0.01% 18%, 0.1% 17%, 1% 14% → award premium not explained by citations. Biology top-cited 27% vs Cozzarelli biology 46% (n 24); physics 14–18% vs 31% (n 13); medicine 0/9.
+- CS best papers by period (1996–01, 02–07, 08–13, 14–19; n 56/138/196/302): impact 80/90/92/83, surprise 75/75/55/69, disruption 57/40/27/27, gap-closing ratio 3.6/2.9/2.8/2.7. Within-venue slopes per year: disruption −0.75 (se .17), impact −0.65 (.16; not monotonic), surprise −0.01, convergence −0.24.
+- DBLP API returns a bot check (Anubis, HTTP 202) from local and Midway → switched to Crossref title search for unmatched papers.
+- Crossref title→DOI for 404 unmatched titles: 94 DOIs (cs_awards_v3, cozzarelli_v2). Nobel papers from Kedrick et al. replication data (figure4_data_nobel.csv, 89 flagged 1980–2007; 34 in 1993–2007; nobel_kedrick_v1.csv). Midway lookup v3 (job 65729475; DOIs + MAG ids).
+- award_profile.py v2: gap flag bug fixed (rank_within had replaced size_H0); MAG matching; tests (sign tests vs 50, gap vs base and vs top-cited, bootstrap CIs, Holm within set); trends with venue FE + venue-clustered SEs.
+- award_profile_v2 results: CS best 710 (impact 87, surprise 69, disruption 30, gap 33% vs 12% base, ratio 2.84 [2.55, 3.13], vs top 0.01% 18%; all Holm-significant except convergence median); CS test-of-time 75 (99/65/23, gap 3.03 [2.1, 4.0]); Cozzarelli 76 (impact 92, disruption 21 significant; surprise 53 and gap 1.52 [0.96, 2.10] not after Holm); Nobel 32 (impact 98, surprise 82 significant; disruption 20 Holm p .10; gap 1.63 n.s.).
+- CS best trends 1996–2019 (venue FE, clustered): disruption −0.71/yr (Holm p .004; 53→27), impact −0.63/yr (Holm p .001 but rose then fell 81/90/92/83), surprise/convergence/gap n.s. Gap premium by period 3.95/2.86/2.75/2.68.
+- Report + site updated (site commit de6fc2b): new section "Award-winning papers close gaps more often than the most-cited", abstract sentence (user-approved wording, adapted), finding 5, Methods.
+
+## 2026-12-22 — Award eligible-pool analysis (award_pool_v1)
+- `award_pool.py` + `configs/shaky_foundations/award_pool.yaml` → `data/shaky_foundations/award_pool_v1/`. Pools: CS best paper and test-of-time = all papers in the same DBLP venue-year as a winner (S2 Dec 2024); Cozzarelli = all PNAS papers 2006–2019. Nobel too small for a pool.
+- Logit with venue-year (or year) fixed effects, venue-clustered SEs (conditional logit hit recursion limits on venue-years with thousands of papers).
+- CS best paper (50,297 papers, 810 awards): impact OR 2.20/SD, disruption OR 0.64/SD, surprise 1.10 (p .06), gap 0.98 n.s. once venue-year is held fixed. No interaction survives Holm (Surprise×gap, D×Impact, D×Surprise, D×gap all ~1).
+- Profile award rates per 1,000 (CS best): all 16.1; high impact+surprise+gap 24.5; same but not high disruption 27.6; same + high disruption 15.0 (RR 0.54, Fisher p .025). High S+gap+D but low impact: 6.1 (4 of 657).
+- Test-of-time: same direction (D OR 0.43); impact near-separates. Cozzarelli: only impact matters (OR 2.7).
+- Gap closing does not predict winning within venue-year: the 2.8x gap excess vs field is a venue effect (award venues publish gap-closing papers).
+
+## 2026-12-22 — Award trends figures (award_trends_figure_v1)
+- `award_trends_figure.py` + `configs/shaky_foundations/award_trends_figure.yaml`: Nature-format 4-panel figures (impact, surprise, disruption medians; gap-closing share vs field-year base) by publication year. `figures/award_trends_figure_v1_cs_best_paper` (CS best papers, 4-year bins, bootstrap bands, individual papers) and `..._all_prizes` (all four sets, per-set bins so Nobel keeps all 32 papers).
+- Nobel window is 1993–2007 because Kedrick's Nobel flags (Li et al. dataset) contain 89 papers 1980–2009, mostly pre-1995 (prize lag), and our measures start in 1993.
+- v2 (`award_trends_figure_v2.yaml`): restyled to match Evans-lab figures (Gill Sans, panel titles, continuous centred rolling-window lines, grey baselines, single "Publication Year" label). Windows ±2 y CS, ±3 y Cozzarelli, ±4 y Nobel; years with <10 papers dropped.
+
+## 2026-12-22 — Camera-ready figures in Evans style (figures/camera_ready/)
+- Shared style module `src/shaky_foundations/evans_style.py`; `figure_path(..., camera_ready=True)` writes to `data/shaky_foundations/figures/camera_ready/`. Award-trend figures moved there.
+- Figure 1 (`evans_fig1_overview.py`, config `evans_fig1_overview.yaml` → `evans_fig1_overview_v1`), after Fang & Evans Fig. 2: a, four award papers exemplifying each dimension (Solving Checkers; savanna chimpanzee tools; attention-based NMT; microRNA gene silencing); b, ten-metric correlation matrix (within-field-year percentiles, 300k papers per field, equal-weight mean over 19 fields) in four boxed blocks; c, per-field congruence radars (axis 0.8–1, red ring 0.95): convergence below 0.95 in biology, chemistry, mathematics.
+- Figure 2 (`evans_fig2_awards.py` → `evans_fig2_awards_v1`), replaces the landmark 3D figure: a, each prize's median percentile − 50 (disruption, surprise, impact; bootstrap CIs) and gap-closing share − field share; b, within-venue-year odds ratios from award_pool_v1 (log scale, capped at 10; test-of-time impact OR 158); c, reflected KDE of award papers' percentiles on disruption, surprise, impact.
+- Figure 3 (`evans_fig3_loadings.py` → `evans_fig3_loadings_v1`): pooled 19-field loadings of the ten metrics as bars (coloured where |loading| ≥ 0.4) with each field's own aligned loadings as dots (`field_loadings.csv`, 300k papers per field). Per-field congruence with the pooled solution ≥ 0.98 on all four dimensions in the fields printed; references show the most cross-field spread on convergence.
+- Figure 4 (`evans_fig4_surprise_convergence.py` → `evans_fig4_surprise_convergence_v1`), replaces the most-cited landmark scatter: a, award papers on surprise × convergence over a light hexbin of 20k scored papers per award field (scored as award_profile); b, decile histograms of all 893 award papers vs 10% for the average paper (top/bottom-third shares kept in thirds.csv). CS best: convergence top third 41% / bottom 35%, surprise top 52% / bottom 22%; Nobel surprise top third 75%; Cozzarelli and Nobel split evenly on convergence.
+- Figure 5 (`evans_fig5_open_close.py` → `evans_fig5_open_close_v1`): all 19 fields, papers with a Kedrick label (49M paper-field rows), groups opens a gap (164,568) / new concept pair only / closes a gap (size_H0 > 0, not opener) / neither. Median percentile − 50: openers D +4.8, S +13.1, I +3.9, C −15.6; closers D −1.7, S +9.3, I −0.2, C +42.6 (by construction); new pair only S +10.1, C −4.4. 9.7% of openers also close a gap. Openers' distributions: excess in the top tail of disruption, surprise and impact.
+
+## 2026-12-22 — Added established measures and paper types (19 fields)
+- Midway builds (scripts/shaky_foundations/midway/): build_oa_fields_extra (team size, Shi & Evans context surprise, sleeping beauty, half-life; all 19.2M works), build_oa_fields_categories (Fang & Evans 12 title keywords), build_oa_fields_uzzi (our Uzzi method, all fields; running), probe_sourati + build_oa_fields_sourati (expert bridges between concept pairs; running).
+- Hongbo Fang's all-OpenAlex atypicality file not used: rho .29 (z10) / .40 (median) with our Uzzi method on 3.1M CS works.
+- extra_measures_v1-v3: raw context surprise tracks reference count (rho .81) -> rank within year x reference-count bin; adjusted it leans to Disruption (+.30 k=4). Sleeping beauty loads -.47 on Impact; four dimensions hold. Team size (covariate): Disruption -.11, Impact +.12 median rho.
+- paper_types_v1: tool/software/tutorial/guideline/device papers score high on Disruption (+9 to +21 percentile points), theory/hypothesis/observation low (-10 to -16), matching Fang & Evans' G vs E split. CS best papers: 24 "software" titles (3.1% vs 0.56% of CS works); other keywords too rare among award papers for within-type tests.
+- Uzzi (19 fields, our method; rho .72/.80 with CS-only build) and Sourati & Evans expert coverage (exact bridging-author counts, all 19.2M works, 75 min) done.
+- extra_measures_v4-v6: raw Uzzi novelty forms a reference-count factor -> ranked within year x reference-count bin; adjusted it loads on Impact (+.40). Expert coverage loads -.69 on Surprise (rarely bridged topic pairs = surprising). Full 14-metric model: same four dimensions; k=4 Convergence congruence < .9 in 12 fields, k=5 restores it (median .986) with a diffuse fifth factor (max median loading .30, context surprise).
+
+## 2026-12-22 — Camera-ready figures redone on the 14-metric, five-dimension model
+- Fifth factor named "Reference-list" (method factor: reference count + improbable cited-journal mix). Shown only in Fig 3 and as a dashed block in Fig 1b; all scoring keeps it in the regression and drops it from reporting.
+- Shared scoring helper `src/shaky_foundations/metrics14.py`; 14-metric branches (triggered by `metrics_path` in config) added to award_profile, award_pool, evans_fig1/3/4/5. Metric labels in evans_style.py renamed to the paper's metrics-table names.
+- Outputs (camera_ready/): evans_fig1_overview_v2, evans_fig2_awards_v2, evans_fig3_loadings_v2, evans_fig4_surprise_convergence_v2, evans_fig5_open_close_v2.
+- Fig 1 impact example swapped to Taskonomy (CVPR 2018; Impact 99, others ~55): the attention-translation paper drops to Impact 75 under the new model.
+- Fig 5: gap openers Surprise +20.9 (was +13.1), Convergence −17.7 (was −15.6); gap closers Convergence +42.7 (unchanged).
+- Within-venue CS best-paper Surprise OR now 1.03 (p .54; was 1.10, p .056). Disruption penalty (OR .71) and Impact premium (2.27) hold.
+
+## 2026-12-22 — Over-time stability, 14-metric model (time_stability14_v1)
+- Period fits (1993-2001, 2002-2010, 2011-2019; k=5, aligned to pooled14_v4_k5). Pooled per period: all four named dims >= .993; Reference-list .957/.973/.990.
+- Field x period (55 cells; biology/medicine lack 1993-2001 hole data): no named dim below .85. Minima: Disruption .935, Surprise .978, Impact .907, Convergence .866 (economics 1993-2001). Lowest cells all economics / political science Convergence (.87-.91), the same fields lowest in the all-years fit.
+- "Stable across fields and over time" holds on the 14-metric model.
+
+## 2026-12-22 — Website rewritten on the 14-metric model (site_numbers14_v1)
+- New numbers (all 19 fields, 18.5M papers): dimension correlations |r| <= .07; top-10% citations by surprise decile 9.8% -> 11.1% (1.13x); gap closers 10.7% vs 9.9%.
+- Landmarks (top 0.01% per field-year, n=8,689): Impact 95, Surprise 58 (58% above median), Convergence split 34%/34% top/bottom third, Disruption 34. Named CS: BatchNorm/word2vec/Adam convergence 12/7/4; AlexNet/ResNet/VGG/VAE 91-94. GloVe, Faster R-CNN lack a metric.
+- Paper types (all fields): Disruption software +14, tutorial +11, tool +10 ... theory -10, hypothesis -13, observation -17.
+- Openers (Kedrick, 158k): Convergence 32, Surprise 71; gap 9.7% vs 13.7%; new pair 55% vs 32%.
+- Same-venue CS best-paper gap OR 1.11 (n.s.): the 3x gap premium vs field average reflects venues, not awards.
+- report_site.md rewritten (old ten-metric version backed up in scratchpad), rendered, pushed to the site.
+- Site follow-up: new award_3d.py (configs/shaky_foundations/award_3d.yaml) -> camera_ready/award_3d_v1_award_3d.{png,pdf,html} + embed fragment; award papers (award_profile_v3) on Convergence x Surprise x Disruption, coloured by award set, over the fig4 v2 background sample. Now site Figure 1 (interactive); overview became Figure 2. Page retitled "The Big Four: ..." with the Big Five analogy in the abstract. Pushed.
+- Site restyled: render_report.py gained `--style circuits` (wide figures up to 1150px, sticky contents sidebar, title block with --byline entries, click-to-zoom). Site render command: `bash scripts/shaky_foundations/render_report.sh docs/reports/2026-12-12_creativity_taxonomy_lockhart/report_site.md --style circuits --byline "Status=Working draft" --byline "Updated=22 December 2026" --byline "Data=18.5 million papers, 19 fields, 1993–2019"`. Pushed.

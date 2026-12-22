@@ -1,0 +1,12 @@
+# Rerun on factors_v10 (prescience dropped).
+output_dir: data/shaky_foundations/factor_interactions_v2
+# Low-impact papers high on the other three dimensions; Surprise x Convergence interaction (CS 2010-2019, factors_v9).
+measures_path: data/shaky_foundations/openalex_cs_v1/measures.parquet
+factors_dir: data/shaky_foundations/factors_v10
+factor_names: {F1: Disruption, F2: Surprise, F3: Impact, F4: Convergence}
+lo: 0.2              # low Impact: bottom 20% of the Impact score
+hi: 0.8              # high: top 20% of the score
+n_examples: 30
+notable_pct: 0.01    # top 1% of 2025 total citations within publication year
+landmark_pct: 0.0001 # top 0.01% (the paper's landmark rule)
+n_bins: 10

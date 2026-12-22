@@ -1,0 +1,11 @@
+output_dir: data/shaky_foundations/landmark_robustness_v2
+# Landmark definitions: citations to 2025 vs five-year citing papers at three cutoffs, plus award-winning papers
+# (test-of-time and best-paper awards at CS venues, collected from public award pages, 2010-2019 publications).
+measures_path: data/shaky_foundations/openalex_cs_v1/measures.parquet
+factors_dir: data/shaky_foundations/factors_v10
+factor_names: [Disruption, Surprise, Impact, Convergence]
+quantiles: [0.0001, 0.001, 0.01]
+awards_path: data/shaky_foundations/cs_awards_v1.csv
+corpus_papers_path: data/shaky_foundations/openalex_cs_v1/notable.parquet
+# v2: award titles matched through the OpenAlex works snapshot (measures titles exist only for top-cited works).
+title_lookup_path: data/shaky_foundations/award_lookup_v1/lookup.parquet

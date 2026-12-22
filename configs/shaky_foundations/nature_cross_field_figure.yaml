@@ -1,0 +1,42 @@
+output_dir: data/shaky_foundations/nature_cross_field_figure_v1
+# Camera-ready cross-field figure from cross_field_rigor_v1 (pooled reference, CIs, chance floor, annual, 5th factor).
+rigor_dir: data/shaky_foundations/cross_field_rigor_v1
+factor_names: [Disruption, Surprise, Impact, Convergence]
+ylim_annual: [0.6, 1.01]     # lower values are clipped and labelled
+highlight:   # bold in a; coloured in b and c
+  computer_science: {color: "#0b0b0b"}
+  biology: {color: "#d9822b"}
+  environmental_science: {color: "#2a78d6"}
+measure_order: [log_refs, log_citers5, l_emergence, novel_pair_frac, l_surprise, l_prescience, cd5, fang_g, fang_f, size_H0, size_H1]
+measure_labels:
+  size_H0: Gap closing
+  size_H1: Loop closing
+  log_refs: References
+  log_citers5: Citations, 5 y
+  l_surprise: Surprise
+  l_prescience: Prescience
+  novel_pair_frac: New concept pairs
+  l_emergence: Emergence
+  cd5: Disruption index
+  fang_g: Generalization share
+  fang_f: Foundation share
+field_labels:
+  art: Art
+  biology: Biology
+  business: Business
+  chemistry: Chemistry
+  computer_science: Computer science
+  economics: Economics
+  engineering: Engineering
+  environmental_science: Environmental science
+  geography: Geography
+  geology: Geology
+  history: History
+  materials_science: Materials science
+  mathematics: Mathematics
+  medicine: Medicine
+  philosophy: Philosophy
+  physics: Physics
+  political_science: Political science
+  psychology: Psychology
+  sociology: Sociology

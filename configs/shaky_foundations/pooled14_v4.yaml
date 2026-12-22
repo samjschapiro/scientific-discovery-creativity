@@ -1,0 +1,13 @@
+output_dir: data/shaky_foundations/pooled14_v4_k5
+# Five dimensions on all 14 metrics: four matched to the named dimensions, plus a reference-list method factor (reference count + cited-journal mix), not interpreted.
+metrics_path: data/shaky_foundations/metrics14_v1/metrics14.parquet
+reference_loadings_path: data/shaky_foundations/cross_field_rigor_v2/pooled_loadings.csv
+fields: [art, biology, business, chemistry, computer_science, economics, engineering, environmental_science, geography,
+         geology, history, materials_science, mathematics, medicine, philosophy, physics, political_science,
+         psychology, sociology]
+field_n: 300000
+pooled_n: 200000
+n_boot: 50
+seed: 0
+k: 5
+extra_names: [Reference-list]

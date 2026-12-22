@@ -5,12 +5,12 @@ output_dir: data/shaky_foundations/landmarks_3d_v6
 landmark_scores_path: data/shaky_foundations/taxonomy_figures_v8/landmark_scores.csv
 notable_scores_path: data/shaky_foundations/factor_case_studies_v6/scores_notable.parquet
 axes:
-  x: {landmark_col: F4_pct, notable_col: Convergence, label: "Convergence (F4)"}
-  y: {landmark_col: F2_pct, notable_col: Surprise, label: "Surprise (F2)"}
-  z: {landmark_col: F1_pct, notable_col: Disruption, label: "Disruption (F1)"}
+  x: {landmark_col: F4_pct, notable_col: Convergence, label: "Convergence"}
+  y: {landmark_col: F2_pct, notable_col: Surprise, label: "Surprise"}
+  z: {landmark_col: F1_pct, notable_col: Disruption, label: "Disruption"}
 color:                   # 4th dimension, landmarks only
   landmark_col: F3_pct
-  label: "Impact (F3), percentile"
+  label: "Impact, percentile"
   range: [0.98, 1.0]     # all named landmarks lie here; a 0-1 scale would make them one colour
   cmap: Blues            # sequential: light = lower, dark = higher
   ticks: [0.98, 0.99, 1.0]

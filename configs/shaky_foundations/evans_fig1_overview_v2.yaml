@@ -1,0 +1,19 @@
+output_dir: data/shaky_foundations/evans_fig1_overview_v2
+# Paper Figure 1 in Evans house style: example award papers, metric correlation blocks, per-field congruence radars.
+measures_path: data/shaky_foundations/openalex_fields_raw/measures.parquet
+fields_path: data/shaky_foundations/openalex_fields_raw/fields.parquet
+metrics_path: data/shaky_foundations/metrics14_v1/metrics14.parquet
+field_summary_path: data/shaky_foundations/pooled14_v4_k5/field_summary.csv
+pooled_loadings_path: data/shaky_foundations/pooled14_v4_k5/pooled_loadings.csv
+award_papers_path: data/shaky_foundations/award_profile_v3/award_papers.parquet
+years: [1993, 2019]
+sample_per_field: 300000
+seed: 0
+font: Gill Sans
+# one award-winning paper per dimension, chosen to be high on that dimension and unremarkable on most others
+examples:
+  - {dimension: Disruption, title: "Solving Checkers"}
+  - {dimension: Surprise, title: "Savanna chimpanzees use tools to harvest the underground storage organs of plants"}
+  - {dimension: Impact, title: "Taskonomy: Disentangling Task Transfer Learning"}
+  - {dimension: Convergence, title: "MicroRNA-directed transcriptional gene silencing in mammalian cells"}
+radar_min: 0.8

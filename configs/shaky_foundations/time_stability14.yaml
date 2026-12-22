@@ -1,0 +1,12 @@
+output_dir: data/shaky_foundations/time_stability14_v1
+# Over-time stability of the 14-metric, five-dimension model: period-specific fits vs the pooled loadings.
+metrics_path: data/shaky_foundations/metrics14_v1/metrics14.parquet
+loadings_path: data/shaky_foundations/pooled14_v4_k5/pooled_loadings.csv
+fields: [art, biology, business, chemistry, computer_science, economics, engineering, environmental_science, geography,
+         geology, history, materials_science, mathematics, medicine, philosophy, physics, political_science,
+         psychology, sociology]
+periods: [[1993, 2001], [2002, 2010], [2011, 2019]]
+field_n: 150000
+pooled_n: 100000
+n_boot: 30
+seed: 0

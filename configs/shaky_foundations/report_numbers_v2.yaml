@@ -1,0 +1,8 @@
+# Rerun on factors_v10 (prescience dropped).
+# Numbers for docs/reports/2026-12-12_creativity_taxonomy_lockhart (all OpenAlex CS 2010-2019).
+output_dir: data/shaky_foundations/report_numbers_v2
+measures_path: data/shaky_foundations/openalex_cs_v1/measures.parquet
+factors_dir: data/shaky_foundations/factors_v10
+factor_names: [Disruption, Surprise, Impact, Convergence]
+landmark_scores_path: data/shaky_foundations/taxonomy_figures_v9/landmark_scores.csv
+notable_scores_path: data/shaky_foundations/factor_case_studies_v7/scores_notable.parquet

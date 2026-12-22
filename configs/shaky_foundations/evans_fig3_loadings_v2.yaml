@@ -1,0 +1,22 @@
+output_dir: data/shaky_foundations/evans_fig3_loadings_v2
+# Paper Figure 3 in Evans house style, 14 metrics x five dimensions (four named + a reference-list method factor), pooled over 19 fields,
+# with each field's own fit as dots (pooled14_v4_k5). Metric names as in the doc's "Metrics and names" table.
+pooled_loadings_path: data/shaky_foundations/pooled14_v4_k5/pooled_loadings.csv
+field_loadings_path: data/shaky_foundations/pooled14_v4_k5/field_loadings.csv
+strong: 0.4
+font: Gill Sans
+metric_labels:
+  cd5: "CD index (Funk & Owen-Smith 2017)"
+  fang_g: "Standalone-citation share (Fang & Evans 2026)"
+  log_refs: "Reference count"
+  novel_pair_frac: "First-time topic pairs (Wang et al. 2017)"
+  l_surprise: "Improbable topic mix (Shi & Evans 2023)"
+  l_emergence: "Closeness to emerging topics (Lockhart et al. 2026)"
+  expert_coverage: "Expert coverage of topic pairs (Sourati & Evans 2023)"
+  fang_f: "Lineage-citation share (Fang & Evans 2026)"
+  log_citers5: "5-year citations"
+  uzzi_novelty: "Atypical journal pairings (Uzzi et al. 2013)"
+  delayed_recognition: "Delayed recognition (Ke et al. 2015)"
+  size_H0: "Joins separate topic clusters (Luo & Evans 2026)"
+  size_H1: "Fills a hole in topic space (Luo & Evans 2026)"
+  context_surprise: "Improbable cited-journal mix (Shi & Evans 2023)"

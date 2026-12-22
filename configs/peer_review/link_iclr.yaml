@@ -1,0 +1,12 @@
+# Link ICLR 2017-2022 submissions (reviews, decisions) to the Lacuna corpus and the shaky_foundations factors.
+output_dir: data/peer_review/link_iclr_v1
+db_path: data/peer_review/iclr_database_raw/cs_conf_release.db   # ICLR Database (Zhang et al. 2022), sha256 ceeaa431...
+years: [2017, 2018, 2019, 2020, 2021, 2022]
+lacuna_dir: data/lacuna-recombination-2026-11-06-v2
+factor_papers_path: data/shaky_foundations/eclipse_scan_v3/papers.parquet   # factor percentiles + in_factor_sample
+measures_path: data/shaky_foundations/measures_v4/measures.parquet
+prescience_path: data/shaky_foundations/prescience_v2/prescience.parquet
+factor_names: [Selection, Variation, Dispersal, Consolidation]
+non_fe_measures: [n_i, dsi, novel_pair_frac, prescience, novel_pair_adoption, emergence]   # disruption, content, forward measures
+years_after: 4            # a rejected paper may be published up to 4 years after its ICLR year
+min_author_overlap: 1     # title matches must share at least one author surname

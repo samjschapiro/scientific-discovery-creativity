@@ -1,0 +1,15 @@
+output_dir: data/shaky_foundations/paper_types_v1
+# Four-dimension profiles of Fang & Evans' title-keyword paper types (Fig. 2d keywords), 19 fields, 1993-2019.
+measures_path: data/shaky_foundations/openalex_fields_raw/measures.parquet
+fields_path: data/shaky_foundations/openalex_fields_raw/fields.parquet
+extra_path: data/shaky_foundations/openalex_fields_extra/extra_measures.parquet
+categories_path: data/shaky_foundations/openalex_fields_extra/categories.parquet
+loadings_path: data/shaky_foundations/cross_field_rigor_v2/pooled_loadings.csv
+award_papers_path: data/shaky_foundations/award_profile_v2/award_papers.parquet
+fields: [art, biology, business, chemistry, computer_science, economics, engineering, environmental_science, geography,
+         geology, history, materials_science, mathematics, medicine, philosophy, physics, political_science,
+         psychology, sociology]
+years: [1993, 2019]
+keywords: [device, tool, software, review, guideline, tutorial, discovery, dataset, observation, theory, metric, hypothesis]
+n_boot: 200
+seed: 0

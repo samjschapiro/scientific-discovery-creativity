@@ -1,0 +1,21 @@
+# Peer review vs the creativity dimensions, every ICLR paper dated by first public appearance; reviewers' novelty scores (2022).
+output_dir: data/peer_review/review_redated_v1
+redate_dir: data/peer_review/redate_measures_v1
+link_dir: data/peer_review/link_iclr_v1
+db_path: data/peer_review/iclr_database_raw/cs_conf_release.db
+lacuna_dir: data/lacuna-recombination-2026-11-06-v2
+ref_measures_path: data/shaky_foundations/measures_v4/measures.parquet     # reference population 1990-2019
+ref_prescience_path: data/shaky_foundations/prescience_v2/prescience.parquet
+factor_names: [Selection, Variation, Dispersal, Consolidation]
+composites:
+  Selection: [novel_pair_adoption, emergence, prescience]
+  Variation: [novel_pair_frac, dsi]
+  Dispersal: [cd_nok, neg_log_refs]
+  Consolidation: [log_citers5]
+max_full_year: 2019        # forward windows (5 years) complete through 2024
+top_keywords: 20
+decision_classes: [accept, reject, workshop]
+all_four_threshold: 0.67
+periods: [[2017, 2019], [2020, 2022]]
+n_boot: 1000
+seed: 0

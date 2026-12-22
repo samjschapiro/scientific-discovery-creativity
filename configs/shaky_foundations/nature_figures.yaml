@@ -1,0 +1,51 @@
+output_dir: data/shaky_foundations/nature_figures_v1
+# Camera-ready (Nature format) versions of the one-pager's five suggested figures; all OpenAlex CS 2010-2019.
+factors_dir: data/shaky_foundations/factors_v9
+measures_path: data/shaky_foundations/openalex_cs_v1/measures.parquet
+landmark_scores_path: data/shaky_foundations/taxonomy_figures_v8/landmark_scores.csv
+factor_names: ["Disruption", "Surprise", "Impact", "Convergence"]
+measure_labels:
+  l_surprise: "Surprise (Lockhart et al. 2026)"
+  l_prescience: "Prescience (Lockhart et al. 2026)"
+  l_emergence: "Emergence (Lockhart et al. 2026)"
+  size_H1: "Loop closing (Luo & Evans 2026)"
+  size_H0: "Gap closing (Luo & Evans 2026)"
+  cd5: "Disruption index (Funk & Owen-Smith 2017)"
+  fang_g: "Generalization share (Fang & Evans 2025)"
+  log_refs: "References"
+  fang_f: "Foundation share (Fang & Evans 2025)"
+  log_citers5: "Citations, 5 y"
+  novel_pair_frac: "New concept pairs (Wang et al. 2017)"
+measure_order: [cd5, fang_g, log_refs, l_surprise, l_prescience, novel_pair_frac, l_emergence, fang_f, log_citers5, size_H1, size_H0]
+
+fig1:
+  x: F4
+  y: F2
+  z: F1
+  color: F3
+  labels: ["Convergence", "Surprise", "Disruption"]
+  color_label: "Impact, percentile"
+  color_range: [0.98, 1.0]
+  color_ticks: [0.98, 0.99, 1.0]
+  view: [22, -58]
+  label_offsets: {VAE: [-0.06, 0.0, 0.03], ResNet: [0.06, 0.0, 0.03], Adam: [-0.02, 0.0, 0.035], "Faster R-CNN": [0.0, 0.0, -0.09]}
+
+fig3:
+  x: F4
+  y: F2
+  xlabel: "Convergence, percentile"
+  ylabel: "Surprise, percentile"
+  label_offsets: {"Faster R-CNN": [-3, 2]}
+  corner_notes: ["convergent, not surprising", "neither"]
+
+fig4:
+  factor: F4
+
+fig5:
+  target: cd5
+  novelty: [l_surprise, novel_pair_frac, l_prescience, l_emergence]
+  volume: [log_refs, log_citers5]
+  deciles:   # [metric, colour, direct label]
+    - [l_surprise, blue, "Surprise"]
+    - [log_refs, orange, "References"]
+    - [log_citers5, grey, "Citations, 5 y"]

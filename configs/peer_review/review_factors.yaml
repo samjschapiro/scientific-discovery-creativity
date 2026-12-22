@@ -1,0 +1,17 @@
+# Review ratings and acceptance at ICLR vs the four creativity dimensions (stage 2).
+output_dir: data/peer_review/review_factors_v1
+link_dir: data/peer_review/link_iclr_v1
+db_path: data/peer_review/iclr_database_raw/cs_conf_release.db
+lacuna_dir: data/lacuna-recombination-2026-11-06-v2
+measures_path: data/shaky_foundations/measures_v4/measures.parquet
+prescience_path: data/shaky_foundations/prescience_v2/prescience.parquet
+factor_names: [Selection, Variation, Dispersal, Consolidation]
+composites:                     # non-Fang-Evans measures defining each dimension (mean of within-year percentiles)
+  Selection: [novel_pair_adoption, emergence, prescience]
+  Variation: [novel_pair_frac, dsi]
+  Dispersal: [cd_nok, neg_log_refs]
+  Consolidation: [log_citers5]
+top_keywords: 20                # primary-keyword controls; others pooled
+all_four_threshold: 0.67
+decision_classes: [accept, reject, workshop]
+figure_samples: ["factor, same-year", "composite, same-year"]   # dated on the same basis (see script docstring)

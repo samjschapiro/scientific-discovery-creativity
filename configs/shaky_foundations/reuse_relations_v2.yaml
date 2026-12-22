@@ -1,0 +1,16 @@
+output_dir: data/shaky_foundations/reuse_relations_v2
+# Distinct uses (reuse effective rank, Midway reuse_rank_v2: average-linkage clusters of 10 contexts, cut at
+# cosine 0.5) against the ten-metric dimensions (factors_v10).
+measures_path: data/shaky_foundations/openalex_cs_v1/measures.parquet
+factors_dir: data/shaky_foundations/factors_v10
+factor_names: [Disruption, Surprise, Impact, Convergence]
+reuse_path: data/shaky_foundations/openalex_cs_v1/reuse_rank_v2.parquet
+reuse:
+  clusters50_f10: Distinct uses (forward)
+  clusters50_b10: Distinct inputs (backward)
+  align: Forward-backward alignment
+landmark_pct: 0.0001
+# Profile groups (cluster counts out of 10): many >= 9, few <= 3.
+profile:
+  clusters50_f10: {many: 9, few: 3}
+  clusters50_b10: {many: 9, few: 3}
