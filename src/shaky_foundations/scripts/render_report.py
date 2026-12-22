@@ -80,14 +80,15 @@ figure, .wide { width: var(--wide); margin: 40px 0 8px calc(50% - var(--wide) / 
 figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }
 p.caption { font-size: 14.5px; line-height: 1.55; color: var(--muted); margin: 10px 0 36px; }
 p.caption strong { color: rgba(0,0,0,0.75); }
-div[id$="_interactive"] { width: var(--wide) !important; margin-left: calc(50% - var(--wide) / 2) !important;
-                          height: 760px !important; }
+:root { --xwide: calc(100vw - 48px); }
+div[id$="_interactive"] { width: var(--xwide) !important; margin-left: calc(50% - var(--xwide) / 2) !important;
+                          height: max(760px, 88vh) !important; }
 code { background: var(--tint); padding: 1px 5px; border-radius: 4px; font-size: 0.88em; }
 nav.toc { display: none; }
 @media (min-width: 1280px) {
   body { padding-left: var(--toc-w); }
   header.title { margin-left: calc(-1 * var(--toc-w)); padding-left: var(--toc-w); }
-  :root { --wide: min(1150px, calc(100vw - var(--toc-w) - 64px)); }
+  :root { --wide: min(1150px, calc(100vw - var(--toc-w) - 64px)); --xwide: calc(100vw - var(--toc-w) - 48px); }
   nav.toc { display: block; position: fixed; top: 0; left: 0; width: var(--toc-w); height: 100vh; overflow-y: auto;
             padding: 40px 18px 40px 28px; font-size: 13px; line-height: 1.4; border-right: 1px solid var(--rule);
             background: #fff; z-index: 5; }

@@ -19,5 +19,5 @@ labels:
   - {title: "MicroRNA-directed transcriptional gene silencing in mammalian cells", text: "MicroRNA gene silencing"}
   - {title: "Bringing the web up to speed with WebAssembly", text: "WebAssembly"}
 view: {elev: 22, azim: -58}
-camera_eye: {x: 1.0, y: -1.6, z: 0.75}
+camera_eye: {x: 1.05, y: -1.62, z: 0.62}
 plotly_cdn: https://cdn.plot.ly/plotly-2.35.2.min.js

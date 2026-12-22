@@ -98,7 +98,7 @@ def plotly_spec(aw, bg, labs, config):
     r4 = lambda s: [round(float(v), 4) for v in s.to_list()]
     traces = [{"type": "scatter3d", "mode": "markers", "name": "all papers (sample)", "hoverinfo": "skip",
                "x": r4(bg[AX["x"]]), "y": r4(bg[AX["y"]]), "z": r4(bg[AX["z"]]),
-               "marker": {"size": 1.6, "color": CONTEXT, "opacity": 0.35}}]
+               "marker": {"size": 2.2, "color": CONTEXT, "opacity": 0.4}}]
     hover = ("<b>%{customdata[0]}</b><br>%{customdata[1]}, %{customdata[2]}<br>"
              "Disruption %{customdata[3]} · Surprise %{customdata[4]} · Impact %{customdata[5]} · "
              "Convergence %{customdata[6]}<extra></extra>")
@@ -110,21 +110,24 @@ def plotly_spec(aw, bg, labs, config):
         traces.append({"type": "scatter3d", "mode": "markers", "name": s["label"],
                        "x": r4(d[AX["x"]]), "y": r4(d[AX["y"]]), "z": r4(d[AX["z"]]), "customdata": cd,
                        "hovertemplate": hover,
-                       "marker": {"size": s["size"] / 2.2, "color": s["color"], "line": {"color": "white", "width": 0.5}}})
-    traces.append({"type": "scatter3d", "mode": "text", "name": "labels", "showlegend": False, "hoverinfo": "skip",
-                   "x": [r[AX["x"]] + r["offset"][0] for r in labs], "y": [r[AX["y"]] + r["offset"][1] for r in labs],
-                   "z": [r[AX["z"]] + r["offset"][2] for r in labs], "text": [r["text"] for r in labs],
-                   "textfont": {"size": 12, "color": INK}})
-    axis = lambda a: {"title": {"text": f"{AX[a]}, percentile"}, "range": [0, 1], "tickvals": [0, 0.5, 1],
-                      "ticktext": ["0", "50", "100"], "gridcolor": "#ececec", "backgroundcolor": "white",
-                      "showbackground": True, "zeroline": False, "tickfont": {"color": GREY_TEXT}}
+                       "marker": {"size": s["size"] / 1.4 + 2, "color": s["color"], "line": {"color": "white", "width": 0.8}}})
+    # labels as scene annotations: drawn over the points, with a white box and an arrow to the paper
+    notes = [{"x": r[AX["x"]], "y": r[AX["y"]], "z": r[AX["z"]], "text": r["text"], "showarrow": True,
+              "arrowhead": 0, "arrowwidth": 1.2, "arrowcolor": INK, "ax": 0, "ay": -int(r["offset"][2] * 450),
+              "font": {"size": 21, "color": INK}, "bgcolor": "rgba(255,255,255,0.88)", "borderpad": 3}
+             for r in labs]
+    axis = lambda a: {"title": {"text": f"{AX[a]}, percentile", "font": {"size": 22}}, "range": [0, 1],
+                      "tickvals": [0, 0.5, 1], "ticktext": ["0", "50", "100"], "gridcolor": "#e4e4e4",
+                      "backgroundcolor": "white", "showbackground": True, "zeroline": False,
+                      "tickfont": {"color": GREY_TEXT, "size": 17}}
     font = "'Gill Sans', 'Gill Sans MT', Calibri, sans-serif"
     layout = {"scene": {"xaxis": axis("x"), "yaxis": axis("y"), "zaxis": axis("z"), "aspectmode": "cube",
-                        "camera": {"eye": config["camera_eye"]}},
-              "margin": {"l": 0, "r": 0, "t": 10, "b": 0}, "paper_bgcolor": "white",
-              "hoverlabel": {"font": {"family": font}}, "legend": {"orientation": "h", "y": 1.0, "x": 0.0,
-                                                                   "font": {"size": 13}, "itemsizing": "constant"},
-              "font": {"family": font, "color": INK}}
+                        "camera": {"eye": config["camera_eye"], "center": {"x": 0, "y": 0, "z": -0.1}}, "annotations": notes},
+              "margin": {"l": 0, "r": 0, "t": 0, "b": 0}, "paper_bgcolor": "white",
+              "hoverlabel": {"font": {"family": font, "size": 17}, "align": "left"},
+              "legend": {"orientation": "h", "y": 1.0, "x": 0.5, "xanchor": "center", "font": {"size": 19},
+                         "itemsizing": "constant"},
+              "font": {"family": font, "color": INK, "size": 17}}
     return traces, layout
 
 
@@ -140,8 +143,8 @@ def write_interactive(traces, layout, config, base: Path) -> None:
 </body></html>
 """)
     fid = f"{base.name}_interactive"
-    (base.parent / f"{base.name}_embed.html").write_text(f"""<div id="{fid}" style="display:none;width:100%;height:640px;margin:24px 0 4px"></div>
-<p id="{fid}_hint" style="display:none;color:#5f5e5a;font-size:13px;margin:0 0 8px">Drag to rotate, scroll to zoom, hover over a point for the paper and its scores; click a legend entry to hide it.</p>
+    (base.parent / f"{base.name}_embed.html").write_text(f"""<div id="{fid}" style="display:none;width:100%;height:max(760px, 88vh);margin:24px 0 4px"></div>
+<p id="{fid}_hint" style="display:none;color:#5f5e5a;font-size:15px;margin:0 0 8px">Drag to rotate, scroll to zoom, hover over a point for the paper and its scores; click a legend entry to hide it.</p>
 <script src="{config['plotly_cdn']}"></script>
 <script>(function () {{
   if (!window.Plotly) return;
