@@ -99,7 +99,7 @@ def draw_cards(fig, box, ex: pl.DataFrame) -> None:
         col = DIM_COLORS[r["dim"]]
         ax.add_patch(Rectangle((0, 0.02), 0.012, 0.96, color=col, lw=0, transform=ax.transAxes))
         ax.text(0.04, 0.98, f"High {r['dim'].lower()}", color=col, fontsize=7.5, va="top", fontweight="bold")
-        title = textwrap.fill(r["title"], 27)
+        title = textwrap.fill(r["title"], 25)
         ax.text(0.04, 0.86, title, fontsize=6.6, va="top", linespacing=1.15)
         nl = title.count("\n") + 1
         meta = f"{r['yr']} · {r['award_label']}"
@@ -158,13 +158,13 @@ def main():
     evans_style(config.get("font", "Gill Sans"))
     fig = plt.figure(figsize=(183 * MM, 170 * MM))
     # b (right): example cards
-    panel_letter(fig, 0.405, 0.995, "b")
-    fig.text(0.70, 0.985, "Example award-winning papers (percentile)", ha="center", va="top",
+    panel_letter(fig, 0.465, 0.995, "b")
+    fig.text(0.735, 0.985, "Example award-winning papers (percentile)", ha="center", va="top",
              fontsize=8.5)
-    draw_cards(fig, (0.42, 0.50, 0.56, 0.455), ex)
+    draw_cards(fig, (0.48, 0.50, 0.52, 0.455), ex)
     # a (left): correlation heatmap, so the factor blocks lead the figure
     panel_letter(fig, 0.005, 0.995, "a")
-    axb = fig.add_axes([0.255, 0.55, 0.165, 0.37])
+    axb = fig.add_axes([0.255, 0.55, 0.15, 0.37])
     from matplotlib.colors import LinearSegmentedColormap
     cmap = LinearSegmentedColormap.from_list("rb", ["#1f3fbf", "#ffffff", "#d62728"])
     im = axb.imshow(c, cmap=cmap, vmin=-1, vmax=1, aspect="auto")
@@ -188,7 +188,7 @@ def main():
     bwords = {4: "four", 5: "five"}.get(len(blocks), str(len(blocks)))
     fig.text(0.215, 0.985, "Correlations between the 14 metrics",
              ha="center", va="top", fontsize=8.5)
-    cax = fig.add_axes([0.255, 0.515, 0.165, 0.008])
+    cax = fig.add_axes([0.255, 0.515, 0.15, 0.008])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[-1, 0, 1])
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=6, length=2)
