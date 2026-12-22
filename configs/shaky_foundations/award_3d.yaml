@@ -21,3 +21,5 @@ labels:
 view: {elev: 22, azim: -58}
 camera_eye: {x: 1.05, y: -1.62, z: 0.62}
 plotly_cdn: https://cdn.plot.ly/plotly-2.35.2.min.js
+title_paths:   # Nobel papers come from replication data with ids only; titles fetched from the OpenAlex API by work id
+  - data/shaky_foundations/nobel_titles_v1.csv

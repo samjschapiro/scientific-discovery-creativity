@@ -40,6 +40,9 @@ def load(config: dict) -> tuple[pl.DataFrame, pl.DataFrame]:
                          pl.when(pl.col("set") == "cs").then(pl.concat_str([pl.col("venue"), pl.lit(" "),
                                                                             pl.col("award_type").replace(AWARD)]))
                          .otherwise(pl.col("award_type").replace(AWARD)).alias("award_label"))
+    for tp in config.get("title_paths", []):   # titles for award sets whose source gives only ids (Nobel)
+        t = pl.read_csv(tp, schema_overrides={"wid": pl.Int64}).rename({"title": "_t"})
+        aw = aw.join(t, on="wid", how="left").with_columns(pl.coalesce("title", "_t").alias("title")).drop("_t")
     bg = pl.read_parquet(config["background_path"])
     bg = bg.sample(min(bg.height, config["context_n"]), seed=config["seed"])
     return aw, bg
