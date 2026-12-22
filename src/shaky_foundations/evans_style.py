@@ -21,13 +21,12 @@ GREY_TEXT = "#555555"
 RED, GOLD, BLUE, GREEN = "#d62728", "#e8a317", "#1f3fbf", "#2e8b57"
 DIM_COLORS = {"Impact": RED, "Surprise": GOLD, "Disruption": BLUE, "Convergence": GREEN}
 DIM_ORDER = ["Disruption", "Surprise", "Impact", "Convergence"]
-METRIC_LABELS = {  # short names for the fourteen metrics (names used in the paper's metrics table)
-    "cd5": "CD index", "fang_g": "Standalone-citation share", "log_refs": "Reference count",
-    "novel_pair_frac": "First-time topic pairs", "l_surprise": "Improbable topic mix",
-    "l_emergence": "Closeness to emerging topics", "expert_coverage": "Expert coverage of topic pairs",
-    "fang_f": "Lineage-citation share", "log_citers5": "5-year citations", "uzzi_novelty": "Atypical journal pairings",
-    "delayed_recognition": "Delayed recognition", "size_H0": "Joins separate topic clusters",
-    "size_H1": "Fills a hole in topic space", "context_surprise": "Improbable cited-journal mix"}
+METRIC_LABELS = {  # the fourteen metrics under their published names
+    "cd5": "CD index", "fang_g": "Generalization share", "log_refs": "Reference count",
+    "novel_pair_frac": "New concept pairs", "l_surprise": "Content surprise", "l_emergence": "Emergence",
+    "expert_coverage": "Human-aware accessibility", "fang_f": "Foundation share", "log_citers5": "5-year citations",
+    "uzzi_novelty": "Atypical combinations", "delayed_recognition": "Sleeping beauty coefficient",
+    "size_H0": "Gap closing", "size_H1": "Loop closing", "context_surprise": "Context surprise"}
 FIELD_LABELS = {
     "art": "Art", "biology": "Biology", "business": "Business", "chemistry": "Chemistry",
     "computer_science": "Computer science", "economics": "Economics", "engineering": "Engineering",
