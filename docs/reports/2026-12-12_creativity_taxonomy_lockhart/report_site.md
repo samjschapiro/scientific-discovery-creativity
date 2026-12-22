@@ -28,14 +28,6 @@ field and year; grey points are a sample of all papers. Award winners spread acr
 upper half of surprise and the lower half of disruption. In the HTML version, hovering over a point shows the paper,
 its award and its four percentiles.
 
-![Overview](../../../data/shaky_foundations/figures/camera_ready/evans_fig1_overview_v2_overview.png)
-
-*Figure 2.* **Fourteen metrics, four dimensions, nineteen fields.** **a**, One award-winning paper that scores high
-on each dimension. **b**, Correlations between the fourteen metrics, averaged over 19 fields; boxes mark the metrics
-that define each dimension, and the dashed box the reference-list factor. **c**, For each field, how closely its
-own dimensions match those of all fields pooled (congruence; 1 means identical, the red ring 0.95 is the usual bar
-for calling two dimensions the same).
-
 ## Main findings
 
 1. **Fourteen metrics measure four things.** Published metrics of novelty, disruption, convergence and impact reduce
@@ -90,14 +82,14 @@ metrics, so the answer does not depend on measures of our own making.
 ### Fourteen metrics measure four dimensions
 
 A factor analysis of the fourteen metrics, each ranked within its field and year, finds five dimensions that
-together account for 54% of the variation between papers (Fig. 3; Methods). Four are substantive. The fifth groups
+together account for 54% of the variation between papers (Fig. 2; Methods). Four are substantive. The fifth groups
 reference count with the improbability of the cited-journal mix, which rises almost mechanically with the number of
 journals cited; we treat it as a method factor, keep it in the model so it absorbs that variation, and do not
 interpret it.
 
 ![Loadings of the fourteen metrics](../../../data/shaky_foundations/figures/camera_ready/evans_fig3_loadings_v2_loadings.png)
 
-*Figure 3.* **Fourteen creativity metrics load on four dimensions and a reference-list factor.** Each bar is the
+*Figure 2.* **Fourteen creativity metrics load on four dimensions and a reference-list factor.** Each bar is the
 correlation between a metric and a dimension, from a fit to 200,000 papers from each of 19 fields, pooled.
 
 | Dimension | Defining metrics | What it captures | Cognitive science |
@@ -128,8 +120,16 @@ cited, not with an unusual mix of topics.
 We refitted the five-dimension model in each field and compared each field's dimensions with those of all fields
 pooled, using congruence (1 means identical; 0.95 is the usual bar for calling two dimensions the same).
 Surprise matches at 0.99 or more in every field; disruption and impact at 0.94 or more, with the lowest values in
-sociology; convergence at 0.95 or more in 16 fields and at 0.90 in economics and political science (Fig. 2c). The
+sociology; convergence at 0.95 or more in 16 fields and at 0.90 in economics and political science (Fig. 3c). The
 reference-list factor is the least stable, as expected of a method factor (0.37 in sociology).
+
+![Overview](../../../data/shaky_foundations/figures/camera_ready/evans_fig1_overview_v2_overview.png)
+
+*Figure 3.* **Fourteen metrics, four dimensions, nineteen fields.** **a**, One award-winning paper that scores high
+on each dimension. **b**, Correlations between the fourteen metrics, averaged over 19 fields; boxes mark the metrics
+that define each dimension, and the dashed box the reference-list factor. **c**, For each field, how closely its
+own dimensions match those of all fields pooled (congruence; 1 means identical, the red ring 0.95 is the usual bar
+for calling two dimensions the same).
 
 The structure is also stable over time. Fitted separately in 1993–2001, 2002–2010 and 2011–2019, the four
 dimensions match the pooled ones at 0.99 or more. Fitted in each field and period, none falls below 0.85; the
