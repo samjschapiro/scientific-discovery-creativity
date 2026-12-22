@@ -153,14 +153,14 @@ def main():
 
     evans_style(config.get("font", "Gill Sans"))
     fig = plt.figure(figsize=(183 * MM, 150 * MM))
-    # a: example cards
-    panel_letter(fig, 0.005, 0.995, "a")
-    fig.text(0.29, 0.985, "Award-winning papers on the four dimensions (percentile)", ha="center", va="top",
+    # b (right): example cards
+    panel_letter(fig, 0.405, 0.995, "b")
+    fig.text(0.70, 0.985, "Award-winning papers on the four dimensions (percentile)", ha="center", va="top",
              fontsize=8.5)
-    draw_cards(fig, (0.02, 0.50, 0.56, 0.455), ex)
-    # b: correlation heatmap
-    panel_letter(fig, 0.6, 0.995, "b")
-    axb = fig.add_axes([0.745, 0.53, 0.24, 0.38])
+    draw_cards(fig, (0.42, 0.50, 0.56, 0.455), ex)
+    # a (left): correlation heatmap, so the factor blocks lead the figure
+    panel_letter(fig, 0.005, 0.995, "a")
+    axb = fig.add_axes([0.15, 0.53, 0.24, 0.38])
     from matplotlib.colors import LinearSegmentedColormap
     cmap = LinearSegmentedColormap.from_list("rb", ["#1f3fbf", "#ffffff", "#d62728"])
     im = axb.imshow(c, cmap=cmap, vmin=-1, vmax=1)
@@ -183,9 +183,9 @@ def main():
         k += n
     nwords = {10: "Ten", 14: "Fourteen"}.get(len(cols), str(len(cols)))
     bwords = {4: "four", 5: "five"}.get(len(blocks), str(len(blocks)))
-    fig.text(0.865, 0.985, f"{nwords} metrics, {bwords} blocks",
+    fig.text(0.20, 0.985, f"{nwords} metrics, {bwords} blocks",
              ha="center", va="top", fontsize=8.5)
-    cax = fig.add_axes([0.775, 0.505, 0.18, 0.008])
+    cax = fig.add_axes([0.18, 0.505, 0.18, 0.008])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[-1, 0, 1])
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=6, length=2)
