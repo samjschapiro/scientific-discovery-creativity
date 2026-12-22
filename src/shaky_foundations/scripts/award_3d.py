@@ -99,6 +99,7 @@ def static_figure(aw, bg, labs, config, out):
 
 def plotly_spec(aw, bg, labs, config):
     r4 = lambda s: [round(float(v), 4) for v in s.to_list()]
+    years = [bg["yr"].cast(pl.Int64).to_list()]
     traces = [{"type": "scatter3d", "mode": "markers", "name": "all papers (sample)", "hoverinfo": "skip",
                "x": r4(bg[AX["x"]]), "y": r4(bg[AX["y"]]), "z": r4(bg[AX["z"]]),
                "marker": {"size": 2.2, "color": CONTEXT, "opacity": 0.4}}]
@@ -110,6 +111,7 @@ def plotly_spec(aw, bg, labs, config):
         cd = [[(t or "untitled")[:90] + ("…" if len(t or "") > 90 else ""), a, int(y),
                *[int(round(r[k] * 100)) for k in DIM_ORDER]]
               for t, a, y, r in zip(d["title"], d["award_label"], d["yr"], d.select(DIM_ORDER).iter_rows(named=True))]
+        years.append(d["yr"].cast(pl.Int64).to_list())
         traces.append({"type": "scatter3d", "mode": "markers", "name": s["label"],
                        "x": r4(d[AX["x"]]), "y": r4(d[AX["y"]]), "z": r4(d[AX["z"]]), "customdata": cd,
                        "hovertemplate": hover,
@@ -131,30 +133,75 @@ def plotly_spec(aw, bg, labs, config):
               "legend": {"orientation": "h", "y": 1.0, "x": 0.5, "xanchor": "center", "font": {"size": 19},
                          "itemsizing": "constant"},
               "font": {"family": font, "color": INK, "size": 17}}
-    return traces, layout
+    return traces, layout, years, [int(r["yr"]) for r in labs]
 
 
-def write_interactive(traces, layout, config, base: Path) -> None:
-    data, lay = json.dumps(traces), json.dumps(layout)
+# Year filter: two sliders; each change redraws with only papers published in [from, to], keeping the camera.
+FILTER_JS = """
+function awardYearFilter(el, D, L, Y, A, cfg) {
+  var lo = Math.min.apply(null, Y.map(function (y) { return Math.min.apply(null, y); }));
+  var hi = Math.max.apply(null, Y.map(function (y) { return Math.max.apply(null, y); }));
+  var box = document.createElement("div");
+  box.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;" +
+                      "font-size:16px;margin:28px 0 0 calc(50% - var(--xwide, 100%) / 2);width:var(--xwide, 100%);" +
+                      "color:rgba(0,0,0,0.75)";
+  box.innerHTML = '<span style="font-weight:600">Publication years</span>' +
+    '<label>From <input type="range" min="' + lo + '" max="' + hi + '" value="' + lo + '" step="1" style="vertical-align:middle;width:180px"> <b class="v0">' + lo + '</b></label>' +
+    '<label>To <input type="range" min="' + lo + '" max="' + hi + '" value="' + hi + '" step="1" style="vertical-align:middle;width:180px"> <b class="v1">' + hi + '</b></label>' +
+    '<span class="n" style="color:rgba(0,0,0,0.5)"></span>' +
+    '<button type="button" style="font:inherit;font-size:14px;padding:3px 10px;border:1px solid rgba(0,0,0,0.2);border-radius:4px;background:white;cursor:pointer">Reset</button>';
+  el.parentNode.insertBefore(box, el);
+  var r = box.querySelectorAll("input"), v0 = box.querySelector(".v0"), v1 = box.querySelector(".v1"),
+      n = box.querySelector(".n"), total = 0;
+  for (var i = 1; i < Y.length; i++) total += Y[i].length;
+  function draw(arg) {
+    var first = arg === true, a = +r[0].value, b = +r[1].value;
+    if (a > b) { if (this === r[0]) { r[1].value = a; b = a; } else { r[0].value = b; a = b; } }
+    v0.textContent = a; v1.textContent = b;
+    var shown = 0;
+    var traces = D.map(function (t, i) {
+      var keep = []; Y[i].forEach(function (y, j) { if (y >= a && y <= b) keep.push(j); });
+      if (i > 0) shown += keep.length;
+      var c = Object.assign({}, t);
+      ["x", "y", "z", "customdata"].forEach(function (k) { if (t[k]) c[k] = keep.map(function (j) { return t[k][j]; }); });
+      return c;
+    });
+    var lay = JSON.parse(JSON.stringify(L));
+    lay.scene.annotations = L.scene.annotations.filter(function (x, j) { return A[j] >= a && A[j] <= b; });
+    if (!first && el.layout && el.layout.scene && el.layout.scene.camera) lay.scene.camera = el.layout.scene.camera;
+    n.textContent = shown + " of " + total + " award papers";
+    if (first) Plotly.newPlot(el, traces, lay, cfg); else Plotly.react(el, traces, lay, cfg);
+  }
+  r[0].addEventListener("input", draw); r[1].addEventListener("input", draw);
+  box.querySelector("button").addEventListener("click", function () { r[0].value = lo; r[1].value = hi; draw.call(null, false); });
+  draw.call(null, true);
+}
+"""
+
+
+def write_interactive(traces, layout, years, ann_years, config, base: Path) -> None:
+    data, lay, yrs, ay = json.dumps(traces), json.dumps(layout), json.dumps(years), json.dumps(ann_years)
     cfg = json.dumps({"responsive": True, "displaylogo": False})
     base.with_suffix(".html").write_text(f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Award-winning papers in 3-D</title>
 <script src="{config['plotly_cdn']}"></script>
-<style>html,body{{margin:0;height:100%;background:white}}#fig{{width:100%;height:100%}}</style></head>
+<style>html,body{{margin:0;height:100%;background:white;font-family:'Gill Sans',sans-serif}}body{{padding:0 16px}}#fig{{width:100%;height:calc(100% - 70px)}}</style></head>
 <body><div id="fig"></div>
-<script>Plotly.newPlot("fig", {data}, {lay}, {cfg});</script>
+<script>{FILTER_JS}
+awardYearFilter(document.getElementById("fig"), {data}, {lay}, {yrs}, {ay}, {cfg});</script>
 </body></html>
 """)
     fid = f"{base.name}_interactive"
     (base.parent / f"{base.name}_embed.html").write_text(f"""<div id="{fid}" style="display:none;width:100%;height:max(760px, 88vh);margin:24px 0 4px"></div>
-<p id="{fid}_hint" style="display:none;color:#5f5e5a;font-size:15px;margin:0 0 8px">Drag to rotate, scroll to zoom, hover over a point for the paper and its scores; click a legend entry to hide it.</p>
+<p id="{fid}_hint" style="display:none;color:#5f5e5a;font-size:15px;margin:0 0 8px">Drag to rotate, scroll to zoom, hover over a point for the paper and its scores; click a legend entry to hide it; use the sliders to choose publication years.</p>
 <script src="{config['plotly_cdn']}"></script>
-<script>(function () {{
+<script>{FILTER_JS}
+(function () {{
   if (!window.Plotly) return;
   var el = document.getElementById("{fid}"), img = el.previousElementSibling;
   if (img && img.querySelector("img")) img.style.display = "none";
   el.style.display = "block"; document.getElementById("{fid}_hint").style.display = "block";
-  Plotly.newPlot(el, {data}, {lay}, {cfg});
+  awardYearFilter(el, {data}, {lay}, {yrs}, {ay}, {cfg});
 }})();</script>
 """)
 
@@ -178,9 +225,9 @@ def main():
     labs = labelled(aw, config)
     print(aw.group_by("key").len().sort("key").rows(), f"context {bg.height}")
     static_figure(aw, bg, labs, config, out)
-    traces, layout = plotly_spec(aw, bg, labs, config)
+    traces, layout, years, ann_years = plotly_spec(aw, bg, labs, config)
     base = figure_path(out, "award_3d", camera_ready=True)
-    write_interactive(traces, layout, config, base)
+    write_interactive(traces, layout, years, ann_years, config, base)
     print(f"  {base}.html, {base.name}_embed.html")
     print(f"done -> {out}")
 
