@@ -103,9 +103,9 @@ dimensions match the pooled ones at 0.99 or more, and no field in any period fal
 
 ![Overview](../../../data/shaky_foundations/figures/camera_ready/evans_fig1_overview_v2_overview.png)
 
-*Figure 3.* **Fourteen metrics, four dimensions, nineteen fields.** **a**, One award-winning paper that scores high
-on each dimension. **b**, Correlations between the fourteen metrics, averaged over 19 fields; boxes mark the metrics
-that define each dimension, and the dashed box the reference-list factor. **c**, For each field, how closely its own
+*Figure 3.* **Fourteen metrics, four dimensions, nineteen fields.** **a**, Correlations between the fourteen metrics,
+averaged over 19 fields; boxes mark the metrics that define each dimension, and the dashed box the reference-list
+factor. **b**, One award-winning paper that scores high on each dimension. **c**, For each field, how closely its own
 dimensions match those of all fields pooled (congruence; 1 means identical, the red ring 0.95 is the usual bar for
 calling two dimensions the same).
 
@@ -176,12 +176,6 @@ four are also above the median on surprise (60th to 80th percentile), significan
 Nobel papers. Among papers at the same venue, though, best papers are no more surprising than the rest (odds ratio
 1.03), so surprise distinguishes the venues where awards are given more than the winners within them.
 
-![Award-winning papers on surprise and convergence](../../../data/shaky_foundations/figures/camera_ready/evans_fig4_surprise_convergence_v2_surprise_convergence.png)
-
-*Figure 5.* **Award-winning papers on surprise and convergence.** **a**, Each award-winning paper's surprise against
-its convergence, over the density of all papers (grey). **b**, Share of award papers in each tenth of convergence and
-of surprise; the grey line is the 10% expected for the average paper.
-
 Convergence splits award winners. Computer science winners close a gap three times as often as the average paper
 (33–36% against 11%), but no more often than other papers at the same venue (odds ratio 1.11, not significant), so
 the gap-closing premium belongs to the venues. Citations show a similar picture: the most-cited 0.01% of each field
@@ -196,12 +190,15 @@ the 71st percentile on surprise and the 32nd on convergence, and are about avera
 (49th). Papers that close a gap sit at the 93rd percentile on convergence, by construction, and close to average on
 everything else.
 
-![Opening and closing problems](../../../data/shaky_foundations/figures/camera_ready/evans_fig5_open_close_v2_open_close.png)
+![Award-winning and gap-opening papers on surprise and convergence](../../../data/shaky_foundations/figures/camera_ready/evans_fig_landscape_v1_landscape.png)
 
-*Figure 6.* **Opening a problem and closing one leave opposite signatures.** **a**, Median percentile minus 50 for
-papers that open a problem (Kedrick et al.), papers with a new concept pair that did not open a problem, papers that
-close a gap, and all others. **b**, Distribution of each group's percentiles; the dashed line is the uniform
-distribution of all papers.
+*Figure 5.* **Award-winning work is surprising, and comes from both opening and closing gaps.** How much more or less
+common each group is than the average paper at each point on the plane of convergence and surprise (red, more common;
+blue, less common; solid line, twice as common). **a**, The 856 award-winning papers, compared with papers from the
+same fields. **b**, The 158,220 papers that opened a gap later work took up (Kedrick et al.), compared with all papers
+they labelled. The dashed line marks where papers that close a gap begin; because closing a gap is part of the
+convergence score, all such papers lie to its right. Gap-openers concentrate where surprise is high and convergence
+low; award-winning papers concentrate both there and among high-surprise papers that close gaps.
 
 Openers close a gap less often than the average paper (9.7% against 13.7%) and contain a new concept pair far more
 often (55% against 32%); by Kedrick et al.'s definition every opener contains a new pair, so some of the latter is
