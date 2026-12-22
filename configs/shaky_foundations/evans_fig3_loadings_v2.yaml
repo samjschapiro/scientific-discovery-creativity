@@ -21,4 +21,4 @@ metric_labels:
   size_H1: "Loop closing (Luo & Evans 2026)"
   context_surprise: "Context surprise (Shi & Evans 2023)"
 font_scale: 1.5   # enlarge all text for readability
-paper_figure: fig1   # camera-ready file named by its place in the paper
+paper_figure: fig4   # camera-ready file named by its place in the paper
