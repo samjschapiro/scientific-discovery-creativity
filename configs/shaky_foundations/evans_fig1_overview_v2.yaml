@@ -17,3 +17,5 @@ examples:
   - {dimension: Impact, title: "Taskonomy: Disentangling Task Transfer Learning"}
   - {dimension: Convergence, title: "MicroRNA-directed transcriptional gene silencing in mammalian cells"}
 radar_min: 0.8
+font_scale: 1.5   # enlarge all text for readability
+paper_figure: fig4   # camera-ready file named by its place in the paper

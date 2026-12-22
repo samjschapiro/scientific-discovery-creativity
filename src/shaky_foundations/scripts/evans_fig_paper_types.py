@@ -117,9 +117,9 @@ def main():
     kws_b = config["curve_keywords"]
     ncol = 3
     nrow = int(np.ceil(len(kws_b) / ncol))
-    w, h = 0.12, 0.3
+    w, h = 0.115, 0.28
     for i, kw in enumerate(kws_b):
-        axb = fig.add_axes([0.545 + (i % ncol) * (w + 0.03), 0.6 - (i // ncol) * (h + 0.13), w, h])
+        axb = fig.add_axes([0.53 + (i % ncol) * (w + 0.05), 0.58 - (i // ncol) * (h + 0.15), w, h])
         top = 0
         for dim in DIMS:
             x = dec.filter(pl.col("dim") == dim)
@@ -133,6 +133,7 @@ def main():
             top = max(top, (p + 1.96 * se).max() * 100)
         axb.set_xlim(0, 100)
         axb.set_ylim(0, top * 1.15)
+        axb.yaxis.set_major_locator(plt.MaxNLocator(3))
         axb.set_xticks([0, 50, 100])
         axb.set_title(f"“{kw}”", pad=3, fontsize=7.5)
         axb.tick_params(labelsize=6)
@@ -142,7 +143,8 @@ def main():
             axb.set_xlabel("Percentile", fontsize=6.5)
     fig.legend([Line2D([], [], color=DIM_COLORS[d], lw=1.3) for d in DIMS], DIMS, loc="upper right",
                bbox_to_anchor=(0.99, 1.0), ncol=2, fontsize=6.5, handlelength=1.4)
-    save_camera_ready(fig, out, "paper_types")
+    save_camera_ready(fig, out, "paper_types", font_scale=config.get("font_scale", 1.0),
+                      paper_figure=config.get("paper_figure"))
     print(f"done -> {out}")
 
 

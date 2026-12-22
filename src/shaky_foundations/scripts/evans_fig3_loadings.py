@@ -53,7 +53,7 @@ def main():
     cols = pooled["measure"].to_list()
     dims = [c for c in pooled.columns if c != "measure"]          # the four named dimensions (+ unnamed extras)
     colors = {d: DIM_COLORS.get(d, FIFTH_COLOR) for d in dims}
-    titles = {d: (d if d in DIM_COLORS else f"{d}\n(method factor)") for d in dims}
+    titles = {d: (d if d in DIM_COLORS else "Reference\nlist") for d in dims}
     P = pooled.select(dims).to_numpy()
     if "field_loadings_path" in config:                            # per-field fits already aligned (pooled14.py)
         per = pl.read_csv(config["field_loadings_path"])
@@ -90,7 +90,7 @@ def plot(config, out, cols, P, dims, colors, titles, per):
 
     evans_style(config.get("font", "Gill Sans"))
     fig, axes = plt.subplots(1, len(dims), figsize=(183 * MM, (52 + 4.2 * len(cols)) * MM), sharey=True)
-    fig.subplots_adjust(left=0.30, right=0.99, bottom=0.13, top=0.9, wspace=0.14)
+    fig.subplots_adjust(left=0.41, right=0.985, bottom=0.13, top=0.9, wspace=0.2)
     ys = np.arange(len(order))
     for j, (ax, dname) in enumerate(zip(axes, dims)):
         for k, m in enumerate(order):
@@ -115,7 +115,8 @@ def plot(config, out, cols, P, dims, colors, titles, per):
     axes[0].set_yticks(ys, [config["metric_labels"][m] for m in order], fontsize=6.4)
     axes[0].invert_yaxis()
     fig.text(0.645, 0.045, "Loading", ha="center", fontsize=8)
-    save_camera_ready(fig, out, "loadings")
+    save_camera_ready(fig, out, "loadings", font_scale=config.get("font_scale", 1.0),
+                      paper_figure=config.get("paper_figure"))
     print(f"done -> {out}")
     print(pl.DataFrame({"measure": cols, **{d: P[:, j] for j, d in enumerate(dims)}}).with_columns(pl.col(dims).round(2)))
 

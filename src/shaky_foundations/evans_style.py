@@ -53,8 +53,18 @@ def panel_letter(fig_or_ax, x: float, y: float, letter: str, transform=None) -> 
     fig_or_ax.text(x, y, letter, transform=tr, fontsize=14, va="top", ha="left")
 
 
-def save_camera_ready(fig, output_dir: str | Path, name: str) -> None:
-    base = figure_path(output_dir, name, camera_ready=True)
+def scale_fonts(fig, k: float) -> None:
+    """Multiply the size of every piece of text in the figure (titles, labels, ticks, legends, annotations) by k."""
+    for t in fig.findobj(lambda o: hasattr(o, "get_fontsize") and hasattr(o, "set_fontsize")):
+        t.set_fontsize(t.get_fontsize() * k)
+
+
+def save_camera_ready(fig, output_dir: str | Path, name: str, font_scale: float = 1.0,
+                      paper_figure: str | None = None) -> None:
+    """paper_figure (e.g. "fig1") names the file by its place in the paper (fig1_<name>) instead of by run name."""
+    if font_scale != 1.0:
+        scale_fonts(fig, font_scale)
+    base = figure_path(paper_figure or output_dir, name, camera_ready=True)
     fig.savefig(base.with_suffix(".pdf"))
     fig.savefig(base.with_suffix(".png"), dpi=600)
     plt.close(fig)

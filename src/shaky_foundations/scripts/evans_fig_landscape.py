@@ -136,7 +136,8 @@ def main():
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=6, length=2)
     cb.set_label("How common, relative to\nthe average paper", fontsize=6.5)
-    save_camera_ready(fig, out, "landscape")
+    save_camera_ready(fig, out, "landscape", font_scale=config.get("font_scale", 1.0),
+                      paper_figure=config.get("paper_figure"))
     print(f"done -> {out}")
 
 

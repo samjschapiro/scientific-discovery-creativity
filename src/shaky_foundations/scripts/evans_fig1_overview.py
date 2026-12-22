@@ -82,6 +82,10 @@ def pooled_corr(config: dict, fields: list[str]) -> np.ndarray:
     return np.mean(cs, axis=0)
 
 
+SHORT_FIELD = {"computer_science": "Computer\nscience", "environmental_science": "Environ.\nscience",
+               "materials_science": "Materials\nscience", "political_science": "Political\nscience"}
+
+
 def draw_cards(fig, box, ex: pl.DataFrame) -> None:
     """Panel a: 2 x 2 example cards inside `box` = (x0, y0, w, h) in figure coordinates."""
     x0, y0, w, h = box
@@ -95,20 +99,20 @@ def draw_cards(fig, box, ex: pl.DataFrame) -> None:
         col = DIM_COLORS[r["dim"]]
         ax.add_patch(Rectangle((0, 0.02), 0.012, 0.96, color=col, lw=0, transform=ax.transAxes))
         ax.text(0.04, 0.98, f"High {r['dim'].lower()}", color=col, fontsize=7.5, va="top", fontweight="bold")
-        title = textwrap.fill(r["title"], 44)
+        title = textwrap.fill(r["title"], 27)
         ax.text(0.04, 0.86, title, fontsize=6.6, va="top", linespacing=1.15)
         nl = title.count("\n") + 1
-        meta = f"{r['yr']} · {FIELD_LABELS.get(r['field'], r['field'])} · {r['award_label']}"
-        ytop = 0.86 - nl * 0.095
+        meta = f"{r['yr']} · {r['award_label']}"
+        ytop = 0.86 - nl * 0.1
         ax.text(0.04, ytop - 0.01, meta, fontsize=6, color=GREY_TEXT, va="top")
         for j, d in enumerate(DIM_ORDER):
-            y = ytop - 0.15 - j * 0.11
+            y = ytop - 0.13 - j * 0.1
             v = r[d] * 100
             hi = d == r["dim"]
             ax.text(0.04, y, d, fontsize=6.2, va="center", color=DIM_COLORS[d] if hi else INK)
-            ax.add_patch(Rectangle((0.33, y - 0.03), 0.5, 0.06, color="#eeeeee", lw=0))
-            ax.add_patch(Rectangle((0.33, y - 0.03), 0.5 * v / 100, 0.06, color=DIM_COLORS[d] if hi else GREY_LINE,
-                                   lw=0))
+            ax.add_patch(Rectangle((0.47, y - 0.03), 0.36, 0.06, color="#eeeeee", lw=0, clip_on=False))
+            ax.add_patch(Rectangle((0.47, y - 0.03), 0.36 * v / 100, 0.06, color=DIM_COLORS[d] if hi else GREY_LINE,
+                                   lw=0, clip_on=False))
             ax.text(0.86, y, f"{v:.0f}", fontsize=6.2, va="center", color=DIM_COLORS[d] if hi else INK)
 
 
@@ -152,7 +156,7 @@ def main():
     ex.write_csv(out / "examples.csv")
 
     evans_style(config.get("font", "Gill Sans"))
-    fig = plt.figure(figsize=(183 * MM, 150 * MM))
+    fig = plt.figure(figsize=(183 * MM, 170 * MM))
     # b (right): example cards
     panel_letter(fig, 0.405, 0.995, "b")
     fig.text(0.70, 0.985, "Example award-winning papers (percentile)", ha="center", va="top",
@@ -160,10 +164,10 @@ def main():
     draw_cards(fig, (0.42, 0.50, 0.56, 0.455), ex)
     # a (left): correlation heatmap, so the factor blocks lead the figure
     panel_letter(fig, 0.005, 0.995, "a")
-    axb = fig.add_axes([0.15, 0.53, 0.24, 0.38])
+    axb = fig.add_axes([0.255, 0.55, 0.165, 0.37])
     from matplotlib.colors import LinearSegmentedColormap
     cmap = LinearSegmentedColormap.from_list("rb", ["#1f3fbf", "#ffffff", "#d62728"])
-    im = axb.imshow(c, cmap=cmap, vmin=-1, vmax=1)
+    im = axb.imshow(c, cmap=cmap, vmin=-1, vmax=1, aspect="auto")
     axb.set_xticks([])
     axb.set_yticks(range(len(order)), [METRIC_LABELS[m] for m in order], fontsize=6.2)
     axb.tick_params(length=0)
@@ -175,17 +179,16 @@ def main():
         col = DIM_COLORS.get(d, GREY_TEXT)
         axb.add_patch(Rectangle((k - 0.5, k - 0.5), n, n, fill=False, ec=col, lw=1.6,
                                 ls="-" if d in DIM_COLORS else (0, (2, 1.5))))
-        if d in DIM_COLORS:
-            lift = 1.0 if d == "Convergence" else 0.0  # stagger the two narrow blocks' labels
-            axb.text(k + n / 2 - 0.5, -0.8 - lift, d, color=col, fontsize=6.3, va="bottom", ha="center")
-        else:  # method factor: label to the right of its block, at the bottom of the matrix
+        for t in axb.get_yticklabels()[k:k + n]:  # metric names wear their factor's colour
+            t.set_color(col)
+        if d not in DIM_COLORS:  # method factor: label to the right of its block, at the bottom of the matrix
             axb.text(k + n - 0.5, k + n - 0.2, f"{d} (method factor)", color=col, fontsize=5.8, va="top", ha="right")
         k += n
     nwords = {10: "Ten", 14: "Fourteen"}.get(len(cols), str(len(cols)))
     bwords = {4: "four", 5: "five"}.get(len(blocks), str(len(blocks)))
-    fig.text(0.20, 0.985, "Correlations between the 14 metrics",
+    fig.text(0.215, 0.985, "Correlations between the 14 metrics",
              ha="center", va="top", fontsize=8.5)
-    cax = fig.add_axes([0.18, 0.505, 0.18, 0.008])
+    cax = fig.add_axes([0.255, 0.515, 0.165, 0.008])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[-1, 0, 1])
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=6, length=2)
@@ -216,7 +219,7 @@ def main():
         ax.set_yticks([])
         ax.spines["polar"].set_visible(False)
         ax.grid(False)
-        ax.set_title(FIELD_LABELS.get(f, f), fontsize=6.5, pad=1.5)
+        ax.set_title(SHORT_FIELD.get(f, FIELD_LABELS.get(f, f)), fontsize=5.6, pad=1.5, linespacing=1.0)
     # key in the 20th slot (axes counter-clockwise from the top: D, S, I, C)
     ax = fig.add_axes([0.012 + 9 * 0.0985, 0.215 - 0.18, w, hgt], projection="polar")
     ax.set_ylim(r0, 1.0)
@@ -233,7 +236,8 @@ def main():
     ax.set_yticks([])
     ax.spines["polar"].set_visible(False)
     fig.text(0.012 + 9 * 0.0985 + w / 2, 0.215 - 0.18 + hgt + 0.004, "Key", ha="center", fontsize=6.5)
-    save_camera_ready(fig, out, "overview")
+    save_camera_ready(fig, out, "overview", font_scale=config.get("font_scale", 1.0),
+                      paper_figure=config.get("paper_figure"))
     print(f"done -> {out}")
 
 

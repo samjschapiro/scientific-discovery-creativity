@@ -28,6 +28,7 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
+from src.shaky_foundations.evans_style import scale_fonts
 from src.shaky_foundations.figures import figure_path
 from src.shaky_foundations.scripts.nature_figures import INK, MM
 
@@ -78,9 +79,11 @@ def summarise(a: pl.DataFrame, base: pl.DataFrame, sets: list[dict], min_n: int,
     return pl.DataFrame(rows)
 
 
-def save(fig, out: Path, name: str) -> None:
+def save(fig, out: Path, name: str, font_scale: float = 1.0, paper_figure: str | None = None) -> None:
     """Evans-style camera-ready figures go to data/shaky_foundations/figures/camera_ready/."""
-    base = figure_path(out, name, camera_ready=True)
+    if font_scale != 1.0:
+        scale_fonts(fig, font_scale)
+    base = figure_path(paper_figure or out, name, camera_ready=True)
     fig.savefig(base.with_suffix(".pdf"))
     fig.savefig(base.with_suffix(".png"), dpi=600)
     plt.close(fig)
@@ -99,15 +102,15 @@ def evans_style(font: str) -> None:
         "legend.frameon": False})
 
 
-PANELS = [("Impact", "Impact"), ("Surprise", "Surprise"), ("Disruption", "Disruption"), ("gap", "Convergence (gap closing)")]
+PANELS = [("Impact", "Impact"), ("Surprise", "Surprise"), ("Disruption", "Disruption"), ("gap", "Convergence")]
 
 
 def plot(out: Path, f: dict, sets: list[dict], s: pl.DataFrame, a: pl.DataFrame, cfg: dict) -> None:
     """f['color_by'] == 'dimension': one set, each panel in its dimension's colour (cfg['dimension_colors']);
     otherwise one line per set in the set's colour and line style. Grey: all papers of the same fields and years."""
     by_dim = f.get("color_by") == "dimension"
-    fig, axes = plt.subplots(1, 4, figsize=(183 * MM, (58 if by_dim else 64) * MM))
-    fig.subplots_adjust(left=0.065, right=0.99, bottom=0.19 if by_dim else 0.27, top=0.84, wspace=0.3)
+    fig, axes = plt.subplots(1, 4, figsize=(183 * MM, (58 if by_dim else 72) * MM))
+    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.19 if by_dim else 0.33, top=0.84, wspace=0.42)
     for i, (ax, (col, title)) in enumerate(zip(axes, PANELS)):
         for x in sets:
             b = s.filter(pl.col("key") == x["key"])
@@ -131,23 +134,24 @@ def plot(out: Path, f: dict, sets: list[dict], s: pl.DataFrame, a: pl.DataFrame,
         ax.text(-0.2 if i == 0 else -0.12, 1.1, "abcd"[i], transform=ax.transAxes, fontsize=13, va="bottom")
     axes[0].set_ylabel("Median percentile")
     axes[3].set_ylabel("Share closing a gap (%)", labelpad=1)
-    fig.text(0.5, 0.03 if by_dim else 0.12, "Publication Year", ha="center", fontsize=8.5)
+    fig.text(0.5, 0.03 if by_dim else 0.19, "Publication Year", ha="center", fontsize=8.5)
     if f.get("note"):
         axes[2].text(0.97, 0.97, f["note"], transform=axes[2].transAxes, ha="right", va="top", fontsize=6)
     from matplotlib.lines import Line2D
     if by_dim:
         x = sets[0]
         n = int(a.filter(pl.col("key") == x["key"]).height)
-        axes[0].legend([Line2D([], [], color=INK, lw=1.4), Line2D([], [], color=GREY_LINE, lw=0.8)],
-                       [f'{x["label"]} (n = {n:,})', "All papers, same field and year"], loc="lower right")
+        axes[1].legend([Line2D([], [], color=INK, lw=1.4), Line2D([], [], color=GREY_LINE, lw=0.8)],
+                       [f'{x["label"]} (n = {n:,})', "All papers, same\nfield and year"], loc="lower left",
+                       handlelength=1.4, borderaxespad=0.2)
     else:
         h = [Line2D([], [], color=x["color"], lw=1.4, ls=x.get("ls", "-")) for x in sets]
         lab = [f'{x["label"]} ({a.filter(pl.col("key") == x["key"]).height})' for x in sets]
         h.append(Line2D([], [], color=GREY_LINE, lw=0.8))
         lab.append("All papers, same fields and years")
-        fig.legend(h, lab, loc="lower center", ncol=len(h), bbox_to_anchor=(0.5, 0.0), handlelength=2.4,
+        fig.legend(h, lab, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), handlelength=2.4,
                    columnspacing=2.0)
-    save(fig, out, f["name"])
+    save(fig, out, f["name"], font_scale=cfg.get("font_scale", 1.0), paper_figure=f.get("paper_figure"))
 
 
 def main():
