@@ -20,6 +20,8 @@
 │       ├── analogy.py           # analogical-novelty score (negative result)
 │       ├── ideagen.py           # idea-generation benchmark: briefing cards, candidate pools, scoring
 │       ├── figures.py           # figure_path: every figure -> data/shaky_foundations/figures/
+│       ├── evans_style.py       # Evans-lab figure style; save_camera_ready -> figures/camera_ready/
+│       ├── metrics14.py         # scoring on the 14-metric, five-factor model
 │       └── scripts/             # one entry point per analysis (each takes a config)
 ├── configs/<track>/             # YAML configs (output_dir, parameters); gold_limitations.yaml = gold set
 ├── scripts/<track>/             # bash wrappers: bash scripts/<track>/<name>.sh [--overwrite] [--debug]
@@ -27,6 +29,7 @@
 │   └── shaky_foundations/
 │       ├── fixer_candidates_v1/ # candidates, batches/, labels/ (Claude subagent judgments), judge_prompt.md
 │       ├── figures/             # ALL figures for the track, named <run>_<figure>.png/pdf
+│       │   └── camera_ready/    # paper figures, named by paper order (fig1_overview, ...); archive/ = superseded
 │       └── <run>_vN/            # one folder per run (config.yaml + outputs)
 ├── docs/
 │   ├── repo_usage.md            # conventions (single source of truth)

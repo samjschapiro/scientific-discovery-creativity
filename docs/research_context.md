@@ -24,24 +24,22 @@ Science, Griffiths lab, UvA CreAILab, Penn State, Knowledge Lab) has two objecti
 | sci_twist | prototype (2026-07-18) | retrieval-resistant synthetic environments with forced-artifact grading |
 | **shaky_foundations** | **active** | taxonomy of creativity metrics on 2M AI papers; finding foundations' limitations; next, idea generation |
 
-## Key findings so far (shaky_foundations, 2026-11-22)
+## Key findings so far (shaky_foundations, 2026-12-22)
 
-- **Four independent dimensions of creativity metrics** in 106K AI papers (2010–19): Variation (combinatorial
-  novelty at publication), Selection (later uptake: prescience, emergence, adoption), Retention (built upon vs
-  disruptive / generalizing), plus a mechanical reference-length factor. Variation and selection are invisible to
-  citation metrics. Landmark papers are all high on selection, but many were not novel combinations.
-  Report: `docs/reports/2026-11-21_creativity_taxonomy_bvsr/`.
-- **Limitations of foundational papers can be identified from Lacuna's idea atoms.** The recurring critique group
-  recovers the known limitation for about 2 in 3 well-criticised foundations, although individual critique
-  attributions are only ~25% precise. This localises where idea generation should aim.
-- **Fixing a known limitation does not earn citations.** 1,336 papers proposing fixes for 82 limitations of 54
-  foundations (labelled by Claude subagents, precision 0.80) are no more cited than other papers citing the same
-  foundation. Limitations that dominate a foundation's critiques attract more fixes, but not better-cited ones.
-  Report: `docs/reports/2026-11-22_fixer_impact/`.
+- **The Big Four.** 14 established creativity metrics on 18.5M papers in 19 fields (1993–2019) reduce to four
+  nearly independent dimensions, the same in every field and decade: disruption, surprise, impact and convergence
+  (gap and loop closing), plus a reference-list method factor. Paper draft in progress (Google Doc; Overleaf next).
+- **What wins awards.** CS best papers, test-of-time awards, Cozzarelli and Nobel Prizes are high on impact and
+  surprise, close gaps 1.5–3x as often as other papers, and are low on disruption. CS best papers have become less
+  disruptive since the 1990s (about −1 percentile point a year).
+- **Disruption tracks tool use.** Titles with software, tool or tutorial are 1.5–1.8x as common among highly
+  disruptive papers but not among highly cited ones, so disruption captures a contribution awards rarely recognise.
+- **Gap openers and closers are distinct**, and award winners include both. Surprise is the trait winners share.
+- Earlier (2026-11): limitations of foundational papers can be identified from Lacuna's idea atoms; fixing a known
+  limitation does not earn citations (`docs/reports/2026-11-22_fixer_impact/`).
 
 ## Where we are
 
-Taxonomy: written up; waiting on gap-closing data. Limitation identification: validated. Fix impact: null result,
-scale-up proposed for power. Idea generation: scoring LLM ideas against known later fixes is ruled out by
-contamination; next is an Alien-Space-style design (atom-space generator validated temporally, LLM ideas judged
-prospectively on current limitations).
+Paper 1 (taxonomy, "The Big Four"): results, figures, captions and abstract drafted; next is the Overleaf
+manuscript. Idea generation: Alien-Space-style design (atom-space generator validated temporally, LLM ideas
+judged prospectively on current limitations) still to come.
