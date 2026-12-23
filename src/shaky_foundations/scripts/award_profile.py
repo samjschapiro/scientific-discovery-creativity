@@ -291,7 +291,7 @@ def main():
     pers.write_csv(out / "periods.csv")
     tr = []
     for t in m.select("set", "award_type").unique().iter_rows():
-        g = m.filter((pl.col("set") == t[0]) & (pl.col("award_type") == t[1]))
+        g = m.filter((pl.col("set") == t[0]) & (pl.col("award_type") == t[1])).drop_nulls("pub_year")
         if len(g) < 20:
             continue
         fe = "venue" if g["venue"].null_count() == 0 else None
