@@ -15,3 +15,4 @@ min_n: 15
 height_mm: 95
 font: Gill Sans
 font_scale: 1.5
+paper_figure: fig7   # camera-ready file named by its place in the paper
