@@ -101,7 +101,9 @@ def main():
     a = (pl.read_parquet(config["award_papers_path"]).drop_nulls(["Disruption", "field"])
          .with_columns(pl.concat_str(["set", "award_type"], separator="/").alias("key"))
          .filter(pl.col("key").is_in([s["key"] for s in sets])))
-    bg = background(config, sorted(a["field"].unique().to_list()))
+    # background fields: those of the plotted sets, or every field with an award paper (config background_all_award_fields)
+    src = pl.read_parquet(config["award_papers_path"]).drop_nulls(["Disruption", "field"]) if config.get("background_all_award_fields") else a
+    bg = background(config, sorted(src["field"].unique().to_list()))
     bg.write_parquet(out / "background.parquet")
 
     rows = []
