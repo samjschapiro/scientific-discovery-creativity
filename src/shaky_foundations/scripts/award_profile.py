@@ -6,7 +6,7 @@ pooled cross-field loadings (config `loadings_path`, cross_field_rigor pooled_lo
 fields are supported by the invariance tests) and that field's own correlation matrix. Scores are reported as
 percentiles within field and year.
 
-Award sets (config `award_sets`: name -> {path, field or class_fields}): CSVs with title, pub_year and optional
+Award sets (config `award_sets`: name -> {path, field or class_fields, optional where {col: [values]} and class_column}): CSVs with title, pub_year and optional
 award_type, venue, class, doi. Papers are found through lookups of the OpenAlex works snapshot (config
 `lookup_paths`, from midway/lookup_oa_works.py: key, wid, yr, doi, cited_by_count): by DOI, else by normalised title
 with publication year within +-1. Among candidate works in the field data with all ten metrics, the most-cited is kept
@@ -169,6 +169,10 @@ def main():
     awards = []
     for name, spec in config["award_sets"].items():
         a = pl.read_csv(spec["path"], infer_schema_length=0).with_columns(pl.col("pub_year").cast(pl.Int64))
+        for col, vals in spec.get("where", {}).items():     # optional row filter, e.g. {prize: [...]}
+            a = a.filter(pl.col(col).is_in(vals))
+        if "class_column" in spec:                          # optional: use another column as the class
+            a = a.drop("class", strict=False).rename({spec["class_column"]: "class"})
         for c in ["award_type", "venue", "class", "doi", "title", "mag"]:
             if c not in a.columns:
                 a = a.with_columns(pl.lit(None, pl.Utf8).alias(c))

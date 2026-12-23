@@ -1,7 +1,7 @@
 """Look up papers in the OpenAlex works snapshot on Midway3 by normalised title and/or MAG id.
 
 Used to diagnose award-winning papers missing from the analysed samples (and to locate prize papers by MAG id).
-Inputs (HOME = ~/sdc_tmp/lookup, all optional): titles.csv (`title`), mags.csv (`mag`), dois.csv (`doi`, bare
+Inputs (HOME = ~/sdc_tmp/lookup, or env LOOKUP_HOME; all optional): titles.csv (`title`), mags.csv (`mag`), dois.csv (`doi`, bare
 lowercase DOI such as 10.1145/123).
 Title key: lowercase, letters and digits only. Only works published 1990-2020 are scanned for titles.
 Output: HOME/lookup.parquet (or HOME/<OUT_NAME>, env), one row per matching work: wid (numeric OpenAlex id), key, mag, doi, yr, type,
@@ -11,7 +11,7 @@ import os
 import duckdb
 
 OA = "/project/jevans/tip/data/openalex"
-HOME = os.path.expanduser("~/sdc_tmp/lookup")
+HOME = os.path.expanduser(os.environ.get("LOOKUP_HOME", "~/sdc_tmp/lookup"))
 con = duckdb.connect()
 con.execute("SET threads TO 16")
 t = os.path.join(HOME, "titles.csv")
