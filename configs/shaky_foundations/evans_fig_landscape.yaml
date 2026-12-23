@@ -11,4 +11,4 @@ log2_limit: 2                       # colour scale from 1/4 to 4x
 seed: 0
 font: Gill Sans
 font_scale: 1.5   # enlarge all text for readability
-paper_figure: fig5   # camera-ready file named by its place in the paper
+paper_figure: fig6   # camera-ready file named by its place in the paper

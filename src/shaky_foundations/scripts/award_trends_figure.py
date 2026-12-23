@@ -1,6 +1,7 @@
 """Camera-ready figure: the four dimensions of award-winning papers over time.
 
-Two figures (config `figures`): CS best papers alone, coloured by dimension, and all award sets together.
+Two figures (config `figures`): CS best papers alone, coloured by dimension, and all award sets together. A line
+(config `sets`) may pool several set/award_type keys through `members`.
 One panel per dimension (impact, surprise, disruption: median within-field-year percentile; convergence: share of
 papers closing a gap, against the share for all papers of the same fields and years). Each award set is smoothed over
 publication years with a centred rolling window (its own `window`, wider for small sets); years whose window holds
@@ -168,8 +169,10 @@ def main():
 
     sets = config["sets"]
     a = pl.read_parquet(config["award_papers_path"]).drop_nulls(["Disruption", "field"])
-    a = a.with_columns(pl.concat_str(["set", "award_type"], separator="/").alias("key")) \
-         .filter(pl.col("key").is_in([x["key"] for x in sets]))
+    # a line may pool several set/award_type keys (`members`); a paper is counted once per line
+    member = {m: x["key"] for x in sets for m in x.get("members", [x["key"]])}
+    a = a.with_columns(pl.concat_str(["set", "award_type"], separator="/").replace_strict(member, default=None).alias("key")) \
+         .drop_nulls("key").unique(["key", "wid"])
     fy = a.select("field", "yr").unique()
     base = (pl.scan_parquet(config["fields_path"]).filter(pl.col("size_H0").is_not_null())
             .join(fy.lazy(), on=["field", "yr"], how="semi")
