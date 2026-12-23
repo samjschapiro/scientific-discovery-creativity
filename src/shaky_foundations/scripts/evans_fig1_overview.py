@@ -195,7 +195,7 @@ def main():
     cax.set_xlabel("Correlation of percentiles, mean over 19 fields", fontsize=6.2, labelpad=1)
     # c: radars
     panel_letter(fig, 0.005, 0.43, "c")
-    fig.text(0.5, 0.425, "How closely each field matches the pooled result",
+    fig.text(0.5, 0.425, "Breakdown by scientific field",
              ha="center", va="top", fontsize=8.5)
     ang = np.linspace(0, 2 * np.pi, 5)[:-1] + np.pi / 2
     r0 = config.get("radar_min", 0.8)
