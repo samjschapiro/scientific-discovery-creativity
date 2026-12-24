@@ -21,6 +21,37 @@ GREY_TEXT = "#555555"
 RED, GOLD, BLUE, GREEN = "#d62728", "#e8a317", "#1f3fbf", "#2e8b57"
 DIM_COLORS = {"Impact": RED, "Surprise": GOLD, "Disruption": BLUE, "Convergence": GREEN}
 DIM_ORDER = ["Disruption", "Surprise", "Impact", "Convergence"]
+# Display names. The factor loading on the CD index and generalization share is stored as "Disruption" in the data
+# and named Portability in the paper (2026-12-24): how far a paper is used in contexts beyond the one it was written
+# in. relabel() applies this to every piece of text when a camera-ready figure is saved.
+DISPLAY_NAMES = {"Disruption": "Portability", "disruption": "portability", "DISRUPTION": "PORTABILITY",
+                 "Disruptive": "Portable", "disruptive": "portable"}
+
+
+def display_name(name: str) -> str:
+    return DISPLAY_NAMES.get(name, name)
+
+
+def _swap(s: str) -> str:
+    for k, v in DISPLAY_NAMES.items():
+        s = s.replace(k, v)
+    return s
+
+
+def relabel(fig) -> None:
+    """Replace stored factor names with their display names in every text object of the figure, including tick
+    labels (which are redrawn from the axis formatter, so fixed formatters are rewritten too)."""
+    from matplotlib.ticker import FuncFormatter
+    for t in fig.findobj(lambda o: hasattr(o, "get_text") and hasattr(o, "set_text")):
+        s = t.get_text()
+        if isinstance(s, str) and any(k in s for k in DISPLAY_NAMES):
+            t.set_text(_swap(s))
+    for ax in fig.axes:
+        for axis in (ax.xaxis, ax.yaxis):
+            fmt = axis.get_major_formatter()
+            labels = [str(x) for x in fmt.format_ticks(axis.get_majorticklocs())]
+            if any(k in lab for lab in labels for k in DISPLAY_NAMES):
+                axis.set_major_formatter(FuncFormatter(lambda x, pos, f=fmt: _swap(f(x, pos))))
 METRIC_LABELS = {  # the fourteen metrics under their published names
     "cd5": "CD index", "fang_g": "Generalization share", "log_refs": "Reference count",
     "novel_pair_frac": "New concept pairs", "l_surprise": "Content surprise", "l_emergence": "Emergence",
@@ -62,6 +93,7 @@ def scale_fonts(fig, k: float) -> None:
 def save_camera_ready(fig, output_dir: str | Path, name: str, font_scale: float = 1.0,
                       paper_figure: str | None = None) -> None:
     """paper_figure (e.g. "fig1") names the file by its place in the paper (fig1_<name>) instead of by run name."""
+    relabel(fig)
     if font_scale != 1.0:
         scale_fonts(fig, font_scale)
     base = figure_path(paper_figure or output_dir, name, camera_ready=True)

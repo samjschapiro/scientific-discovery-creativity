@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
-from src.big_four.evans_style import scale_fonts
+from src.big_four.evans_style import relabel, scale_fonts
 from src.big_four.figures import figure_path
 from src.big_four.scripts.nature_figures import INK, MM
 
@@ -82,6 +82,7 @@ def summarise(a: pl.DataFrame, base: pl.DataFrame, sets: list[dict], min_n: int,
 
 def save(fig, out: Path, name: str, font_scale: float = 1.0, paper_figure: str | None = None) -> None:
     """Evans-style camera-ready figures go to data/big_four/figures/camera_ready/."""
+    relabel(fig)
     if font_scale != 1.0:
         scale_fonts(fig, font_scale)
     base = figure_path(paper_figure or out, name, camera_ready=True)

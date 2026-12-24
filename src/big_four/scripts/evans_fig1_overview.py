@@ -29,7 +29,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
 from src.big_four.evans_style import (DIM_COLORS, DIM_ORDER, FIELD_LABELS, GREY_LINE, GREY_TEXT, INK,
-                                               METRIC_LABELS, MM, RED, evans_style, panel_letter, save_camera_ready)
+                                               METRIC_LABELS, MM, RED, display_name, evans_style, panel_letter,
+                                               save_camera_ready)
 from src.big_four import metrics14 as m14
 from src.utils import init_directory, load_config
 
@@ -99,14 +100,14 @@ def draw_cards(fig, box, ex: pl.DataFrame) -> None:
         col = DIM_COLORS[r["dim"]]
         ax.add_patch(Rectangle((0, 0.02), 0.012, 0.96, color=col, lw=0, transform=ax.transAxes))
         ax.text(0.04, 0.98, f"High {r['dim'].lower()}", color=col, fontsize=7.5, va="top", fontweight="bold")
-        title = textwrap.fill(r["title"], 25)
+        title = textwrap.fill(r["title"], 30)
         ax.text(0.04, 0.86, title, fontsize=6.6, va="top", linespacing=1.15)
         nl = title.count("\n") + 1
         meta = f"{r['yr']} · {r['award_label']}"
-        ytop = 0.86 - nl * 0.1
-        ax.text(0.04, ytop - 0.01, meta, fontsize=6, color=GREY_TEXT, va="top")
+        ytop = 0.86 - nl * 0.105
+        ax.text(0.04, ytop - 0.035, meta, fontsize=6, color=GREY_TEXT, va="top")   # clear gap below the title
         for j, d in enumerate(DIM_ORDER):
-            y = ytop - 0.13 - j * 0.1
+            y = ytop - 0.19 - j * 0.095                                             # and above the bars
             v = r[d] * 100
             hi = d == r["dim"]
             ax.text(0.04, y, d, fontsize=6.2, va="center", color=DIM_COLORS[d] if hi else INK)
@@ -220,7 +221,7 @@ def main():
         ax.spines["polar"].set_visible(False)
         ax.grid(False)
         ax.set_title(SHORT_FIELD.get(f, FIELD_LABELS.get(f, f)), fontsize=5.6, pad=1.5, linespacing=1.0)
-    # key in the 20th slot (axes counter-clockwise from the top: D, S, I, C)
+    # key in the 20th slot (axes counter-clockwise from the top: P, S, I, C)
     ax = fig.add_axes([0.012 + 9 * 0.0985, 0.215 - 0.18, w, hgt], projection="polar")
     ax.set_ylim(r0, 1.0)
     th = np.linspace(0, 2 * np.pi, 200)
@@ -230,7 +231,7 @@ def main():
     for a_ in ang:
         ax.plot([a_, a_], [r0, 1.0], color="#d0d0d0", lw=0.4)
     for a_, d in zip(ang, DIM_ORDER):  # letters just inside the edge, so they stay within the key's cell
-        ax.text(a_, r0 + 0.8 * (1 - r0), d[0], color=DIM_COLORS[d], fontsize=6.5, ha="center", va="center",
+        ax.text(a_, r0 + 0.8 * (1 - r0), display_name(d)[0], color=DIM_COLORS[d], fontsize=6.5, ha="center", va="center",
                 fontweight="bold")
     ax.set_xticks([])
     ax.set_yticks([])

@@ -30,13 +30,13 @@ work (objective 2) is no longer pursued.
 ## Key findings so far (big_four, 2026-12-22)
 
 - **The Big Four.** 14 established creativity metrics on 18.5M papers in 19 fields (1993–2019) reduce to four
-  nearly independent dimensions, the same in every field and decade: disruption, surprise, impact and convergence
+  nearly independent dimensions, the same in every field and decade: portability (formerly "disruption"), surprise, impact and convergence
   (gap and loop closing), plus a reference-list method factor. Paper draft in progress (Google Doc; Overleaf next).
 - **What wins awards.** CS best papers, test-of-time awards, Cozzarelli and Nobel Prizes are high on impact and
-  surprise, close gaps 1.5–3x as often as other papers, and are low on disruption. CS best papers have become less
-  disruptive since the 1990s (about −1 percentile point a year).
-- **Disruption tracks tool use.** Titles with software, tool or tutorial are 1.5–1.8x as common among highly
-  disruptive papers but not among highly cited ones, so disruption captures a contribution awards rarely recognise.
+  surprise, close gaps 1.5–3x as often as other papers, and are low on portability. CS best papers have become less
+  portable since the 1990s (about −1 percentile point a year).
+- **Portability tracks tool use.** Titles with software, tool or tutorial are 1.5–1.8x as common among highly
+  portable papers but not among highly cited ones, so portability captures a contribution awards rarely recognise.
 - **Gap openers and closers are distinct**, and award winners include both. Surprise is the trait winners share.
 - Earlier (2026-11): limitations of foundational papers can be identified from Lacuna's idea atoms; fixing a known
   limitation does not earn citations (`docs/reports/2026-11-22_fixer_impact/`).

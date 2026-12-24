@@ -8,3 +8,4 @@ n_boot: 4000
 seed: 0
 font: Gill Sans
 font_scale: 1.25
+paper_figure: fig8   # camera-ready file named by its place in the paper

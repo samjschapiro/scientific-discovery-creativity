@@ -1,11 +1,11 @@
 # The Big Four
 
 Code for the Big Four paper. Fourteen established metrics of scientific novelty and impact reduce to four
-dimensions in every field: disruption, surprise, impact and convergence. We measure them for 18.5M papers in
+dimensions in every field: portability (named disruption before 2026-12-24; the CD index and generalization share), surprise, impact and convergence. We measure them for 18.5M papers in
 19 fields (OpenAlex, 1993–2019), then use them to profile award-winning work.
 
 The main findings:
-- Award winners score high on impact and surprise but low on disruption.
+- Award winners score high on impact and surprise but low on portability.
 - Winners close gaps 1.4 to 3 times as often as other papers, and the mix of gap opening and gap closing
   differs by discipline.
 - Winners come disproportionately from top institutions, and this effect is separate from the Big Four.
