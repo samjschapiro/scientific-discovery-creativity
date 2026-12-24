@@ -1,5 +1,5 @@
 # Draft panel: Agents4Science 2025 papers (written by AI systems) on surprise and convergence vs human CS papers of 2025.
-output_dir: data/big_four/evans_fig_ai_papers_v1
+output_dir: data/big_four/evans_fig_ai_papers_v2
 scores_dir: data/big_four/agents4science_scores_v1      # Midway outputs of scripts/big_four/midway/a4s_*.py
 papers_path: data/big_four/agents4science_v1/papers.parquet
 surprise_weights: {new_pair_frac: 0.72, content_surprise: 0.56, emergence: 0.63, accessibility: -0.72}  # pooled loadings

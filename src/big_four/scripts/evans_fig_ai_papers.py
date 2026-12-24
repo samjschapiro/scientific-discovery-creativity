@@ -12,20 +12,16 @@ surprise .56, emergence .63, accessibility -.72; gap closing .75, loop closing .
 result is again a percentile among the human papers. This is not the full 14-metric factor score: impact and the other
 dimensions cannot be measured for 2025 papers yet.
 
-About 92% of papers close neither a gap nor a loop, so they share one convergence value; in panel a they are spread at
-random across the band below the first paper that closes one (random tie-breaking). Opener-like and closer-like are
-therefore defined by closing, not by convergence thirds: top third on surprise and closing nothing (opener-like) or
-closing a gap or loop (closer-like).
+Every row is the AI papers' mean percentile among the human papers (mid-rank ties, so 50 = no difference), with a
+bootstrap 95% interval; it is the quantity the Mann-Whitney test compares. Medians are not used because new concept
+pairs, gap and loop closing, and hence convergence, are tied at one value for most papers.
 
-  a  AI papers on the plane, coloured by status at the venue (outstanding or spotlight, other accepted, not accepted)
-  b  AI papers' median percentile on surprise and on three of its metrics (new concept pairs, zero for most papers, is
-     shown as a share in c instead), with bootstrap 95% intervals (50 = typical
-     human paper; accessibility is shown reversed, so that higher means more surprising throughout)
-  c  shares of AI papers (with Wilson 95% intervals) against the human share (grey tick)
+  a  surprise (combined) and, beneath it, its four metrics (accessibility reversed, so higher = more surprising)
+  b  convergence (combined) and, beneath it, gap and loop closing
 
 Outputs (output_dir): scores.parquet (AI and human papers with percentiles), stats.csv (every comparison: estimate,
-interval, two-sided p from Mann-Whitney for percentiles and Fisher's exact test for shares, Holm-adjusted p over the
-whole table), summary.txt, and the figure.
+interval, two-sided p from Mann-Whitney for percentiles and Holm-adjusted p within each family: the two combined dimensions,
+the six constituent metrics, accepted vs not accepted), summary.txt, and the figure.
 
     uv run python src/big_four/scripts/evans_fig_ai_papers.py configs/big_four/evans_fig_ai_papers.yaml
 """
@@ -36,27 +32,23 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
-from scipy.stats import fisher_exact, mannwhitneyu, norm
+from scipy.stats import mannwhitneyu, norm
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
 import matplotlib.pyplot as plt
 
-from src.big_four.evans_style import (DIM_COLORS, GREY_LINE, GREY_TEXT, INK, MM, RED, evans_style, panel_letter,
-                                      save_camera_ready)
+from src.big_four.evans_style import (DIM_COLORS, GREY_LINE, INK, MM, evans_style, panel_letter, save_camera_ready)
 from src.utils import init_directory, load_config
 
 REQUIRED = ["output_dir", "scores_dir", "papers_path", "surprise_weights", "convergence_weights", "n_boot", "seed"]
 TIER = {"outstanding": "Outstanding or spotlight", "spotlight": "Outstanding or spotlight", "accepted": "Other accepted",
         "rejected": "Not accepted", "desk_rejected": "Not accepted", "withdrawn": "Not accepted"}
-TIER_STYLE = {"Not accepted": dict(color=GREY_LINE, s=7, zorder=2), "Other accepted": dict(color=INK, s=9, zorder=3),
-              "Outstanding or spotlight": dict(color=RED, s=16, zorder=4)}
 LABELS = {"S": "Surprise (combined)", "new_pair_frac": "New concept pairs", "surprise_m2023": "Content surprise",
           "emergence": "Emergence", "inaccessibility": "Human-aware\naccessibility (reversed)",
-          "C": "Convergence (combined)"}
-# Convergence is tied at one value for the ~93% of papers that close nothing, so its median is that tie value for any
-# group; it is summarised by the mean percentile (mid-rank ties), the quantity the rank test compares.
-MEAN_KEYS = {"C"}
+          "C": "Convergence (combined)", "size_H0": "Gap closing", "size_H1": "Loop closing"}
+SURPRISE_PARTS = ["new_pair_frac", "surprise_m2023", "emergence", "inaccessibility"]
+CONVERGENCE_PARTS = ["size_H0", "size_H1"]
 
 
 def pct_against(ref, x):
@@ -76,22 +68,10 @@ def combine(pcts, weights):
     return np.where(den > 0, num / np.where(den > 0, den, 1), np.nan)
 
 
-def boot_median(x, rng, n):
-    x = x[~np.isnan(x)]
-    m = np.median(rng.choice(x, size=(n, len(x)), replace=True), axis=1)
-    return float(np.median(x)), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5)), len(x)
-
-
 def boot_mean(x, rng, n):
     x = x[~np.isnan(x)]
     m = rng.choice(x, size=(n, len(x)), replace=True).mean(axis=1)
     return float(x.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5)), len(x)
-
-
-def wilson(k, n, z=1.96):
-    p = k / n
-    c = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return (p + z * z / (2 * n) - c) / (1 + z * z / n), (p + z * z / (2 * n) + c) / (1 + z * z / n)
 
 
 def holm(p):
@@ -154,44 +134,30 @@ def main():
 
     h = d.filter(pl.col("group") == "human")
     a = d.filter(pl.col("group") == "a4s")
-    top_s = lambda g: g["p_S"] > 200 / 3
-    shares = {
-        "closes_gap": lambda g: g["size_H0"] > 0,
-        "opener_like": lambda g: top_s(g) & ~g["closes_any"],
-        "closer_like": lambda g: top_s(g) & g["closes_any"],
-        "any_new_pair": lambda g: g["new_pair_frac"].fill_null(0) > 0,
-    }
-    share_labels = {"closes_gap": "Close a gap", "opener_like": "Opener-like", "closer_like": "Closer-like",
-                    "any_new_pair": "Any new concept pair"}
 
+    # Every row is the AI papers' mean percentile among the human papers (mid-rank ties; 50 = no difference), the
+    # quantity the Mann-Whitney test compares. Medians are not used: new concept pairs, gap and loop closing, and so
+    # convergence are tied at one value for most papers, which would then be the median of any group.
     rows = []
-    def add_pct(comp, k, g, ref):
+    def add_pct(family, comp, k, g, ref):
         x, y = g[f"p_{k}"].to_numpy(), ref[f"p_{k}"].to_numpy()
-        use_mean = k in MEAN_KEYS
-        med, lo, hi, n = (boot_mean if use_mean else boot_median)(x, rng, cfg["n_boot"])
+        est, lo, hi, n = boot_mean(x, rng, cfg["n_boot"])
         p = mannwhitneyu(x[~np.isnan(x)], y[~np.isnan(y)], alternative="two-sided").pvalue
-        rows.append({"comparison": comp, "measure": LABELS[k], "kind": "mean percentile" if use_mean else
-                     "median percentile", "n": n, "estimate": med, "ci_lo": lo, "ci_hi": hi,
-                     "reference": float(np.nanmean(y) if use_mean else np.nanmedian(y)), "p": p})
-    def add_share(comp, k, g, ref):
-        kk, n = int(shares[k](g).sum()), g.height
-        kr, nr = int(shares[k](ref).sum()), ref.height
-        lo, hi = wilson(kk, n)
-        p = fisher_exact([[kk, n - kk], [kr, nr - kr]]).pvalue
-        rows.append({"comparison": comp, "measure": share_labels[k], "kind": "share %", "n": n, "estimate": 100 * kk / n,
-                     "ci_lo": 100 * lo, "ci_hi": 100 * hi, "reference": 100 * kr / nr, "p": p})
+        rows.append({"family": family, "comparison": comp, "measure": LABELS[k].replace("\n", " "), "n": n,
+                     "estimate": est, "ci_lo": lo, "ci_hi": hi, "reference": float(np.nanmean(y)), "p": p})
 
-    for k in LABELS:
-        add_pct("AI vs human", k, a, h)
-    for k in shares:
-        add_share("AI vs human", k, a, h)
+    # Holm families: the two combined dimensions (the figure's claims), the constituent metrics, and accepted vs not.
+    for k in ["S", "C"]:
+        add_pct("dimensions", "AI vs human", k, a, h)
+    for k in SURPRISE_PARTS + CONVERGENCE_PARTS:
+        add_pct("constituents", "AI vs human", k, a, h)
     acc = a.filter(pl.col("tier").is_in(["Outstanding or spotlight", "Other accepted"]))
     rej = a.filter(pl.col("tier") == "Not accepted")
     for k in ["S", "C"]:
-        add_pct("AI accepted vs not accepted", k, acc, rej)
-    for k in shares:
-        add_share("AI accepted vs not accepted", k, acc, rej)
-    stats = pl.DataFrame(rows).with_columns(pl.Series("p_holm", holm([r["p"] for r in rows])))
+        add_pct("accepted", "AI accepted vs not accepted", k, acc, rej)
+    stats = pl.DataFrame(rows)
+    stats = pl.concat([f.with_columns(pl.Series("p_holm", holm(f["p"].to_list())))
+                       for f in stats.partition_by("family", maintain_order=True)])
     stats.write_csv(out / "stats.csv")
     with pl.Config(tbl_rows=40, tbl_width_chars=200, fmt_str_lengths=40):
         txt = str(stats.with_columns(pl.col(pl.Float64).round(4)))
@@ -200,62 +166,29 @@ def main():
                                      f"{tiers}\nshare of human papers closing a gap or loop: {h['closes_any'].mean():.3f}\n{txt}\n")
     print(txt)
 
-    # Figure.
+    # Figure: one panel per dimension, the combined score on top and its metrics beneath.
     evans_style(cfg.get("font", "Gill Sans"))
-    fig = plt.figure(figsize=(183 * MM, 74 * MM))
-    c_min = float(np.nanmin(a.filter(pl.col("closes_any"))["p_C"].to_numpy().tolist()
-                            + h.filter(pl.col("closes_any"))["p_C"].to_numpy().tolist()))
-    ax = fig.add_axes([0.065, 0.30, 0.26, 0.60])
-    for tier in ["Not accepted", "Other accepted", "Outstanding or spotlight"]:
-        g = a.filter(pl.col("tier") == tier)
-        x = g["p_C"].to_numpy().copy()
-        nc = ~g["closes_any"].to_numpy()
-        x[nc] = rng.uniform(0, c_min - 1, nc.sum())      # random tie-breaking within the shared band
-        ax.scatter(x, g["p_S"].to_numpy(), lw=0, label=f"{tier} ({g.height})", **TIER_STYLE[tier])
-    ax.axvline(c_min, color=INK, lw=0.8, ls=(0, (3, 2)))
-    ax.axhline(200 / 3, color=GREY_LINE, lw=0.6)
-    ax.text(c_min - 1.5, 101.5, "Close a gap or loop", ha="right", va="bottom", fontsize=6)
-    ax.annotate("", xy=(100, 104.5), xytext=(c_min, 104.5), annotation_clip=False,
-                arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.7, mutation_scale=6, shrinkA=0, shrinkB=0))
-    ax.set_xlim(0, 100); ax.set_ylim(0, 100)
-    ax.set_xticks([0, 50, 100]); ax.set_yticks([0, 50, 100])
-    ax.set_xlabel("Convergence, percentile", color=DIM_COLORS["Convergence"])
-    ax.set_ylabel("Surprise, percentile", color=DIM_COLORS["Surprise"])
-    ax.legend(loc="upper left", bbox_to_anchor=(-0.2, -0.27), ncol=3, handletextpad=0.1, borderaxespad=0, fontsize=6,
-              columnspacing=1.2)
-    panel_letter(fig, 0.005, 0.98, "a")
-
-    ax = fig.add_axes([0.56, 0.30, 0.16, 0.60])
-    pr = stats.filter((pl.col("comparison") == "AI vs human") & pl.col("kind").str.ends_with("percentile")
-                      & (pl.col("measure") != LABELS["new_pair_frac"]))  # mostly zero: shown as a share in c
-    ys = np.arange(pr.height)[::-1]
-    for y, r in zip(ys, pr.iter_rows(named=True)):
-        col = {LABELS["S"]: DIM_COLORS["Surprise"], LABELS["C"]: DIM_COLORS["Convergence"]}.get(r["measure"], INK)
-        ax.plot([r["ci_lo"], r["ci_hi"]], [y, y], color=col, lw=1.2, solid_capstyle="butt")
-        ax.scatter([r["estimate"]], [y], color=col, s=14, zorder=3, lw=0)
-    ax.axvline(50, color=GREY_LINE, lw=0.6)
-    ax.set_yticks(ys); ax.set_yticklabels(pr["measure"].to_list())
-    ax.set_xlim(20, 80); ax.set_xticks([25, 50, 75])
-    ax.set_ylim(-0.6, pr.height - 0.4)
-    ax.set_xlabel("AI papers, percentile")
-    ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
-    panel_letter(fig, 0.40, 0.98, "b")   # at the left edge of the longest tick label
-
-    ax = fig.add_axes([0.85, 0.30, 0.14, 0.60])
-    sr = stats.filter((pl.col("comparison") == "AI vs human") & (pl.col("kind") == "share %"))
-    ys = np.arange(sr.height)[::-1]
-    for y, r in zip(ys, sr.iter_rows(named=True)):
-        ax.plot([r["ci_lo"], r["ci_hi"]], [y, y], color=INK, lw=1.2, solid_capstyle="butt")
-        ax.scatter([r["estimate"]], [y], color=INK, s=14, zorder=3, lw=0)
-        ax.plot([r["reference"]] * 2, [y - 0.28, y + 0.28], color=GREY_TEXT, lw=1.4)
-    ax.set_yticks(ys); ax.set_yticklabels(sr["measure"].to_list())
-    ax.set_xlim(0, 45); ax.set_xticks([0, 20, 40])
-    ax.set_ylim(-0.6, sr.height - 0.4)
-    ax.set_xlabel("Share of papers, %")
-    ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
-    panel_letter(fig, 0.70, 0.98, "c")
+    groups = [("Surprise", ["S"] + SURPRISE_PARTS), ("Convergence", ["C"] + CONVERGENCE_PARTS)]
+    fig = plt.figure(figsize=(130 * MM, 62 * MM))
+    pr = stats.filter(pl.col("comparison") == "AI vs human")
+    row_h = 0.62 / len(groups[0][1])
+    for (dim, keys), x0, lx, letter in zip(groups, [0.29, 0.76], [0.01, 0.49], "ab"):
+        ax = fig.add_axes([x0, 0.24 + (len(groups[0][1]) - len(keys)) * row_h, 0.19, row_h * len(keys)])
+        for y, k in zip(np.arange(len(keys))[::-1], keys):
+            r = pr.filter(pl.col("measure") == LABELS[k].replace("\n", " ")).row(0, named=True)
+            col = DIM_COLORS[dim] if k in ("S", "C") else INK
+            ax.plot([r["ci_lo"], r["ci_hi"]], [y, y], color=col, lw=1.2, solid_capstyle="butt")
+            ax.scatter([r["estimate"]], [y], color=col, s=16 if k in ("S", "C") else 12, zorder=3, lw=0)
+        ax.axvline(50, color=GREY_LINE, lw=0.6)
+        ax.set_yticks(np.arange(len(keys))[::-1])
+        ax.set_yticklabels([LABELS[k] for k in keys])
+        ax.get_yticklabels()[0].set_color(DIM_COLORS[dim])
+        ax.set_xlim(30, 70); ax.set_xticks([30, 50, 70])
+        ax.set_ylim(-0.6, len(keys) - 0.4)
+        ax.set_xlabel("Mean percentile")
+        ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
+        panel_letter(fig, lx, 0.98, letter)   # at the left edge of the panel's longest label
     save_camera_ready(fig, out, "ai_papers", font_scale=cfg.get("font_scale", 1.0), paper_figure=cfg.get("paper_figure"))
-
 
 if __name__ == "__main__":
     main()
