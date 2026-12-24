@@ -52,7 +52,11 @@ TIER = {"outstanding": "Outstanding or spotlight", "spotlight": "Outstanding or 
 TIER_STYLE = {"Not accepted": dict(color=GREY_LINE, s=7, zorder=2), "Other accepted": dict(color=INK, s=9, zorder=3),
               "Outstanding or spotlight": dict(color=RED, s=16, zorder=4)}
 LABELS = {"S": "Surprise (combined)", "new_pair_frac": "New concept pairs", "surprise_m2023": "Content surprise",
-          "emergence": "Emergence", "inaccessibility": "Human-aware\naccessibility (reversed)"}
+          "emergence": "Emergence", "inaccessibility": "Human-aware\naccessibility (reversed)",
+          "C": "Convergence (combined)"}
+# Convergence is tied at one value for the ~93% of papers that close nothing, so its median is that tie value for any
+# group; it is summarised by the mean percentile (mid-rank ties), the quantity the rank test compares.
+MEAN_KEYS = {"C"}
 
 
 def pct_against(ref, x):
@@ -76,6 +80,12 @@ def boot_median(x, rng, n):
     x = x[~np.isnan(x)]
     m = np.median(rng.choice(x, size=(n, len(x)), replace=True), axis=1)
     return float(np.median(x)), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5)), len(x)
+
+
+def boot_mean(x, rng, n):
+    x = x[~np.isnan(x)]
+    m = rng.choice(x, size=(n, len(x)), replace=True).mean(axis=1)
+    return float(x.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5)), len(x)
 
 
 def wilson(k, n, z=1.96):
@@ -157,10 +167,12 @@ def main():
     rows = []
     def add_pct(comp, k, g, ref):
         x, y = g[f"p_{k}"].to_numpy(), ref[f"p_{k}"].to_numpy()
-        med, lo, hi, n = boot_median(x, rng, cfg["n_boot"])
+        use_mean = k in MEAN_KEYS
+        med, lo, hi, n = (boot_mean if use_mean else boot_median)(x, rng, cfg["n_boot"])
         p = mannwhitneyu(x[~np.isnan(x)], y[~np.isnan(y)], alternative="two-sided").pvalue
-        rows.append({"comparison": comp, "measure": LABELS[k], "kind": "median percentile", "n": n,
-                     "estimate": med, "ci_lo": lo, "ci_hi": hi, "reference": float(np.nanmedian(y)), "p": p})
+        rows.append({"comparison": comp, "measure": LABELS[k], "kind": "mean percentile" if use_mean else
+                     "median percentile", "n": n, "estimate": med, "ci_lo": lo, "ci_hi": hi,
+                     "reference": float(np.nanmean(y) if use_mean else np.nanmedian(y)), "p": p})
     def add_share(comp, k, g, ref):
         kk, n = int(shares[k](g).sum()), g.height
         kr, nr = int(shares[k](ref).sum()), ref.height
@@ -175,7 +187,7 @@ def main():
         add_share("AI vs human", k, a, h)
     acc = a.filter(pl.col("tier").is_in(["Outstanding or spotlight", "Other accepted"]))
     rej = a.filter(pl.col("tier") == "Not accepted")
-    for k in ["S"]:
+    for k in ["S", "C"]:
         add_pct("AI accepted vs not accepted", k, acc, rej)
     for k in shares:
         add_share("AI accepted vs not accepted", k, acc, rej)
@@ -214,20 +226,20 @@ def main():
     panel_letter(fig, 0.005, 0.98, "a")
 
     ax = fig.add_axes([0.56, 0.30, 0.16, 0.60])
-    pr = stats.filter((pl.col("comparison") == "AI vs human") & (pl.col("kind") == "median percentile")
+    pr = stats.filter((pl.col("comparison") == "AI vs human") & pl.col("kind").str.ends_with("percentile")
                       & (pl.col("measure") != LABELS["new_pair_frac"]))  # mostly zero: shown as a share in c
     ys = np.arange(pr.height)[::-1]
     for y, r in zip(ys, pr.iter_rows(named=True)):
-        col = DIM_COLORS["Surprise"] if r["measure"] == LABELS["S"] else INK
+        col = {LABELS["S"]: DIM_COLORS["Surprise"], LABELS["C"]: DIM_COLORS["Convergence"]}.get(r["measure"], INK)
         ax.plot([r["ci_lo"], r["ci_hi"]], [y, y], color=col, lw=1.2, solid_capstyle="butt")
         ax.scatter([r["estimate"]], [y], color=col, s=14, zorder=3, lw=0)
     ax.axvline(50, color=GREY_LINE, lw=0.6)
     ax.set_yticks(ys); ax.set_yticklabels(pr["measure"].to_list())
     ax.set_xlim(20, 80); ax.set_xticks([25, 50, 75])
     ax.set_ylim(-0.6, pr.height - 0.4)
-    ax.set_xlabel("AI papers, median percentile")
+    ax.set_xlabel("AI papers, percentile")
     ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
-    panel_letter(fig, 0.345, 0.98, "b")
+    panel_letter(fig, 0.40, 0.98, "b")   # at the left edge of the longest tick label
 
     ax = fig.add_axes([0.85, 0.30, 0.14, 0.60])
     sr = stats.filter((pl.col("comparison") == "AI vs human") & (pl.col("kind") == "share %"))
@@ -241,7 +253,7 @@ def main():
     ax.set_ylim(-0.6, sr.height - 0.4)
     ax.set_xlabel("Share of papers, %")
     ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
-    panel_letter(fig, 0.715, 0.98, "c")
+    panel_letter(fig, 0.70, 0.98, "c")
     save_camera_ready(fig, out, "ai_papers", font_scale=cfg.get("font_scale", 1.0), paper_figure=cfg.get("paper_figure"))
 
 
