@@ -1,0 +1,12 @@
+output_dir: data/big_four/factor_case_studies_v4
+measures_path: data/big_four/measures_v4/measures.parquet
+extra_measures_paths: [data/big_four/prescience_v2/prescience.parquet, data/big_four/lockhart_v1/lockhart.parquet]
+factors_dir: data/big_four/factors_v7
+fields_path: data/big_four/openalex_fields_v2/fields.parquet   # optional; adds field labels
+factor_names: {F1: Selection, F2: Variation, F3: Dispersal, F4: Consolidation, F5: Surprise}
+# v4: factors_v7 (Lockhart surprise for DSI, plus his prescience and emergence); used here only for Figure 1's context papers.
+region_factors: [Variation, Selection, Dispersal]   # consolidation is high for nearly every notable paper
+notable_pct: 0.01      # top 1% of 2025 total citations within publication year
+hi: 0.67               # factor percentile bands
+lo: 0.33
+per_region: 6

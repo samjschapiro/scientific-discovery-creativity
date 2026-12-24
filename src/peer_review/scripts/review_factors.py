@@ -1,8 +1,8 @@
 """Does ICLR peer review favour the four creativity dimensions? Review ratings and decisions vs factor percentiles.
 
-Input: link_iclr submissions (ICLR 2017-2022 submissions matched to corpus papers, with shaky_foundations factor
+Input: link_iclr submissions (ICLR 2017-2022 submissions matched to corpus papers, with big_four factor
 percentiles where the paper is in the factor sample), the ICLR Database (primary keywords), the corpus (author
-histories), shaky_foundations measures (for composites).
+histories), big_four measures (for composites).
 
 Two samples:
   factor     submissions whose paper is in the factor sample: the four varimax factor percentiles.

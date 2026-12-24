@@ -1,0 +1,27 @@
+output_dir: data/big_four/measures_v3
+
+lacuna_dir: data/lacuna-recombination-2026-11-06-v2
+lacuna_package: lacuna-recombination-2026-11-06-v2
+
+# v3: window extended back to 1990 (was 2010). Pre-2014 papers see concept boundaries fit on atoms up to 2014,
+# and early years have a thinner prior corpus for pair novelty; analyses rank within year.
+
+# Sample: Lacuna papers in this range that are OpenAlex-matched, have references and have atoms.
+year_min: 1990
+year_max: 2019          # F/E/G only covers up to 2019; CD needs 5 years after publication
+sample_size: 500000    # > eligible pool, so this is the full population
+debug_sample_size: 1000
+seed: 0
+include_all_gap_openers: true   # no-op: the random sample is the full eligible pool
+
+cd_window_years: 5
+vector_layer: c200000   # stand-in for per-atom embeddings (see atom_measures.py)
+novelty_layer: f20000   # frozen at 2014: no hindsight for 2015+ papers
+
+fang_efg_path: data/fang_2025_efg/openalex_efg_y5.parquet
+kedrick_labels_path: data/kedrick_2025_gap_openers/gap_openers_open_access/data/figure2_real.csv
+kedrick_cd_path: data/kedrick_2025_gap_openers/gap_openers_open_access/data/figure4_data_cdtile.csv
+
+# Fang & Evans join: false = only the OpenAlex id Lacuna chose (v1-v3).
+fang_match_all_ids: false
+fang_alt_min_share: null

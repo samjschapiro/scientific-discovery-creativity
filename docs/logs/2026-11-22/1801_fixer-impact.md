@@ -41,15 +41,15 @@ known limitation does not earn citations, and neither does fixing the one critic
 
 ## Files created / modified
 
-- `src/shaky_foundations/ideagen.py`, `src/shaky_foundations/scripts/ideagen_build.py`, configs `ideagen_build.yaml`,
+- `src/big_four/ideagen.py`, `src/big_four/scripts/ideagen_build.py`, configs `ideagen_build.yaml`,
   `ideagen_targets.yaml`, wrapper `ideagen_build.sh`
-- `src/shaky_foundations/embeddings.py` (`embed_texts`)
-- `src/shaky_foundations/scripts/fixer_candidates.py`, `fixer_impact.py`; configs `fixer_candidates.yaml`,
+- `src/big_four/embeddings.py` (`embed_texts`)
+- `src/big_four/scripts/fixer_candidates.py`, `fixer_impact.py`; configs `fixer_candidates.yaml`,
   `fixer_impact.yaml`; wrappers `fixer_candidates.sh`, `fixer_impact.sh`
 - `docs/reports/2026-11-22_fixer_impact/report.md`, `report.html`
-- `docs/tracks/shaky_foundations/progress.md`, `docs/research_context.md`, `README.md`, `docs/structure.md`
-- Data (gitignored): `data/shaky_foundations/fixer_candidates_v1/` (incl. `labels/`), `fixer_impact_v1/`, `fixer_impact_v2/`,
-  `ideagen_build_v1/`; figures in `data/shaky_foundations/figures/`
+- `docs/tracks/big_four/progress.md`, `docs/research_context.md`, `README.md`, `docs/structure.md`
+- Data (gitignored): `data/big_four/fixer_candidates_v1/` (incl. `labels/`), `fixer_impact_v1/`, `fixer_impact_v2/`,
+  `ideagen_build_v1/`; figures in `data/big_four/figures/`
 
 ## Key decisions and insights
 

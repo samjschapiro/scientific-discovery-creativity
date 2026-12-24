@@ -3,11 +3,11 @@ output_dir: data/peer_review/redate_measures_v1
 link_dir: data/peer_review/link_iclr_v1
 lacuna_dir: data/lacuna-recombination-2026-11-06-v2
 lacuna_package: lacuna-recombination-2026-11-06-v2
-ref_measures_path: data/shaky_foundations/measures_v4/measures.parquet     # validation reference (same definitions)
-ref_prescience_path: data/shaky_foundations/prescience_v2/prescience.parquet
+ref_measures_path: data/big_four/measures_v4/measures.parquet     # validation reference (same definitions)
+ref_prescience_path: data/big_four/prescience_v2/prescience.parquet
 cd_window_years: 5
-novelty_layer: f20000     # frozen at 2014, as in shaky_foundations
-vector_layer: c200000     # DSI centroid proxy, as in shaky_foundations
+novelty_layer: f20000     # frozen at 2014, as in big_four
+vector_layer: c200000     # DSI centroid proxy, as in big_four
 future_years: 5
 recent_years: 3
 adoption_min: 3

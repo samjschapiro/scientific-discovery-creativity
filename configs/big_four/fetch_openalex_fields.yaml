@@ -1,0 +1,8 @@
+output_dir: data/big_four/openalex_fields_v1
+measures_path: data/big_four/measures_v2/measures.parquet
+extra_measures_paths: [data/big_four/prescience_v1/prescience.parquet]
+# The factors_v4 sample (CD-nok). Papers with no in-corpus citers (in the v3 sample only) are not fetched.
+measures: [cd_nok, fang_f, fang_g, dsi, novel_pair_frac, prescience, novel_pair_adoption, emergence, log_citers5, log_refs]
+batch_size: 100      # OpenAlex OR-filter maximum; one request per batch ($0.0001 each without a key)
+seed: 0              # random fetch order, so a budget stop leaves a random subset
+sleep_s: 0.15

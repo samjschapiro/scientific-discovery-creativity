@@ -1,0 +1,11 @@
+# Rerun on factors_v10 (prescience dropped).
+output_dir: data/big_four/disruption_variants_v2
+# CS factor model (factors_v9) refitted with CD5 replaced by DI^nok, DI5 and DI5^nok (build_oa_cs_disruption, Midway3).
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+variants_path: data/big_four/openalex_cs_v1/disruption_variants.parquet
+factors_dir: data/big_four/factors_v10
+factor_names: {F1: Disruption, F2: Surprise, F3: Impact, F4: Convergence}
+variants: [cd5_re, di_nok5, di5, di5_nok]
+parallel_n: 200000
+parallel_reps: 10
+seed: 0

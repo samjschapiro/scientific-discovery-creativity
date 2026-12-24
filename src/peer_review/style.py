@@ -2,7 +2,7 @@
 
 Every figure goes in ONE folder, data/peer_review/figures/, prefixed with the run's output-dir name. Style follows
 Nature specifications (89 / 120 / 183 mm widths, Arial 5.5-8 pt, vector PDF with embedded fonts) and uses the same
-factor colours and markers as the shaky_foundations taxonomy report, so figures can sit side by side. (Tracks do not
+factor colours and markers as the big_four taxonomy report, so figures can sit side by side. (Tracks do not
 import each other's code, hence the copy of the constants.)
 """
 

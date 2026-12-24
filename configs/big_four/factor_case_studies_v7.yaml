@@ -1,0 +1,13 @@
+# Rerun on factors_v10 (prescience dropped).
+output_dir: data/big_four/factor_case_studies_v7
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+extra_measures_paths: []
+factors_dir: data/big_four/factors_v10
+fields_path: none   # all CS: no field labels
+factor_names: {F1: Disruption, F2: Surprise, F3: Impact, F4: Convergence}
+# v4: factors_v9 (Lockhart surprise for DSI, plus his prescience and emergence); used here only for Figure 1's context papers.
+region_factors: [Surprise, Convergence, Disruption]   # impact is high for nearly every notable paper
+notable_pct: 0.01      # top 1% of 2025 total citations within publication year
+hi: 0.67               # factor percentile bands
+lo: 0.33
+per_region: 6

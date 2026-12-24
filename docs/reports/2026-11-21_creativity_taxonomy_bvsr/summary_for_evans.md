@@ -49,7 +49,7 @@ the metrics (Fig. 1).
 | Foundation share | Share of citers more linked to the paper's other citers than to its references | citations | Fang & Evans 2025 | Consolidation |
 | Citations | Citations within 5 years | citations | Garfield 1955 | Consolidation |
 
-![Loadings of the ten metrics on four dimensions](../../../data/shaky_foundations/figures/taxonomy_figures_v5_loadings.png)
+![Loadings of the ten metrics on four dimensions](../../../data/big_four/figures/taxonomy_figures_v5_loadings.png)
 
 *Figure 1.* **Ten creativity metrics fall into four dimensions.** Each cell is the correlation between a metric
 (row) and a dimension (column); bold, at least 0.4 in size. Bottom row, the share of variation each dimension
@@ -73,7 +73,7 @@ in the top third of consolidation. Yet nearly half (20) are in the bottom third 
 VGG, GloVe, Faster R-CNN, VAE, GCN, ResNet and DenseNet. Their consequence came from being taken up, not from an
 unusual combination of ideas.
 
-![Selection against variation, with landmark papers](../../../data/shaky_foundations/figures/taxonomy_figures_v5_selection_vs_variation.png)
+![Selection against variation, with landmark papers](../../../data/big_four/figures/taxonomy_figures_v5_selection_vs_variation.png)
 
 *Figure 2.* **Landmark papers were selected, but many were not novel.** Every paper's selection score against its
 variation score (grey density; the two are uncorrelated), with landmark papers (the most-cited 0.01% of each
@@ -95,7 +95,7 @@ These changes are concentrated in computer science. In biochemistry, medicine an
 almost nothing about selection (correlation −0.12 to 0.06, against 0.36 in computer science), and only in
 physics (0.22) and mathematics (0.12) are novel papers more cited.
 
-![Relations among the dimensions over time](../../../data/shaky_foundations/figures/factor_relations_v1_time.png)
+![Relations among the dimensions over time](../../../data/big_four/figures/factor_relations_v1_time.png)
 
 *Figure 3.* **After 2013, citations came to track selection, and selection turned against novelty.** **a**,
 Correlation between each pair of dimensions, fitted within each period (Sel., selection; Var., variation; Disp.,
@@ -112,7 +112,7 @@ networks, not by people studying optimisers. Across all papers that cite the sam
 paper's dispersal, the less its audience overlaps with that work's audience (Fig. 4). What disperses is the
 audience: the people who use the paper come from elsewhere.
 
-![Audience overlap by decile of each dimension](../../../data/shaky_foundations/figures/eclipse_audience_v1_deciles.png)
+![Audience overlap by decile of each dimension](../../../data/big_four/figures/eclipse_audience_v1_deciles.png)
 
 *Figure 4.* **High-dispersal papers reach a different audience from the work they cite.** For papers citing the
 same earlier work, how closely the paper's later citers match that work's earlier citers in topic, by tenth of
@@ -141,7 +141,7 @@ teams more often include an author new to the corpus, their content more often c
 problem, their citers span more topics, and their citations start slowly and keep coming. They rarely replace
 earlier work: they gain an audience of their own.
 
-![Profile of papers high on all four dimensions](../../../data/shaky_foundations/figures/field_starters_v1_profile.png)
+![Profile of papers high on all four dimensions](../../../data/big_four/figures/field_starters_v1_profile.png)
 
 *Figure 5.* **Papers high on every dimension look like the start of new lines of work.** Difference between the
 1,136 papers in the top third on all four dimensions and papers of the same year and citation level, in standard

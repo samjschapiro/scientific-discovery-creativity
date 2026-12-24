@@ -1,0 +1,11 @@
+output_dir: data/big_four/factors_v9
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+extra_measures_paths: []
+
+# v9: all OpenAlex computer-science works 2010-2019 (build_openalex_cs), established measures only. Disruption is the
+# standard CD5 over all of OpenAlex; new concept pairs use OpenAlex level 2-5 concepts. Otherwise as v8.
+measures: [novel_pair_frac, l_surprise, l_prescience, l_emergence, cd5, fang_g, log_refs, fang_f, log_citers5, size_H0, size_H1]
+parallel_reps: 20
+bootstrap_n: 300
+seed: 0
+factor_order: [1, 2, 3, 4]   # varimax order is already descending rotated variance: F1 Disruption 18.1%, F2 Surprise 17.9%, F3 Impact 12.0%, F4 Convergence 11.4%

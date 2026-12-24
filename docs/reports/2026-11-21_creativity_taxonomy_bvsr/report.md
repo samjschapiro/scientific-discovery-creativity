@@ -1,7 +1,7 @@
 # Scientific creativity metrics measure variation, selection and retention
 
-![The most-cited papers in the four dimensions](../../../data/shaky_foundations/figures/landmarks_3d_v3_landmarks_3d.png)
-<!-- embed: ../../../data/shaky_foundations/figures/landmarks_3d_v3_landmarks_3d_embed.html -->
+![The most-cited papers in the four dimensions](../../../data/big_four/figures/landmarks_3d_v3_landmarks_3d.png)
+<!-- embed: ../../../data/big_four/figures/landmarks_3d_v3_landmarks_3d_embed.html -->
 
 *Figure 1.* **The field's most-cited papers in the four dimensions of creativity.** Each landmark paper (the
 most-cited 0.01% of AI papers in its year, 1990–2019; the best known labelled) is placed by its percentile on
@@ -69,7 +69,7 @@ We ranked each indicator within its publication year and factor-analysed the ten
 analysis keeps four factors (eigenvalues 2.16, 1.97, 1.40 and 1.18, against a shuffled-data threshold of about
 1.01), which together explain 67% of the variance (Fig. 2).
 
-![Varimax-rotated loadings](../../../data/shaky_foundations/figures/taxonomy_figures_v5_loadings.png)
+![Varimax-rotated loadings](../../../data/big_four/figures/taxonomy_figures_v5_loadings.png)
 
 *Figure 2.* **Ten creativity metrics load on four factors.** Varimax-rotated loadings of the ten within-year
 percentile ranks on the four retained factors; bold, |loading| ≥ 0.4. Measures are grouped by the factor they
@@ -157,7 +157,7 @@ quartile of selection, and the Transformer is in the 16th percentile of variatio
 Evans records only under a duplicate OpenAlex record; they enter because records are matched on all of a
 paper's OpenAlex IDs (Methods).*
 
-![Selection vs variation](../../../data/shaky_foundations/figures/taxonomy_figures_v5_selection_vs_variation.png)
+![Selection vs variation](../../../data/big_four/figures/taxonomy_figures_v5_selection_vs_variation.png)
 
 *Figure 3.* **The field's landmark papers were selected, but many were not novel.** Every paper's selection
 against variation percentile (grey density; the two are uncorrelated, ρ = −0.001), with landmark papers (the
@@ -210,7 +210,7 @@ inputs and load on consolidation, so the consolidation–citation correlation is
 - **Selection and consolidation stayed linked.** Their correlation was 0.15–0.23 in every period, the strongest
   and most stable relation between factors.
 
-![Relations over time](../../../data/shaky_foundations/figures/factor_relations_v1_time.png)
+![Relations over time](../../../data/big_four/figures/factor_relations_v1_time.png)
 
 *Figure 4.* **After 2013, citations came to track selection, and selection turned against novelty.**
 **a**, Promax correlations between each pair of factors, fitted within each period (Sel., selection; Var.,
@@ -272,7 +272,7 @@ The changes over time follow the same split: selection turned against novelty in
 resolution cannot explain are therefore specific to computing, which fits a shift driven by deep learning rather
 than by the corpus. These are AI papers in each field, not each field as a whole.
 
-![Factor relations by field](../../../data/shaky_foundations/figures/factor_relations_v1_fields.png)
+![Factor relations by field](../../../data/big_four/figures/factor_relations_v1_fields.png)
 
 *Figure 5.* **The factors relate to each other and to citations differently across fields.** Left block,
 promax correlations between each pair of factors, fitted within each OpenAlex field (middle rows) and
@@ -299,7 +299,7 @@ also cite the reference, with the other factors, citations, field and year, movi
 dispersal still lowers the match by 0.05 (s.e. 0.002), against 0.09 without that control, and by 0.02–0.08 in
 each of the nine fields with enough data.
 
-![Audience overlap by factor](../../../data/shaky_foundations/figures/eclipse_audience_v1_deciles.png)
+![Audience overlap by factor](../../../data/big_four/figures/eclipse_audience_v1_deciles.png)
 
 
 *Figure 6.* **High-dispersal papers reach a different audience from the work they cite.** For papers citing the same
@@ -327,7 +327,7 @@ changes each outcome by (in units of its typical spread among papers citing the 
 What disperses is the audience, not the paper: a high-dispersal paper is built inside its
 sources' area, and the people who use it are elsewhere.
 
-![Where audiences come from](../../../data/shaky_foundations/figures/audience_outcomes_v1_deciles.png)
+![Where audiences come from](../../../data/big_four/figures/audience_outcomes_v1_deciles.png)
 
 
 *Figure 7.* **High-dispersal papers are insiders whose audience leaves; high-variation papers are outsiders.** For papers
@@ -375,7 +375,7 @@ Eclipses have become more frequent: from 2–4 per 1,000 references with an esta
 2000–2003 and 5–8 in 2004–2013 to 10 in 2016 and 17 in 2019 (Fig. 8), a rise that matches the deep-learning transition in this
 mostly computer-science corpus.
 
-![Eclipses per year](../../../data/shaky_foundations/figures/eclipse_catalogue_v1_timeline.png)
+![Eclipses per year](../../../data/big_four/figures/eclipse_catalogue_v1_timeline.png)
 
 
 *Figure 8.* **Eclipses have become more frequent.** Eclipses per 1,000 references with an established audience (at least
@@ -394,7 +394,7 @@ that mostly reflects their citations, because credit goes to the citing paper wi
 old audience; among comparable papers the rate is flat at 12–15 per 1,000 across the bottom nine tenths of
 consolidation and 18 in the top tenth.
 
-![Profile of eclipsing papers](../../../data/shaky_foundations/figures/eclipse_catalogue_v1_profile.png)
+![Profile of eclipsing papers](../../../data/big_four/figures/eclipse_catalogue_v1_profile.png)
 
 
 *Figure 9.* **Eclipsing papers are less novel and less selected than comparable papers.** Mean factor percentile of the
@@ -427,7 +427,7 @@ its field (Fig. 10; full curves in Appendix G).
 In short, variation is what a paper combines, selection is whether the area it joins grows, dispersal is who
 writes and uses it, and consolidation is the experienced core.
 
-![Factor profiles overview](../../../data/shaky_foundations/figures/factor_profiles_v1_overview.png)
+![Factor profiles overview](../../../data/big_four/figures/factor_profiles_v1_overview.png)
 
 
 *Figure 10.* **Each factor has a distinct profile on properties not used to build it.** Difference between the top and bottom
@@ -467,7 +467,7 @@ existing one. They are more common, relative to field size, in the social scienc
 (13) and engineering (11) than in computer science (10), and rare in physics, mathematics, neuroscience and
 biochemistry (2–4).
 
-![Profile of papers high on all four factors](../../../data/shaky_foundations/figures/field_starters_v1_profile.png)
+![Profile of papers high on all four factors](../../../data/big_four/figures/field_starters_v1_profile.png)
 
 *Figure 11.* **Papers high on every stage look like the start of new lines of work.** Mean difference between
 the 1,136 papers in the top third on all four factors and papers from the same publication year and
@@ -963,7 +963,7 @@ citations, references and number of distinct concepts.
 We re-ran the factor analysis under 30 alternative specifications and matched each one's factors to the
 published ones by Tucker congruence (≥ 0.95: the same factor; 0.85–0.95: fair similarity).
 
-![Robustness congruence](../../../data/shaky_foundations/figures/factor_robustness_v4_congruence.png)
+![Robustness congruence](../../../data/big_four/figures/factor_robustness_v4_congruence.png)
 
 *Figure B1. Congruence of each specification's factors with the published factors. Rows are grouped into sample,
 method and measure checks. Bold: below 0.85. "3 factors" has no fourth factor to match.*
@@ -1035,7 +1035,7 @@ The factors rank papers within their publication year, so they say nothing about
 fit them separately in six periods (each with at least 3,500 papers) and follow three things: whether the same
 factors appear, how the measures and factors relate, and how the raw citation-structure measures moved.
 
-![Structure over time](../../../data/shaky_foundations/figures/factor_trends_v1_structure.png)
+![Structure over time](../../../data/big_four/figures/factor_trends_v1_structure.png)
 
 *Figure C1. Congruence of the factors fitted within each period with the published factors. The dashed line is
 the conventional threshold for "the same factor".*
@@ -1044,7 +1044,7 @@ the conventional threshold for "the same factor".*
 consolidation stay at 0.98–1.00. Selection and variation dip to 0.94–0.96 in 2000–2009 and to 0.96–0.98 in
 2016–19, at or above the threshold for the same factor.
 
-![Raw citation measures by year](../../../data/shaky_foundations/figures/factor_trends_v1_raw.png)
+![Raw citation measures by year](../../../data/big_four/figures/factor_trends_v1_raw.png)
 
 *Figure C2. Yearly mean of the raw citation-structure measures in the factor sample, with 95% intervals.*
 
@@ -1075,7 +1075,7 @@ the factor-score weights fixed:
 *Percentiles are within the papers that have the longer window (1990–2015 or 1990–2005), so the 5-year column
 shows the range across the two samples. "Notable" is the top 1% of 2025 citations in the publication year.*
 
-![Selection with a 20-year window](../../../data/shaky_foundations/figures/selection_window_20y_v1_landmarks.png)
+![Selection with a 20-year window](../../../data/big_four/figures/selection_window_20y_v1_landmarks.png)
 
 *Figure C3. Selection percentile of the pre-2006 papers on an earlier, hand-picked list of landmarks, with a 5-year (hollow) and a 20-year (filled)
 window, among papers published 1990–2005.*
@@ -1102,7 +1102,7 @@ other fields hold 1,884–8,199 each, so a correlation there has a sampling erro
 selection and variation in physics and the life sciences (0.93–0.97) and consolidation in the more mathematical
 groups (0.84 in computational theory, 0.91–0.92 in signal processing and mathematics).
 
-![Recovery by field](../../../data/shaky_foundations/figures/factor_heterogeneity_v2_recovery.png)
+![Recovery by field](../../../data/big_four/figures/factor_heterogeneity_v2_recovery.png)
 
 *Figure D1. Congruence of each global factor with its best match inside each field (top block) and Computer
 Science subfield (bottom block); n and the number of factors parallel analysis keeps (k) are on the left.*
@@ -1144,7 +1144,7 @@ whether the changes of Appendix C happened everywhere or only in computing (Figu
 The changes that resolution cannot explain (Appendix C) are therefore specific to computing and its
 neighbours, which fits a shift driven by deep learning rather than by the corpus.
 
-![Fields across eras](../../../data/shaky_foundations/figures/factor_trends_v1_fields_eras.png)
+![Fields across eras](../../../data/big_four/figures/factor_trends_v1_fields_eras.png)
 
 *Figure D2. Four relations in each field with at least 800 papers in both eras, before 2010 (hollow) and from
 2010 (filled). Fields are re-ranked within field × year and the factors refitted within each field and era.*
@@ -1156,7 +1156,7 @@ concept space was fit mostly on computer-science atoms, and every citation measu
 AI corpus, so a medical paper's citations here are citations from AI-for-medicine work. The within-field
 structure above does not depend on these levels, because each field is re-ranked on its own.
 
-![Levels by field](../../../data/shaky_foundations/figures/factor_heterogeneity_v2_levels.png)
+![Levels by field](../../../data/big_four/figures/factor_heterogeneity_v2_levels.png)
 
 *Figure D3. Mean percentile of each field's papers on the global factors (0.5 = sample average), with bootstrap
 95% intervals.*
@@ -1318,7 +1318,7 @@ features for hand-crafted encodings. ResNet is low on dispersal and BERT in the 
 predecessor. In this sample, replacing a lineage and being used apart from it are different things, and the
 dispersal factor measures the second.
 
-![Eclipsed references](../../../data/shaky_foundations/figures/displaced_references_v1_eclipse.png)
+![Eclipsed references](../../../data/big_four/figures/displaced_references_v1_eclipse.png)
 
 *Figure F1. The six clearest eclipses: yearly citations (per corpus paper) of the focal paper (blue) and the
 reference whose audience fell furthest short of expected (orange), each scaled to its own peak. The grey line
@@ -1338,7 +1338,7 @@ Discussion).
 ### G. Factor profiles in full
 
 
-![Team and venue](../../../data/shaky_foundations/figures/factor_profiles_v1_team.png)
+![Team and venue](../../../data/big_four/figures/factor_profiles_v1_team.png)
 
 *Figure G1.* **Dispersal goes with newcomers and consolidation with experienced teams.** Year-adjusted mean of each
 property by decile of each factor: **a**, number of authors (log); **b**, authors' mean years since their first
@@ -1346,7 +1346,7 @@ corpus paper; **c**, authors' mean number of earlier corpus papers (log 1+); **d
 new to the corpus; **e**, share of conference papers; **f**, share with an arXiv preprint. n = 121,823 papers.
 Shading, 95% confidence intervals.
 
-![References](../../../data/shaky_foundations/figures/factor_profiles_v1_references.png)
+![References](../../../data/big_four/figures/factor_profiles_v1_references.png)
 
 *Figure G2.* **Selection goes with building on young, growing work.** Properties of each paper's in-corpus references:
 **a**, median age; **b**, share at least ten years old; **c**, median number of earlier citers (log 1+); **d**,
@@ -1355,7 +1355,7 @@ number of topics, compared with papers with as many references; **e**, share sha
 citers fell in the following five years. n = 117,458 papers with an in-corpus reference (d, 107,167 with topics; g, 103,209
 with a testable reference). Shading, 95% confidence intervals.
 
-![Citing papers](../../../data/shaky_foundations/figures/factor_profiles_v1_citers.png)
+![Citing papers](../../../data/big_four/figures/factor_profiles_v1_citers.png)
 
 *Figure G3.* **Dispersal draws citers from other topics and fewer self-citations.** Properties of the papers citing each
 paper in the five years after publication: **a**, median long-run citations (log 1+); **b**, share in the top 10%
@@ -1364,7 +1364,7 @@ paper's; **e**, number of topics, compared with papers with as many citers (c–
 number of citers). n = 120,725 papers with a citer (d, e: 106,706 with topics). Shading, 95% confidence
 intervals.
 
-![Citation timing](../../../data/shaky_foundations/figures/factor_profiles_v1_dynamics.png)
+![Citation timing](../../../data/big_four/figures/factor_profiles_v1_dynamics.png)
 
 *Figure G4.* **Consolidating papers peak early; the others later.** Citation timing over the first ten years after
 publication, for papers published by 2015 with at least five citations in that period: **a**, share of
@@ -1372,7 +1372,7 @@ citations in years 0–2; **b**, share in years 5–9; **c**, year of peak citat
 within-year percentile (all papers; largely built into consolidation, which loads on five-year citations).
 n = 45,605 papers (d, 121,823). Shading, 95% confidence intervals.
 
-![Content and novelty](../../../data/shaky_foundations/figures/factor_profiles_v1_content.png)
+![Content and novelty](../../../data/big_four/figures/factor_profiles_v1_content.png)
 
 *Figure G5.* **Independent novelty measures confirm variation.** **a**, Atypicality of the paper's concept pairs (minus the
 10th-percentile pointwise mutual information); **b**, number of distinct concepts (log); **c**, strongest
@@ -1380,7 +1380,7 @@ transfer of an established mechanism to a far problem; **d**, share of the paper
 **e**, share of papers that eclipsed a reference (Results). n = 121,823 papers (c, 96,759 and d, 97,113 with scored
 mechanisms). Shading, 95% confidence intervals.
 
-![Fields](../../../data/shaky_foundations/figures/factor_profiles_v1_fields.png)
+![Fields](../../../data/big_four/figures/factor_profiles_v1_fields.png)
 
 *Figure G6.* **Dispersal is rarer in physics and neuroscience; consolidation is concentrated in computer science.** Share
 of papers in each OpenAlex field by decile of each factor: **a**, computer science; **b**, engineering; **c**,
@@ -1484,32 +1484,32 @@ main text; the displacement factor renamed dispersal. Updated 6 December 2026: p
 
 ## Reproduction
 
-Each step reads the previous step's outputs. All are in the shaky-foundations track (`docs/tracks/shaky_foundations/`).
+Each step reads the previous step's outputs. All are in the shaky-foundations track (`docs/tracks/big_four/`).
 
 ```bash
-bash scripts/shaky_foundations/build_measures_v4.sh          # 1990-2019: CD, atom DSI / novelty, Fang F/E/G (all-ID join), Kedrick labels
-bash scripts/shaky_foundations/build_prescience_v2.sh        # prescience, adoption, emergence (5-year)
-bash scripts/shaky_foundations/build_prescience_10y.sh       # 10-year forward measures (Appendix C)
-bash scripts/shaky_foundations/build_prescience_20y.sh       # 20-year forward measures (Appendix C)
-bash scripts/shaky_foundations/analyze_relationships_v4.sh   # Appendix A correlations
-bash scripts/shaky_foundations/analyze_factors_v6.sh         # parallel analysis, varimax loadings, gap-opener AUCs
-bash scripts/shaky_foundations/taxonomy_figures_v5.sh        # Figures 2-3, landmarks (top 0.01% cited per year)
-bash scripts/shaky_foundations/factor_robustness_v4.sh       # Appendix B, Figure B1
-bash scripts/shaky_foundations/fetch_openalex_fields_v2.sh   # OpenAlex fields, 1990-2019 (resumable)
-bash scripts/shaky_foundations/factor_relations.sh           # Figures 4 and 5 (factor and citation correlations)
-bash scripts/shaky_foundations/factor_trends.sh              # Figures C1, C2, D2 (needs fields)
-bash scripts/shaky_foundations/selection_window.sh           # Appendix C, 10-year window
-bash scripts/shaky_foundations/selection_window_20y.sh       # Appendix C, 20-year window, Figure C3
-bash scripts/shaky_foundations/factor_case_studies_v3.sh     # Appendix E
-bash scripts/shaky_foundations/landmarks_3d_v3.sh            # Figure 1 (static + interactive); needs the two runs above
-bash scripts/shaky_foundations/displaced_references.sh       # Appendix F, Figure F1
-bash scripts/shaky_foundations/eclipse_scan.sh               # audience and eclipse scans (v2 and v3)
-bash scripts/shaky_foundations/eclipse_catalogue.sh          # Figures 8-9, eclipse table
-bash scripts/shaky_foundations/eclipse_audience.sh           # Figure 6
-bash scripts/shaky_foundations/audience_outcomes.sh          # Figure 7
-bash scripts/shaky_foundations/factor_profiles.sh            # Figure 10, Figures G1-G6
-bash scripts/shaky_foundations/field_starters.sh             # Figure 11, papers high on all four
-bash scripts/shaky_foundations/factor_heterogeneity_v2.sh    # Appendix D, Figures D1, D3
+bash scripts/big_four/build_measures_v4.sh          # 1990-2019: CD, atom DSI / novelty, Fang F/E/G (all-ID join), Kedrick labels
+bash scripts/big_four/build_prescience_v2.sh        # prescience, adoption, emergence (5-year)
+bash scripts/big_four/build_prescience_10y.sh       # 10-year forward measures (Appendix C)
+bash scripts/big_four/build_prescience_20y.sh       # 20-year forward measures (Appendix C)
+bash scripts/big_four/analyze_relationships_v4.sh   # Appendix A correlations
+bash scripts/big_four/analyze_factors_v6.sh         # parallel analysis, varimax loadings, gap-opener AUCs
+bash scripts/big_four/taxonomy_figures_v5.sh        # Figures 2-3, landmarks (top 0.01% cited per year)
+bash scripts/big_four/factor_robustness_v4.sh       # Appendix B, Figure B1
+bash scripts/big_four/fetch_openalex_fields_v2.sh   # OpenAlex fields, 1990-2019 (resumable)
+bash scripts/big_four/factor_relations.sh           # Figures 4 and 5 (factor and citation correlations)
+bash scripts/big_four/factor_trends.sh              # Figures C1, C2, D2 (needs fields)
+bash scripts/big_four/selection_window.sh           # Appendix C, 10-year window
+bash scripts/big_four/selection_window_20y.sh       # Appendix C, 20-year window, Figure C3
+bash scripts/big_four/factor_case_studies_v3.sh     # Appendix E
+bash scripts/big_four/landmarks_3d_v3.sh            # Figure 1 (static + interactive); needs the two runs above
+bash scripts/big_four/displaced_references.sh       # Appendix F, Figure F1
+bash scripts/big_four/eclipse_scan.sh               # audience and eclipse scans (v2 and v3)
+bash scripts/big_four/eclipse_catalogue.sh          # Figures 8-9, eclipse table
+bash scripts/big_four/eclipse_audience.sh           # Figure 6
+bash scripts/big_four/audience_outcomes.sh          # Figure 7
+bash scripts/big_four/factor_profiles.sh            # Figure 10, Figures G1-G6
+bash scripts/big_four/field_starters.sh             # Figure 11, papers high on all four
+bash scripts/big_four/factor_heterogeneity_v2.sh    # Appendix D, Figures D1, D3
 
 # Peer review track (docs/tracks/peer_review/), Figure 12; needs the ICLR Database in data/peer_review/iclr_database_raw/
 bash scripts/peer_review/link_iclr.sh                        # link ICLR 2017-2022 submissions to corpus papers
@@ -1517,7 +1517,7 @@ bash scripts/peer_review/redate_measures.sh                  # recompute measure
 bash scripts/peer_review/review_redated.sh                   # regressions, 2022 novelty scores, Figure 12
 ```
 
-Figures in `data/shaky_foundations/figures/`.
+Figures in `data/big_four/figures/`.
 
 
 ## References

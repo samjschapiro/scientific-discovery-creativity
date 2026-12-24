@@ -23,8 +23,8 @@ close gaps more often in the same direction, though too few to be certain. Surpr
 citations only modestly: papers in the top tenth of surprise are 1.4 times as likely as those in the bottom tenth
 to be among the year's most-cited.
 
-![The best-known computer science papers on four dimensions of creativity](../../../data/shaky_foundations/figures/landmarks_3d_v7_landmarks_3d.png)
-<!-- embed: ../../../data/shaky_foundations/figures/landmarks_3d_v7_landmarks_3d_embed.html -->
+![The best-known computer science papers on four dimensions of creativity](../../../data/big_four/figures/landmarks_3d_v7_landmarks_3d.png)
+<!-- embed: ../../../data/big_four/figures/landmarks_3d_v7_landmarks_3d_embed.html -->
 
 *Figure 1.* **The best-known computer science papers of 2010–2019 on the four dimensions.** Each paper is placed
 by its percentile on surprise, convergence and disruption (height), and coloured by impact. All are in the top 2%
@@ -113,7 +113,7 @@ does not depend on measures of our own making.
 A factor analysis of the ten metrics, each ranked within its publication year, finds four dimensions that
 together account for 61% of the variation between papers (Fig. 2; Methods).
 
-![Loadings of the ten metrics on the four dimensions](../../../data/shaky_foundations/figures/taxonomy_figures_v9_loadings.png)
+![Loadings of the ten metrics on the four dimensions](../../../data/big_four/figures/taxonomy_figures_v9_loadings.png)
 
 *Figure 2.* **Ten creativity metrics load on four dimensions.** Each cell is the correlation between a metric
 and a dimension (bold, 0.4 or more in size). The bottom row gives each dimension's share of the variation.
@@ -163,7 +163,7 @@ and the lowest years are in chemistry and in environmental science, whose yearly
 The weights are also nearly the same: a model that forces equal weights in all fields fits almost as well as one
 that lets them differ (Methods).
 
-![The four dimensions across 19 fields](../../../data/shaky_foundations/figures/nature_cross_field_figure_v2_cross_field.png)
+![The four dimensions across 19 fields](../../../data/big_four/figures/nature_cross_field_figure_v2_cross_field.png)
 
 *Figure 3.* **The four dimensions recur across 19 fields.** **a**, Congruence of each field's dimensions
 (OpenAlex, 1993–2019) with those of all fields pooled, weighting fields equally. Dots: four-dimension fits, with
@@ -215,7 +215,7 @@ The rest fall where one would expect. Patent citations join impact (0.54), so in
 industry follows uptake by science, and papers that cite recent work have more impact (−0.50 for reference age).
 No two dimensions correlate by more than 0.24.
 
-![Loadings of nineteen metrics on seven dimensions](../../../data/shaky_foundations/figures/factors_extended_v5_loadings.png)
+![Loadings of nineteen metrics on seven dimensions](../../../data/big_four/figures/factors_extended_v5_loadings.png)
 
 *Figure 4.* **Nineteen metrics load on seven dimensions.** Rows above the line are the ten original metrics;
 rows below are the nine added. Each cell is the correlation between a metric and a dimension (bold, 0.4 or more
@@ -233,7 +233,7 @@ We call a paper a landmark if it is among the most-cited 0.01% of computer scien
 these are in the sample. All are above the median on impact and three-fifths are above the median on surprise, but
 they are spread on convergence (median 38th percentile).
 
-![Surprise against convergence](../../../data/shaky_foundations/figures/taxonomy_figures_v9_surprise_vs_convergence.png)
+![Surprise against convergence](../../../data/big_four/figures/taxonomy_figures_v9_surprise_vs_convergence.png)
 
 *Figure 5.* **The most-cited papers were mostly surprising, but only some were convergent.** All papers' surprise
 against convergence (grey), with landmarks in blue and the best known labelled.

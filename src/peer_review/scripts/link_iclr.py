@@ -8,7 +8,7 @@ Matching (each submission to at most one canonical corpus paper published in [ye
   1. arXiv ID (from the database's submission_arxiv table) equal to the corpus paper's arXiv ID;
   2. otherwise identical normalised title and at least `min_author_overlap` shared author surnames
      (ties: more shared surnames, then more citations, then earlier year).
-Then: whether the matched paper is in the shaky_foundations factor sample (all ten measures, 1990-2019) and whether
+Then: whether the matched paper is in the big_four factor sample (all ten measures, 1990-2019) and whether
 it has the measures that do not depend on the Fang & Evans indices.
 
 Outputs (output_dir):

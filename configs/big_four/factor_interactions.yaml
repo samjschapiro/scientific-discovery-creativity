@@ -1,0 +1,11 @@
+output_dir: data/big_four/factor_interactions_v1
+# Low-impact papers high on the other three dimensions; Surprise x Convergence interaction (CS 2010-2019, factors_v9).
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+factors_dir: data/big_four/factors_v9
+factor_names: {F1: Disruption, F2: Surprise, F3: Impact, F4: Convergence}
+lo: 0.2              # low Impact: bottom 20% of the Impact score
+hi: 0.8              # high: top 20% of the score
+n_examples: 30
+notable_pct: 0.01    # top 1% of 2025 total citations within publication year
+landmark_pct: 0.0001 # top 0.01% (the paper's landmark rule)
+n_bins: 10

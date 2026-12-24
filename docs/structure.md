@@ -7,7 +7,7 @@
 ├── src/
 │   ├── utils.py                                  # load_config, init_directory (cross-track)
 │   ├── format_sensitivity/  time_capsule/  sci_twist/   # earlier tracks
-│   └── shaky_foundations/
+│   └── big_four/
 │       ├── data.py              # open/verify the Lacuna package (DuckDB views)
 │       ├── disruption.py        # CD index over the in-corpus + external reference graph
 │       ├── atom_measures.py     # atom DSI, problem-mechanism distance, pair novelty/PMI
@@ -19,14 +19,14 @@
 │       ├── displacement.py      # citation-only displacement (retention of a foundation's neighbourhood)
 │       ├── analogy.py           # analogical-novelty score (negative result)
 │       ├── ideagen.py           # idea-generation benchmark: briefing cards, candidate pools, scoring
-│       ├── figures.py           # figure_path: every figure -> data/shaky_foundations/figures/
+│       ├── figures.py           # figure_path: every figure -> data/big_four/figures/
 │       ├── evans_style.py       # Evans-lab figure style; save_camera_ready -> figures/camera_ready/
 │       ├── metrics14.py         # scoring on the 14-metric, five-factor model
 │       └── scripts/             # one entry point per analysis (each takes a config)
 ├── configs/<track>/             # YAML configs (output_dir, parameters); gold_limitations.yaml = gold set
 ├── scripts/<track>/             # bash wrappers: bash scripts/<track>/<name>.sh [--overwrite] [--debug]
 ├── data/                        # gitignored: Lacuna symlinks, external datasets, all outputs
-│   └── shaky_foundations/
+│   └── big_four/
 │       ├── fixer_candidates_v1/ # candidates, batches/, labels/ (Claude subagent judgments), judge_prompt.md
 │       ├── figures/             # ALL figures for the track, named <run>_<figure>.png/pdf
 │       │   └── camera_ready/    # paper figures, named by paper order (fig1_overview, ...); archive/ = superseded

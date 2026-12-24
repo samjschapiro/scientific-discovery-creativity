@@ -1,0 +1,12 @@
+output_dir: data/big_four/selection_window_20y_v1
+measures_path: data/big_four/measures_v4/measures.parquet
+extra_measures_paths: [data/big_four/prescience_v2/prescience.parquet]   # 5-year forward measures
+tenyear_path: data/big_four/prescience_20y_v1/prescience.parquet          # 20-year forward measures
+long_window_years: 20
+factors_dir: data/big_four/factors_v6
+selection_factor: F1
+forward_measures: [prescience, novel_pair_adoption, emergence]
+max_year: 2005          # 20-year window t+1..t+20 complete through 2025
+landmarks_config: configs/big_four/taxonomy_figures_v4.yaml
+notable_pct: 0.01       # top 1% of 2025 citations within year (as factor_case_studies)
+hi: 0.67                # "high on selection"

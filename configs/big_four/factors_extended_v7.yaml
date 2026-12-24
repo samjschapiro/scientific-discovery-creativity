@@ -1,0 +1,37 @@
+# factors_v10 CS model plus distinct uses (reuse effective rank, Midway reuse_rank_v2): clusters of 10 citing
+# contexts (forward) and of 10 of the paper's own reference contexts (backward), cut at cosine 0.5.
+# Sample limited to papers with both (>= 10 distinct contexts each way).
+output_dir: data/big_four/factors_extended_v7
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+factors_dir: data/big_four/factors_v10
+factor_names: {F1: Disruption, F2: Surprise, F3: Impact, F4: Convergence}
+extra:
+  clusters50_f10: {path: data/big_four/openalex_cs_v1/reuse_rank_v2.parquet, column: clusters50_f10}
+  clusters50_b10: {path: data/big_four/openalex_cs_v1/reuse_rank_v2.parquet, column: clusters50_b10}
+ks: [4, 5, 6]
+new_factor_names: {New1: Distinct uses}
+parallel_n: 200000
+parallel_reps: 10
+seed: 0
+labels:
+  novel_pair_frac: New concept pairs
+  l_surprise: Surprise
+  l_emergence: Emergence
+  cd5: Disruption index
+  fang_g: Generalization share
+  log_refs: References
+  fang_f: Foundation share
+  log_citers5: Citations, 5 y
+  size_H0: Gap closing
+  size_H1: Loop closing
+  half_life: Durability (half-life)
+  sb_B: Sleeping beauty
+  ref_age_mean: Reference age (mean)
+  ref_age_cv: Reference age (spread)
+  uzzi_z10: Journal-pair typicality (10th pct)
+  uzzi_zmed: Journal-pair conventionality
+  rs_refs: Diversity of references
+  rs_citers: Diversity of citers
+  patent_cites: Patent citations
+  clusters50_f10: Distinct uses (citers)
+  clusters50_b10: Distinct inputs (references)

@@ -1,0 +1,10 @@
+output_dir: data/big_four/factors_v10
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+extra_measures_paths: []
+
+# v10: as v9 with prescience (l_prescience) dropped. Prescience = surprise the year before publication minus
+# surprise two years after, so it shares a term with l_surprise and uses post-publication data.
+measures: [novel_pair_frac, l_surprise, l_emergence, cd5, fang_g, log_refs, fang_f, log_citers5, size_H0, size_H1]
+parallel_reps: 20
+bootstrap_n: 300
+seed: 0

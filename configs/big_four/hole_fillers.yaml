@@ -1,0 +1,16 @@
+# Gap filling (Luo & Evans persistent-homology hole fillers, CS 2010-2019) against the four factors (factors_v6).
+output_dir: data/big_four/hole_fillers_v1
+holes_per_work_path: data/big_four/cs_hole_fillers_raw/cs_hole_fillers_per_work_2010_2019.parquet
+factor_papers_path: data/big_four/eclipse_scan_v3/papers.parquet   # factor percentiles + in_factor_sample
+measures_path: data/big_four/measures_v4/measures.parquet
+extra_measures_paths: [data/big_four/prescience_v2/prescience.parquet]
+factors_dir: data/big_four/factors_v6
+fields_path: data/big_four/openalex_fields_v2/fields.parquet
+cs_field: Computer Science
+years: [2010, 2019]          # the labels' coverage
+factor_names: [Selection, Variation, Dispersal, Consolidation]
+measure_labels:
+  size_H0: "Gap filled (H0)"
+  size_H1: "Loop filled (H1)"
+parallel_n: 50
+seed: 0

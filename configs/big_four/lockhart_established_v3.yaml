@@ -1,0 +1,62 @@
+# v3: Lockhart's surprise replaces our DSI (and, in the 'no_pairs' specs, our new-pair share) as the variation
+# measure; Lockhart's prescience and emergence included throughout.
+# Same script as divergent_convergent; factors named by congruence with the published four (factors_v6).
+output_dir: data/big_four/lockhart_established_v3
+measures_path: data/big_four/measures_v4/measures.parquet
+extra_measures_paths: [data/big_four/prescience_v2/prescience.parquet]
+convergence_path: data/big_four/convergence_v1/convergence.parquet
+holes_papers_path: data/big_four/hole_fillers_v1/papers.parquet   # Luo & Evans hole filling, CS 2010-19
+factors_dir: data/big_four/factors_v6
+fields_path: data/big_four/openalex_fields_v2/fields.parquet
+cs_field: Computer Science
+
+extra_measure_files: [data/big_four/lockhart_v1/lockhart.parquet]
+
+specs:
+  - name: full_surprise_for_dsi
+    title: "a  v6 taxonomy, Lockhart surprise for DSI, plus his prescience and emergence (12)"
+    sample: all
+    measures: [cd_nok, fang_f, fang_g, l_surprise, novel_pair_frac, prescience, novel_pair_adoption, emergence, log_citers5, log_refs, l_prescience, l_emergence]
+  - name: full_surprise_no_pairs
+    title: "b  As a, without our new-pair share (11)"
+    sample: all
+    measures: [cd_nok, fang_f, fang_g, l_surprise, prescience, novel_pair_adoption, emergence, log_citers5, log_refs, l_prescience, l_emergence]
+  - name: established_lockhart
+    title: "c  Established only: Lockhart surprise, prescience, emergence (8)"
+    sample: all
+    measures: [l_surprise, l_prescience, l_emergence, cd_nok, fang_g, log_refs, fang_f, log_citers5]
+  - name: established_lockhart_adoption
+    title: "d  As c, plus reuse of new pairs (9)"
+    sample: all
+    measures: [l_surprise, l_prescience, l_emergence, novel_pair_adoption, cd_nok, fang_g, log_refs, fang_f, log_citers5]
+
+measure_labels:
+  l_prescience: "Prescience (Lockhart, concepts)"
+  l_prescience_j: "Prescience (Lockhart, journals)"
+  l_emergence: "Emergence (Lockhart)"
+  l_surprise: "Surprise (Lockhart, concepts)"
+  l_surprise_j: "Surprise (Lockhart, journals)"
+  novel_pair_adoption: "New pairs later adopted"
+  emergence: "Emergence"
+  prescience: "Prescience"
+  cd_nok: "Disruption"
+  fang_g: "Generalization"
+  log_refs: "References"
+  fang_f: "Foundation"
+  log_citers5: "Citations (5 y)"
+  novel_pair_frac: "New concept pairs"
+  dsi: "Semantic spread (DSI)"
+  pm_distance: "Problem–method distance"
+  atypicality: "Atypical pairs (low PMI tail)"
+  remote_new_frac: "New pairs, remote (divergent)"
+  expected_new_frac: "New pairs, expected (convergent)"
+  new_sim: "Closeness of new pairs"
+  size_H0: "Fills a gap (H0, Luo & Evans)"
+  size_H1: "Fills a loop (H1, Luo & Evans)"
+new_factor_names:   # top-loading measure -> [factor name, measure that must load positively]
+  l_prescience: [Prescience, l_prescience]
+  l_emergence: [Emergence, l_emergence]
+  l_surprise: [Surprise, l_surprise]
+  atypicality: [Atypicality, atypicality]
+parallel_n: 30
+seed: 0

@@ -2868,37 +2868,37 @@ origins; fields on 1990–2019, with change within fields; 3-D view of the landm
 displace; audience comparisons, eclipses and factor profiles; restructured with the core results in the main text; fields promoted to the
 main text; the displacement factor renamed dispersal. Updated 6 December 2026: papers high on all four factors; pairwise relations reported as factor and factor–citation correlations only; peer review at ICLR; landmarks defined by rule (the most-cited 0.01% of each year) instead of by hand; dispersal no longer described as the transformational dimension. The 3-D landmark figure, coloured by consolidation, now opens the report as Figure 1.</p>
 <h2>Reproduction</h2>
-<p>Each step reads the previous step's outputs. All are in the shaky-foundations track (<code>docs/tracks/shaky_foundations/</code>).</p>
-<pre><code class="language-bash">bash scripts/shaky_foundations/build_measures_v4.sh          # 1990-2019: CD, atom DSI / novelty, Fang F/E/G (all-ID join), Kedrick labels
-bash scripts/shaky_foundations/build_prescience_v2.sh        # prescience, adoption, emergence (5-year)
-bash scripts/shaky_foundations/build_prescience_10y.sh       # 10-year forward measures (Appendix C)
-bash scripts/shaky_foundations/build_prescience_20y.sh       # 20-year forward measures (Appendix C)
-bash scripts/shaky_foundations/analyze_relationships_v4.sh   # Appendix A correlations
-bash scripts/shaky_foundations/analyze_factors_v6.sh         # parallel analysis, varimax loadings, gap-opener AUCs
-bash scripts/shaky_foundations/taxonomy_figures_v5.sh        # Figures 2-3, landmarks (top 0.01% cited per year)
-bash scripts/shaky_foundations/factor_robustness_v4.sh       # Appendix B, Figure B1
-bash scripts/shaky_foundations/fetch_openalex_fields_v2.sh   # OpenAlex fields, 1990-2019 (resumable)
-bash scripts/shaky_foundations/factor_relations.sh           # Figures 4 and 5 (factor and citation correlations)
-bash scripts/shaky_foundations/factor_trends.sh              # Figures C1, C2, D2 (needs fields)
-bash scripts/shaky_foundations/selection_window.sh           # Appendix C, 10-year window
-bash scripts/shaky_foundations/selection_window_20y.sh       # Appendix C, 20-year window, Figure C3
-bash scripts/shaky_foundations/factor_case_studies_v3.sh     # Appendix E
-bash scripts/shaky_foundations/landmarks_3d_v3.sh            # Figure 1 (static + interactive); needs the two runs above
-bash scripts/shaky_foundations/displaced_references.sh       # Appendix F, Figure F1
-bash scripts/shaky_foundations/eclipse_scan.sh               # audience and eclipse scans (v2 and v3)
-bash scripts/shaky_foundations/eclipse_catalogue.sh          # Figures 8-9, eclipse table
-bash scripts/shaky_foundations/eclipse_audience.sh           # Figure 6
-bash scripts/shaky_foundations/audience_outcomes.sh          # Figure 7
-bash scripts/shaky_foundations/factor_profiles.sh            # Figure 10, Figures G1-G6
-bash scripts/shaky_foundations/field_starters.sh             # Figure 11, papers high on all four
-bash scripts/shaky_foundations/factor_heterogeneity_v2.sh    # Appendix D, Figures D1, D3
+<p>Each step reads the previous step's outputs. All are in the shaky-foundations track (<code>docs/tracks/big_four/</code>).</p>
+<pre><code class="language-bash">bash scripts/big_four/build_measures_v4.sh          # 1990-2019: CD, atom DSI / novelty, Fang F/E/G (all-ID join), Kedrick labels
+bash scripts/big_four/build_prescience_v2.sh        # prescience, adoption, emergence (5-year)
+bash scripts/big_four/build_prescience_10y.sh       # 10-year forward measures (Appendix C)
+bash scripts/big_four/build_prescience_20y.sh       # 20-year forward measures (Appendix C)
+bash scripts/big_four/analyze_relationships_v4.sh   # Appendix A correlations
+bash scripts/big_four/analyze_factors_v6.sh         # parallel analysis, varimax loadings, gap-opener AUCs
+bash scripts/big_four/taxonomy_figures_v5.sh        # Figures 2-3, landmarks (top 0.01% cited per year)
+bash scripts/big_four/factor_robustness_v4.sh       # Appendix B, Figure B1
+bash scripts/big_four/fetch_openalex_fields_v2.sh   # OpenAlex fields, 1990-2019 (resumable)
+bash scripts/big_four/factor_relations.sh           # Figures 4 and 5 (factor and citation correlations)
+bash scripts/big_four/factor_trends.sh              # Figures C1, C2, D2 (needs fields)
+bash scripts/big_four/selection_window.sh           # Appendix C, 10-year window
+bash scripts/big_four/selection_window_20y.sh       # Appendix C, 20-year window, Figure C3
+bash scripts/big_four/factor_case_studies_v3.sh     # Appendix E
+bash scripts/big_four/landmarks_3d_v3.sh            # Figure 1 (static + interactive); needs the two runs above
+bash scripts/big_four/displaced_references.sh       # Appendix F, Figure F1
+bash scripts/big_four/eclipse_scan.sh               # audience and eclipse scans (v2 and v3)
+bash scripts/big_four/eclipse_catalogue.sh          # Figures 8-9, eclipse table
+bash scripts/big_four/eclipse_audience.sh           # Figure 6
+bash scripts/big_four/audience_outcomes.sh          # Figure 7
+bash scripts/big_four/factor_profiles.sh            # Figure 10, Figures G1-G6
+bash scripts/big_four/field_starters.sh             # Figure 11, papers high on all four
+bash scripts/big_four/factor_heterogeneity_v2.sh    # Appendix D, Figures D1, D3
 
 # Peer review track (docs/tracks/peer_review/), Figure 12; needs the ICLR Database in data/peer_review/iclr_database_raw/
 bash scripts/peer_review/link_iclr.sh                        # link ICLR 2017-2022 submissions to corpus papers
 bash scripts/peer_review/redate_measures.sh                  # recompute measures at first public appearance
 bash scripts/peer_review/review_redated.sh                   # regressions, 2022 novelty scores, Figure 12
 </code></pre>
-<p>Figures in <code>data/shaky_foundations/figures/</code>.</p>
+<p>Figures in <code>data/big_four/figures/</code>.</p>
 <h2>References</h2>
 <ul>
 <li>Boden, M. A. (2004). <em>The Creative Mind: Myths and Mechanisms</em>.</li>

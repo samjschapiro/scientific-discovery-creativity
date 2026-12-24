@@ -1,6 +1,0 @@
-# All OpenAlex computer-science works 2010-2019 (level-0 concept, any score) with established measures.
-output_dir: data/shaky_foundations/openalex_cs_v1
-raw_measures_path: data/shaky_foundations/openalex_cs_raw/measures.parquet
-notable_path: data/shaky_foundations/openalex_cs_raw/notable.parquet
-holes_per_work_path: data/shaky_foundations/cs_hole_fillers_raw/cs_hole_fillers_per_work_2010_2019.parquet
-kedrick_labels_path: data/kedrick_2025_gap_openers/gap_openers_open_access/data/figure2_real.csv

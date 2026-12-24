@@ -7,7 +7,7 @@ arXiv preprint, so within-year comparisons mix dating bases (see review_factors.
 and every date-dependent measure is recomputed on that date (src/peer_review/measures.py moves the paper's own record
 to that date). Two further focal groups, never overlapping the ICLR papers:
   validation   `n_validation` corpus papers from measures_v4 (years in `validation_years`) at their corpus year; their
-               values must reproduce shaky_foundations measures_v4 / prescience_v2 (checked in summary.txt)
+               values must reproduce big_four measures_v4 / prescience_v2 (checked in summary.txt)
   population   `n_population` eligible corpus papers per year in `population_years` (beyond measures_v4) at their
                corpus year, as the reference distribution for percentiles in those years
 
@@ -103,7 +103,7 @@ def main():
     """).pl()
     res.write_parquet(out / "measures.parquet")
 
-    # Validation: papers at their corpus year must reproduce shaky_foundations values.
+    # Validation: papers at their corpus year must reproduce big_four values.
     refm = pl.read_parquet(config["ref_measures_path"]).join(pl.read_parquet(config["ref_prescience_path"]).drop("n_pairs"), on="pid", how="left")
     v = res.filter(pl.col("group") == "validation").join(refm, on="pid", suffix="_ref")
     cols = ["n_i", "n_j", "n_k", "novel_pair_frac", "dsi", "prescience", "novel_pair_adoption", "emergence"]

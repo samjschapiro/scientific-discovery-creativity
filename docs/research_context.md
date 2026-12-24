@@ -10,10 +10,13 @@ Science, Griffiths lab, UvA CreAILab, Penn State, Knowledge Lab) has two objecti
 1. **An empirical taxonomy of scientific creativity.** How do existing metrics (disruption, Foundation /
    Extension / Generalization, gap opening and closing, prescience and emergence, combinatorial novelty) relate,
    and what do they miss? This is Paper 1.
-2. **A methodology to propose transformative or foundational ideas.** Localise where in the epistemic landscape
+2. **(Dropped 2026-12-24.) A methodology to propose transformative or foundational ideas.** Localise where in the epistemic landscape
    to aim (shaky foundations: foundational papers whose limitations later work keeps raising). Then generate the
    content of ideas with combinatorial operators (analogy, blending) and single- vs multi-agent setups. Working
    title, if supported: "LLMs can't jump, but teams of them can".
+
+As of 2026-12-24 the repo is only about Paper 1, the Big Four paper (`papers/big_four/`). The shaky foundations
+work (objective 2) is no longer pursued.
 
 ## Tracks
 
@@ -22,9 +25,9 @@ Science, Griffiths lab, UvA CreAILab, Penn State, Knowledge Lab) has two objecti
 | format_sensitivity | parked (2026-07-10) | does presentation format change whether models make a frame-replacing jump? Blocked by retrieval. |
 | time_capsule | wound down (2026-07-17) | vintage-cutoff LLMs solve contamination but sit below the capability floor for reasoning |
 | sci_twist | prototype (2026-07-18) | retrieval-resistant synthetic environments with forced-artifact grading |
-| **shaky_foundations** | **active** | taxonomy of creativity metrics on 2M AI papers; finding foundations' limitations; next, idea generation |
+| **big_four** | **active** | the Big Four paper: four dimensions of 14 established metrics, and award winners profiled on them |
 
-## Key findings so far (shaky_foundations, 2026-12-22)
+## Key findings so far (big_four, 2026-12-22)
 
 - **The Big Four.** 14 established creativity metrics on 18.5M papers in 19 fields (1993–2019) reduce to four
   nearly independent dimensions, the same in every field and decade: disruption, surprise, impact and convergence

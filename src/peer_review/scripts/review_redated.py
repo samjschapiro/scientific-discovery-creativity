@@ -2,7 +2,7 @@
 and reviewers' own novelty scores vs variation (stage 3).
 
 Input: redate_measures (measures for ICLR-linked papers at min(first ICLR year - 1, corpus year), plus a reference
-population for years beyond measures_v4), link_iclr submissions, the ICLR Database, shaky_foundations measures_v4 /
+population for years beyond measures_v4), link_iclr submissions, the ICLR Database, big_four measures_v4 /
 prescience_v2 as the reference population for 1990-2019.
 
 Percentiles: each component measure of an ICLR paper is ranked against the corpus papers of the same year (ECDF, ties

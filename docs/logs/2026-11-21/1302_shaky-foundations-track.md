@@ -1,8 +1,8 @@
-# Session log: shaky_foundations track, 2026-11-16 to 2026-11-21
+# Session log: big_four track, 2026-11-16 to 2026-11-21
 
 ## Summary
 
-We set up the shaky_foundations track for the cross-lab project "Alien space of science meets
+We set up the big_four track for the cross-lab project "Alien space of science meets
 combinatorial/transformational creativity". It covered two strands:
 - **Empirical taxonomy of creativity metrics** on Lacuna's 2010–2019 AI papers. Result: a four-factor structure
   read as blind variation / selection / retention, written up as a report.
@@ -12,7 +12,7 @@ combinatorial/transformational creativity". It covered two strands:
 ## Tasks completed
 
 **Setup and data (11-16)**
-- Created the track (`src/`, `scripts/`, `configs/`, `docs/tracks/shaky_foundations/`) from the 11/9 framework in
+- Created the track (`src/`, `scripts/`, `configs/`, `docs/tracks/big_four/`) from the 11/9 framework in
   the project doc.
 - Audited the Lacuna v1 package (`audit_corpus`):
   - Limitation atoms critique *prior* work only in the problems_and_motivation lens, and never name the paper.
@@ -86,15 +86,15 @@ combinatorial/transformational creativity". It covered two strands:
 
 ## Files created or modified
 
-- `src/shaky_foundations/`: `data.py`, `disruption.py`, `atom_measures.py`, `external.py`, `analogy.py`,
+- `src/big_four/`: `data.py`, `disruption.py`, `atom_measures.py`, `external.py`, `analogy.py`,
   `critiques.py`, `embeddings.py`, `displacement.py`, `efg.py`, `prescience.py`, `figures.py`.
-- `src/shaky_foundations/scripts/` (17 scripts), each with a config in `configs/shaky_foundations/` and a
-  wrapper in `scripts/shaky_foundations/`.
-- `docs/tracks/shaky_foundations/progress.md` and `notes.md`; the report folder; this log;
+- `src/big_four/scripts/` (17 scripts), each with a config in `configs/big_four/` and a
+  wrapper in `scripts/big_four/`.
+- `docs/tracks/big_four/progress.md` and `notes.md`; the report folder; this log;
   `docs/research_context.md`, `docs/structure.md`, `README.md`, `.gitignore`.
 - Data (gitignored): `data/lacuna-recombination-2026-11-06-v{1,2}` (symlinks), `data/fang_2025_efg/`,
-  `data/kedrick_2025_gap_openers/`, `data/shaky_foundations/*`. All figures are in
-  `data/shaky_foundations/figures/`.
+  `data/kedrick_2025_gap_openers/`, `data/big_four/*`. All figures are in
+  `data/big_four/figures/`.
 
 ## Key decisions and insights
 

@@ -1,0 +1,6 @@
+output_dir: data/big_four/opener_profile_v1
+# Kedrick et al. (2026) problem-openers on the ten-metric dimensions (factors_v10): percentiles, shares in the
+# top/bottom fifth, Cohen's d, and raw gap/loop closing and new-pair shares, as readable alternatives to AUCs.
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+factors_dir: data/big_four/factors_v10
+factor_names: [Disruption, Surprise, Impact, Convergence]

@@ -1,11 +1,16 @@
-# Scientific discovery & creativity
+# The Big Four
 
-Research code for testing whether AI systems can produce transformational (frame-replacing) scientific ideas.
-The active track, `shaky_foundations`, shows that 14 established creativity metrics reduce to four dimensions
-(disruption, surprise, impact, convergence) across 18.5M papers in 19 fields, and profiles award-winning work on
-them. It also identifies the limitations later papers raise against foundational papers, as targets for idea
-generation.
-Background and status: `docs/research_context.md`.
+Code for the Big Four paper. Fourteen established metrics of scientific novelty and impact reduce to four
+dimensions in every field: disruption, surprise, impact and convergence. We measure them for 18.5M papers in
+19 fields (OpenAlex, 1993–2019), then use them to profile award-winning work.
+
+The main findings:
+- Award winners score high on impact and surprise but low on disruption.
+- Winners close gaps 1.4 to 3 times as often as other papers, and the mix of gap opening and gap closing
+  differs by discipline.
+- Winners come disproportionately from top institutions, and this effect is separate from the Big Four.
+
+The manuscript is in `papers/big_four/`. It is a separate git repo that syncs with Overleaf.
 
 ## Setup
 
@@ -14,18 +19,48 @@ uv sync
 cp .env.example .env   # add API keys
 ```
 
-Data is not in git. The Lacuna package and external datasets are expected under `data/` (see
-`docs/tracks/shaky_foundations/progress.md`).
+Data is not in git. Inputs and outputs live under `data/big_four/` (about 14 GB). The per-paper OpenAlex
+measures are built on Midway3 with `scripts/big_four/midway/build_oa_fields*.py`.
 
-## Main scripts
+## Pipeline
+
+Every analysis is one script in `src/big_four/scripts/` that takes a YAML config from `configs/big_four/`
+and writes to `data/big_four/<run>/`. Run from the repo root with `PYTHONPATH=.`:
 
 ```bash
-bash scripts/shaky_foundations/build_measures.sh       # disruption, F/E/G, atom novelty per paper
-bash scripts/shaky_foundations/build_prescience.sh     # prescience and emergence
-bash scripts/shaky_foundations/analyze_factors_v3.sh   # factor structure of the metrics
-bash scripts/shaky_foundations/pilot_critiques.sh      # attribute critiques to foundations (pilot)
-bash scripts/shaky_foundations/evaluate_gold.sh        # score limitation identification on the gold set
-bash scripts/shaky_foundations/fixer_impact.sh         # are fixes of foundation limitations more cited?
-uv run python src/shaky_foundations/scripts/award_profile.py configs/shaky_foundations/award_profile_v3.yaml
-uv run python src/shaky_foundations/scripts/evans_fig1_overview.py configs/shaky_foundations/evans_fig1_overview_v2.yaml
+PYTHONPATH=. uv run python src/big_four/scripts/<script>.py configs/big_four/<config>.yaml [--overwrite]
 ```
+
+| Step | Script | Config |
+|---|---|---|
+| Per-paper metrics, 19 fields | `build_metrics14.py` | `build_metrics14.yaml` |
+| Factor model (five factors, four named) | `pooled14.py` | `pooled14_v4.yaml` |
+| Robustness by field and period | `factor_robustness.py` | `factor_robustness_v4.yaml` |
+| Award winners on the Big Four | `award_profile.py` | `award_profile_v5.yaml` |
+| Other measures of winners (team, references, institution) | `award_correlates.py` | `award_correlates_v1.yaml` |
+
+Scoring on the factor model is in `src/big_four/metrics14.py` (`load_field`, `score`).
+
+## Paper figures
+
+Camera-ready figures are written to `data/big_four/figures/camera_ready/` in the Evans-lab style
+(`src/big_four/evans_style.py`).
+
+| Figure | Script | Config |
+|---|---|---|
+| Fig 1, overview | `evans_fig1_overview.py` | `evans_fig1_overview_v2.yaml` |
+| Fig 2, award winners over time | `award_trends_figure.py` | `award_trends_figure_v4.yaml` |
+| Fig 3, by discipline | `evans_fig_disciplines.py` | `evans_fig_disciplines.yaml` |
+| Fig 4, paper types | `evans_fig_paper_types.py` | `evans_fig_paper_types.yaml` |
+| Fig 5, factor loadings | `evans_fig3_loadings.py` | `evans_fig3_loadings_v2.yaml` |
+| Fig 6, surprise and convergence landscape | `evans_fig_landscape.py` | `evans_fig_landscape_v2.yaml` |
+| Fig 7, other measures of winners | `evans_fig_correlates.py` | `evans_fig_correlates.yaml` |
+
+## Layout
+
+- `src/big_four/`, `configs/big_four/`, `scripts/big_four/`: code, configs and bash wrappers.
+- `docs/tracks/big_four/progress.md`: running log of results. Conventions are in `docs/repo_usage.md`.
+- `src/format_sensitivity/`, `peer_review/`, `sci_twist/`, `time_capsule/`: earlier projects, not maintained.
+- Some modules in `src/big_four/` (critiques, displacement, ideagen) come from an earlier aim of this
+  project, finding the limitations later papers raise against foundational papers. They are not used in the
+  paper.

@@ -1,0 +1,15 @@
+output_dir: data/big_four/evans_fig_paper_types_v1
+# Paper-type figure in Evans house style, after Fang & Evans Fig. 2d / Extended Data Fig. 2: title keywords on
+# disruption and impact.
+metrics_path: data/big_four/metrics14_v1/metrics14.parquet
+loadings_path: data/big_four/pooled14_v4_k5/pooled_loadings.csv
+categories_path: data/big_four/openalex_fields_extra/categories.parquet
+fields: [art, biology, business, chemistry, computer_science, economics, engineering, environmental_science, geography,
+         geology, history, materials_science, mathematics, medicine, philosophy, physics, political_science,
+         psychology, sociology]
+years: [1993, 2019]
+curve_keywords: [software, tool, review, theory, hypothesis, observation]
+label_offsets: {software: [5, -5], tool: [-22, -7], tutorial: [6, 3], discovery: [5, 5], device: [5, -6], dataset: [-44, 2], guideline: [5, 0]}
+font: Gill Sans
+font_scale: 1.5   # enlarge all text for readability
+paper_figure: fig4   # camera-ready file named by its place in the paper

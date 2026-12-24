@@ -44,7 +44,7 @@ that makes its breakthroughs possible?
 - **Site**: landscape figure added, Figure 3 caption updated, pushed.
 
 ## Files
-- New: `src/shaky_foundations/scripts/evans_fig_landscape.py`, `evans_fig_paper_types.py`; configs
+- New: `src/big_four/scripts/evans_fig_landscape.py`, `evans_fig_paper_types.py`; configs
   `evans_fig_landscape.yaml`, `evans_fig_paper_types.yaml`, `award_trends_figure_v3.yaml`.
 - Modified: `evans_style.py`, `evans_fig1_overview.py`, `evans_fig3_loadings.py`, `award_trends_figure.py`, their
   configs, `docs/reports/2026-12-12_creativity_taxonomy_lockhart/report_site.md/html`.

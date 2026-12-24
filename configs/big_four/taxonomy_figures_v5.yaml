@@ -1,0 +1,59 @@
+output_dir: data/big_four/taxonomy_figures_v5
+factors_dir: data/big_four/factors_v6
+measures_path: data/big_four/measures_v4/measures.parquet
+extra_measures_paths: [data/big_four/prescience_v2/prescience.parquet]
+
+# Names follow the blind-variation / selective-retention reading (report: 2026-11-21_creativity_taxonomy_bvsr).
+# v5: landmarks by rule (the most-cited 0.01% of each year), replacing v4's hand-picked list.
+# v3: factors_v6, window 1990-2019 (v2: factors_v4, 2010-2019). Same four factors.
+factor_names: ["F1 | Selection", "F2 | Variation", "F3 | Dispersal", "F4 | Consolidation"]
+measure_labels:
+  novel_pair_adoption: "New pairs later adopted"
+  emergence: "Emergence (concept growth)"
+  prescience: "Prescience"
+  dsi: "Divergent semantic integration"
+  novel_pair_frac: "New concept pairs (surprise)"
+  log_citers5: "Citations (5 y)"
+  fang_f: "Foundation share"
+  cd_nok: "Disruption (CD5, no n_k)"
+  fang_g: "Generalization share"
+  log_refs: "References"
+measure_order: [novel_pair_adoption, emergence, prescience, dsi, novel_pair_frac, cd_nok, fang_g, log_refs, fang_f, log_citers5]
+
+landmark_era_split: 2010   # landmarks before 2010 drawn hollow
+
+landmark_rule:
+  corpus_papers_path: data/lacuna-recombination-2026-11-06-v2/papers.parquet
+  years: [1990, 2019]
+  top_frac: 0.0001           # top 0.01% of corpus papers in each publication year by total citations to 2025 (at least one per year)
+  labels:   # short names shown on Figure 2 (other landmarks are drawn unlabelled)
+    "Adam: A Method for Stochastic Optimization": "Adam"
+    "Very Deep Convolutional Networks for Large-Scale Image Recognition": "VGG"
+    "Glove: Global Vectors for Word Representation": "GloVe"
+    "Random Forests": "Random Forests"
+    "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks": "Faster R-CNN"
+    "Auto-Encoding Variational Bayes": "VAE"
+    "Semi-Supervised Classification with Graph Convolutional Networks": "GCN"
+    "Deep Residual Learning for Image Recognition": "ResNet"
+    "Bleu: a Method for Automatic Evaluation of Machine Translation": "BLEU"
+    "Generative Adversarial Nets": "GANs"
+    "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift": "BatchNorm"
+    "Distributed Representations of Words and Phrases and their Compositionality": "word2vec"
+    "ImageNet Classification with Deep Convolutional Neural Networks": "AlexNet"
+    "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding": "BERT"
+    "Latent Dirichlet Allocation": "LDA"
+    "Regression Shrinkage and Selection Via the Lasso": "Lasso"
+    "Basic local alignment search tool": "BLAST"
+    "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing": "FDR"
+    "Scikit-learn: Machine Learning in Python": "scikit-learn"
+    "Gradient-based learning applied to document recognition": "LeNet"
+    "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks": "Sentence-BERT"
+  offsets:   # label position in points relative to the dot, keyed by title (default [4, 3])
+    "Adam: A Method for Stochastic Optimization": [-5, 0]
+    "Very Deep Convolutional Networks for Large-Scale Image Recognition": [-8, -14]
+    "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks": [-4, 14]
+    "Auto-Encoding Variational Bayes": [-10, -22]
+    "Semi-Supervised Classification with Graph Convolutional Networks": [14, 16]
+    "Deep Residual Learning for Image Recognition": [40, 14]
+    "Basic local alignment search tool": [-6, 3]
+  leaders: [VGG, Faster R-CNN, VAE, GCN, ResNet]

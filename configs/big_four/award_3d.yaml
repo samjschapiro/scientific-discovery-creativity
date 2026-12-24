@@ -1,0 +1,25 @@
+output_dir: data/big_four/award_3d_v1
+# Website Figure 1 (interactive) and camera-ready 3-D: award-winning papers on convergence, surprise and disruption
+# (14-metric, five-dimension model), replacing the most-cited landmark 3-D figure.
+award_papers_path: data/big_four/award_profile_v3/award_papers.parquet
+background_path: data/big_four/evans_fig4_surprise_convergence_v2/background.parquet
+context_n: 6000
+seed: 0
+font: Gill Sans
+sets:
+  - {key: cs/best_paper, label: "CS best paper", color: "#1f3fbf", size: 5}
+  - {key: cs/test_of_time, label: "CS test of time", color: "#7d9be8", size: 9}
+  - {key: cozzarelli/cozzarelli, label: "Cozzarelli Prize", color: "#d62728", size: 9}
+  - {key: nobel/nobel, label: "Nobel Prize", color: "#e8a317", size: 11}
+labels:
+  - {title: "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift", text: "Batch normalization"}
+  - {title: "Taskonomy: Disentangling Task Transfer Learning", text: "Taskonomy", offset: [0, 0, 0.2]}
+  - {title: "Solving Checkers", text: "Solving checkers"}
+  - {title: "Savanna chimpanzees use tools to harvest the underground storage organs of plants", text: "Chimpanzee tool use"}
+  - {title: "MicroRNA-directed transcriptional gene silencing in mammalian cells", text: "MicroRNA gene silencing"}
+  - {title: "Bringing the web up to speed with WebAssembly", text: "WebAssembly"}
+view: {elev: 22, azim: -58}
+camera_eye: {x: 1.05, y: -1.62, z: 0.62}
+plotly_cdn: https://cdn.plot.ly/plotly-2.35.2.min.js
+title_paths:   # Nobel papers come from replication data with ids only; titles fetched from the OpenAlex API by work id
+  - data/big_four/nobel_titles_v1.csv

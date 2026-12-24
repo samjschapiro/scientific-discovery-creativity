@@ -1,0 +1,7 @@
+# Numbers for docs/reports/2026-12-12_creativity_taxonomy_lockhart (all OpenAlex CS 2010-2019).
+output_dir: data/big_four/report_numbers_v1
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+factors_dir: data/big_four/factors_v9
+factor_names: [Disruption, Surprise, Impact, Convergence]
+landmark_scores_path: data/big_four/taxonomy_figures_v8/landmark_scores.csv
+notable_scores_path: data/big_four/factor_case_studies_v6/scores_notable.parquet

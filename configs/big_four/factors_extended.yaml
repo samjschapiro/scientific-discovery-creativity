@@ -1,0 +1,27 @@
+output_dir: data/big_four/factors_extended_v1
+# factors_v9 CS model plus citation-time measures (build_oa_cs_temporal, Midway3): durability (citation half-life)
+# and the sleeping-beauty coefficient. Negative citations to be added when a source exists.
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+factors_dir: data/big_four/factors_v9
+factor_names: {F1: Disruption, F2: Surprise, F3: Impact, F4: Convergence}
+extra:
+  half_life: {path: data/big_four/openalex_cs_v1/temporal_measures.parquet, column: half_life}
+  sb_B: {path: data/big_four/openalex_cs_v1/temporal_measures.parquet, column: sb_B}
+ks: [4, 5, 6]
+parallel_n: 200000
+parallel_reps: 10
+seed: 0
+labels:
+  novel_pair_frac: New concept pairs
+  l_surprise: Surprise
+  l_prescience: Prescience
+  l_emergence: Emergence
+  cd5: Disruption index
+  fang_g: Generalization share
+  log_refs: References
+  fang_f: Foundation share
+  log_citers5: Citations, 5 y
+  size_H0: Gap closing
+  size_H1: Loop closing
+  half_life: Durability (half-life)
+  sb_B: Sleeping beauty

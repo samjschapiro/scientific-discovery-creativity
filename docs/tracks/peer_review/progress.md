@@ -1,12 +1,12 @@
 # Track: peer_review
 
-Does peer review favour the four creativity dimensions found in the shaky_foundations taxonomy report
+Does peer review favour the four creativity dimensions found in the big_four taxonomy report
 (`docs/reports/2026-11-21_creativity_taxonomy_bvsr/`): **variation** (unusual combinations), **selection**
 (the field later adopts the paper's new concept pairs), **dispersal** (citers don't cite the paper's sources) and
 **consolidation** (a community forms around the paper)? A pointed version: do reviewers recognise the rare papers
 high on all four, which look like the start of new lines of work?
 
-This track reads shaky_foundations outputs (factor percentiles, measures) but imports none of its code.
+This track reads big_four outputs (factor percentiles, measures) but imports none of its code.
 
 ## Data
 

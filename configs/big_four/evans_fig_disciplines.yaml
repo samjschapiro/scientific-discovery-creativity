@@ -1,0 +1,13 @@
+output_dir: data/big_four/evans_fig_disciplines_v1
+# Award winners by discipline (all prizes pooled, winners only) in Evans house style: median factor percentiles,
+# gap-closing ratio, and opener-like / closer-like profile shares.
+award_papers_path: data/big_four/award_profile_v5/award_papers.parquet
+metrics_path: data/big_four/metrics14_v1/metrics14.parquet
+years: [1993, 2019]
+min_n: 15
+n_boot: 2000
+seed: 0
+height_mm: 92
+font: Gill Sans
+font_scale: 1.5   # enlarge all text for readability
+paper_figure: fig3   # camera-ready file named by its place in the paper

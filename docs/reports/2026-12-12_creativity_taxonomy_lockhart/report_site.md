@@ -19,8 +19,8 @@ problem later work takes up are high on surprise and low on convergence, the opp
 gaps. These results bear on what the science of science measures and on what AI systems that do science should
 aim for.
 
-![Award-winning papers on three of the four dimensions](../../../data/shaky_foundations/figures/camera_ready/award_3d_v1_award_3d.png)
-<!-- embed: ../../../data/shaky_foundations/figures/camera_ready/award_3d_v1_award_3d_embed.html -->
+![Award-winning papers on three of the four dimensions](../../../data/big_four/figures/camera_ready/award_3d_v1_award_3d.png)
+<!-- embed: ../../../data/big_four/figures/camera_ready/award_3d_v1_award_3d_embed.html -->
 
 *Figure 1.* **Award-winning papers on convergence, surprise and disruption (height).** Computer science best-paper
 and test-of-time winners, PNAS Cozzarelli Prize papers and Nobel Prize papers, each scored against papers of its own
@@ -75,7 +75,7 @@ together account for 54% of the variation between papers (Fig. 2; Methods). Four
 reference count with context surprise, which rises almost mechanically with the number of journals cited; we treat
 it as a method factor, keep it in the model so it absorbs that variation, and do not interpret it.
 
-![Loadings of the fourteen metrics](../../../data/shaky_foundations/figures/camera_ready/evans_fig3_loadings_v2_loadings.png)
+![Loadings of the fourteen metrics](../../../data/big_four/figures/camera_ready/evans_fig3_loadings_v2_loadings.png)
 
 *Figure 2.* **Fourteen creativity metrics load on four dimensions and a reference-list factor.** Each bar is the
 correlation between a metric and a dimension, from a fit to 200,000 papers from each of 19 fields, pooled; dots are
@@ -101,7 +101,7 @@ or more in every field; disruption and impact at 0.94 or more; convergence at 0.
 in economics and political science (Fig. 3c). Fitted separately in 1993–2001, 2002–2010 and 2011–2019, the four
 dimensions match the pooled ones at 0.99 or more, and no field in any period falls below 0.85.
 
-![Overview](../../../data/shaky_foundations/figures/camera_ready/evans_fig1_overview_v2_overview.png)
+![Overview](../../../data/big_four/figures/camera_ready/evans_fig1_overview_v2_overview.png)
 
 *Figure 3.* **Fourteen metrics, four dimensions, nineteen fields.** **a**, Correlations between the fourteen metrics,
 averaged over 19 fields; boxes mark the metrics that define each dimension, and the dashed box the reference-list
@@ -117,7 +117,7 @@ papers of their own field and year: computer science best-paper awards (1996–2
 awards (papers from 2010–2016), the PNAS Cozzarelli Prize, given each year to papers in six areas of science
 (2006–2019), and papers behind Nobel Prizes in physics, chemistry and medicine (1993–2007).
 
-![Award-winning papers on the four dimensions](../../../data/shaky_foundations/figures/camera_ready/evans_fig2_awards_v2_awards.png)
+![Award-winning papers on the four dimensions](../../../data/big_four/figures/camera_ready/evans_fig2_awards_v2_awards.png)
 
 *Figure 4.* **Award-winning papers against papers of their own field and year.** Median percentile minus 50 on each
 dimension, and the share of papers that close a gap relative to the field-year average, with 95% bootstrap
@@ -191,7 +191,7 @@ the 71st percentile on surprise and the 32nd on convergence, and are about avera
 (49th). Papers that close a gap sit at the 93rd percentile on convergence, by construction, and close to average on
 everything else.
 
-![Award-winning and gap-opening papers on surprise and convergence](../../../data/shaky_foundations/figures/camera_ready/evans_fig_landscape_v1_landscape.png)
+![Award-winning and gap-opening papers on surprise and convergence](../../../data/big_four/figures/camera_ready/evans_fig_landscape_v1_landscape.png)
 
 *Figure 5.* **Award-winning work is surprising, and comes from both opening and closing gaps.** How much more or less
 common each group is than the average paper at each point on the plane of convergence and surprise (red, more common;

@@ -78,7 +78,7 @@ that matter, it lies elsewhere. Candidates are whether the field already agrees 
 (Section 4), and how far the fix departs from the foundation's frame, which this analysis does not measure.</p>
 <h2>2. Finding fixers</h2>
 <h3>2.1 Foundations and limitations</h3>
-<p>We use the gold set of foundation limitations (<code>configs/shaky_foundations/gold_limitations.yaml</code>). It covers
+<p>We use the gold set of foundation limitations (<code>configs/big_four/gold_limitations.yaml</code>). It covers
 62 foundations from the 500 most-cited 2010–2019 papers in Lacuna, each with one or two limitations phrased
 the way a citing paper would state them, for example "self-attention has quadratic time and memory cost in
 sequence length". Excluding reviews and position papers leaves <strong>54 foundations and 82 limitations</strong>. The gold
@@ -341,13 +341,13 @@ in ecology (Simpson, 1949; Hurlbert, 1971). To our knowledge, linking LLM-extrac
 foundations to the impact of the papers that fix them is new. We have not done a systematic literature
 search.</p>
 <h2>Reproduction</h2>
-<pre><code class="language-bash">bash scripts/shaky_foundations/fixer_candidates.sh   # candidates + 16 batches + judge prompt (~20 min, MPS)
+<pre><code class="language-bash">bash scripts/big_four/fixer_candidates.sh   # candidates + 16 batches + judge prompt (~20 min, MPS)
 # label batches/batch_NN.jsonl -&gt; labels/batch_NN.jsonl (16 Claude subagents, prompt in judge_prompt.md)
-bash scripts/shaky_foundations/fixer_impact.sh       # validation, impact, dose analysis, figures
+bash scripts/big_four/fixer_impact.sh       # validation, impact, dose analysis, figures
 </code></pre>
-<p>Outputs: <code>data/shaky_foundations/fixer_candidates_v1/</code> (candidates, batches, labels) and
-<code>data/shaky_foundations/fixer_impact_v2/</code> (<code>summary.txt</code>, <code>results.csv</code>, <code>per_foundation.csv</code>,
-<code>examples.csv</code>). Figures are in <code>data/shaky_foundations/figures/fixer_impact_v2_*</code>. Upstream inputs: Lacuna
+<p>Outputs: <code>data/big_four/fixer_candidates_v1/</code> (candidates, batches, labels) and
+<code>data/big_four/fixer_impact_v2/</code> (<code>summary.txt</code>, <code>results.csv</code>, <code>per_foundation.csv</code>,
+<code>examples.csv</code>). Figures are in <code>data/big_four/figures/fixer_impact_v2_*</code>. Upstream inputs: Lacuna
 v2 package, the gold set, and the scale-up critique attributions
 (<code>scale_foundations_v2/hits.parquet</code>).</p>
 <h2>References</h2>

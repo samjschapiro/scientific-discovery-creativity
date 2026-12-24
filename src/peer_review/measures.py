@@ -1,13 +1,13 @@
 """Creativity measures for papers given an explicit (possibly corrected) date.
 
-Copied from the shaky_foundations track (data.py, disruption.py, atom_measures.py, prescience.py; tracks do not import
+Copied from the big_four track (data.py, disruption.py, atom_measures.py, prescience.py; tracks do not import
 each other's code) with one change: every function reads `focal(pid, year)` where `year` may differ from the paper's
 corpus year, and the focal paper's OWN corpus record is moved to `year` (subtracted where its corpus year falls
 in a window, and counted at `year` where the original definition counts the paper itself, i.e. emergence's recent
 window). Without that, a paper dated a
 year earlier than its corpus record would count its own concept pairs as later adoption (prescience, adoption,
 emergence), and a paper dated later would pre-empt its own novelty. Definitions are otherwise identical, so values
-for undated (year = corpus year) papers equal those in shaky_foundations measures_v4 / prescience_v2.
+for undated (year = corpus year) papers equal those in big_four measures_v4 / prescience_v2.
 
   cd, n_i, n_j, n_k  CD disruption over citers dated in [year, year + window] (n_i + n_j = citers)
   novel_pair_frac    share of the paper's concept pairs (f20000) not used by any paper dated before `year`

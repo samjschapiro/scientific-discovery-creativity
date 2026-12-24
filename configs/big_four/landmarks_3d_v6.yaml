@@ -1,0 +1,24 @@
+# 3-D figure (report Figure 1): landmark papers on surprise, convergence and disruption, coloured by impact. Every
+# named landmark is at the 98.8th-100th impact percentile, so the colour range is narrowed to [0.98, 1].
+# v6: factors_v9 (all OpenAlex CS 2010-2019); axes F4 Convergence, F2 Surprise, F1 Disruption (height); colour F3 Impact.
+output_dir: data/big_four/landmarks_3d_v6
+landmark_scores_path: data/big_four/taxonomy_figures_v8/landmark_scores.csv
+notable_scores_path: data/big_four/factor_case_studies_v6/scores_notable.parquet
+axes:
+  x: {landmark_col: F4_pct, notable_col: Convergence, label: "Convergence"}
+  y: {landmark_col: F2_pct, notable_col: Surprise, label: "Surprise"}
+  z: {landmark_col: F1_pct, notable_col: Disruption, label: "Disruption"}
+color:                   # 4th dimension, landmarks only
+  landmark_col: F3_pct
+  label: "Impact, percentile"
+  range: [0.98, 1.0]     # all named landmarks lie here; a 0-1 scale would make them one colour
+  cmap: Blues            # sequential: light = lower, dark = higher
+  ticks: [0.98, 0.99, 1.0]
+view: {elev: 22, azim: -58}
+camera_eye: {x: 1.0, y: -1.6, z: 0.75}
+label_offsets: {VAE: [-0.03, 0.0, 0.035], ResNet: [0.03, 0.0, 0.035], Adam: [-0.02, 0.0, 0.035]}
+plotly_cdn: https://cdn.plot.ly/plotly-2.35.2.min.js
+named_only: true          # 2,262 landmarks in the full corpus: only the ten named ones are drawn; the rest sit in the grey context
+landmark_legend: "named landmark"
+context_hover: false      # grey context points carry no tooltip; only named landmarks do
+accent: {landmark_scale: 1.6, context_opacity: 0.25, bold_labels: true}

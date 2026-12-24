@@ -1,0 +1,16 @@
+output_dir: data/big_four/approach_schematic_v1
+# Schematic of the approach for the one-pager (Yoed's comment): metrics -> within-year ranks -> factor analysis -> 4 dimensions.
+factors_dir: data/big_four/factors_v9
+measure_order: [cd5, fang_g, log_refs, l_surprise, l_prescience, novel_pair_frac, l_emergence, fang_f, log_citers5, size_H1, size_H0]
+n_papers: "3.26 M"
+variance_explained: "59%"
+groups:
+  - {name: "Concepts at publication", glyph: pairs, metrics: ["New concept pairs (Wang et al. 2017)", "Surprise (Lockhart et al. 2026)"]}
+  - {name: "Place in the concept map", glyph: map, metrics: ["Gap closing (Luo & Evans 2026)", "Loop closing (Luo & Evans 2026)"]}
+  - {name: "Later citations and uptake", glyph: citations, metrics: ["Disruption index (Funk & Owen-Smith 2017)", "Generalization share (Fang & Evans 2025)", "Foundation share (Fang & Evans 2025)", "Prescience (Lockhart et al. 2026)", "Emergence (Lockhart et al. 2026)"]}
+  - {name: "Counts", glyph: counts, metrics: ["Citations, 5 y", "References"]}
+dimensions:   # order = loadings.csv columns F1..F4
+  - {name: Disruption, meaning: "Later work cites the paper\ninstead of the work it built on", example: "AlexNet, Adam"}
+  - {name: Surprise, meaning: "Its combination of concepts was\nunexpected to the field", example: "ResNet, batch normalisation"}
+  - {name: Impact, meaning: "It is cited, and later work\nbuilds on it", example: "GloVe, VGG"}
+  - {name: Convergence, meaning: "It closes a gap or loop in the\nfield's map of concepts", example: "Faster R-CNN, VAE"}

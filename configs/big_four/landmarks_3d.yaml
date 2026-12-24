@@ -1,0 +1,23 @@
+# 3-D figure: landmark papers on variation (x), selection (y) and dispersal (z, height).
+# Landmark percentiles from taxonomy_figures_v4; context = notable papers from factor_case_studies_v3 (both factors_v6).
+output_dir: data/big_four/landmarks_3d_v1
+landmark_scores_path: data/big_four/taxonomy_figures_v4/landmark_scores.csv
+notable_scores_path: data/big_four/factor_case_studies_v3/scores_notable.parquet
+axes:
+  x: {landmark_col: F2_pct, notable_col: Variation, label: "Variation (F2)"}
+  y: {landmark_col: F1_pct, notable_col: Selection, label: "Selection (F1)"}
+  z: {landmark_col: F3_pct, notable_col: Dispersal, label: "Dispersal (F3)"}
+view: {elev: 22, azim: -58}          # static figure (matplotlib)
+camera_eye: {x: 1.0, y: -1.6, z: 0.75}   # interactive figure's starting view (plotly), close to the static one
+label_offsets:           # label -> [dx, dy, dz] in percentile units; default [0, 0, 0.035] (centred above)
+  BLEU: [-0.03, 0, -0.01]
+  VAE: [0.03, 0, -0.01]
+  Bahdanau attention: [0.03, 0, 0.0]
+  BatchNorm: [0.03, 0, -0.05]
+  word2vec: [-0.03, 0, -0.02]
+  GANs: [-0.03, 0, -0.01]
+  Bagging: [0.03, 0, -0.01]
+  SIFT: [-0.03, 0, -0.01]
+  Faster R-CNN: [-0.02, 0, -0.08]
+  ResNet: [0.02, 0, -0.08]
+plotly_cdn: https://cdn.plot.ly/plotly-2.35.2.min.js

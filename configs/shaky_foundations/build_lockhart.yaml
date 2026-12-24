@@ -1,4 +1,0 @@
-# Jeff Lockhart's own prescience/surprise (OpenAlex concepts and journals) and emergence, joined to our papers.
-output_dir: data/shaky_foundations/lockhart_v1
-lockhart_raw_dir: data/shaky_foundations/lockhart_scores_raw
-measures_path: data/shaky_foundations/measures_v4/measures.parquet

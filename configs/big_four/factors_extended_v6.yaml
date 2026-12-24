@@ -1,0 +1,38 @@
+# Rerun on factors_v10 (prescience dropped).
+output_dir: data/big_four/factors_extended_v6
+# factors_v9 CS model plus the creativity metrics among the added measures (build_oa_cs_extra): Uzzi atypicality
+# (10th pct z) and conventionality (median z), Rao-Stirling diversity of references,
+# and patent citations (applied uptake). Other reception metrics excluded.
+measures_path: data/big_four/openalex_cs_v1/measures.parquet
+factors_dir: data/big_four/factors_v10
+factor_names: {F1: Disruption, F2: Surprise, F3: Impact, F4: Convergence}
+extra:
+  uzzi_z10: {path: data/big_four/openalex_cs_v1/extra_measures.parquet, column: uzzi_z10}
+  uzzi_zmed: {path: data/big_four/openalex_cs_v1/extra_measures.parquet, column: uzzi_zmed}
+  rs_refs: {path: data/big_four/openalex_cs_v1/extra_measures.parquet, column: rs_refs}
+  patent_cites: {path: data/big_four/openalex_cs_v1/extra_measures.parquet, column: patent_cites}
+ks: [4, 5, 6, 7, 8]
+new_factor_names: {New1: Epistemic location}
+parallel_n: 200000
+parallel_reps: 10
+seed: 0
+labels:
+  novel_pair_frac: New concept pairs
+  l_surprise: Surprise
+  l_emergence: Emergence
+  cd5: Disruption index
+  fang_g: Generalization share
+  log_refs: References
+  fang_f: Foundation share
+  log_citers5: Citations, 5 y
+  size_H0: Gap closing
+  size_H1: Loop closing
+  half_life: Durability (half-life)
+  sb_B: Sleeping beauty
+  ref_age_mean: Reference age (mean)
+  ref_age_cv: Reference age (spread)
+  uzzi_z10: Journal-pair typicality (10th pct)
+  uzzi_zmed: Journal-pair conventionality
+  rs_refs: Diversity of references
+  rs_citers: Diversity of citers
+  patent_cites: Patent citations

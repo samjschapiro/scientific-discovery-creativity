@@ -65,7 +65,7 @@ that matter, it lies elsewhere. Candidates are whether the field already agrees 
 
 ### 2.1 Foundations and limitations
 
-We use the gold set of foundation limitations (`configs/shaky_foundations/gold_limitations.yaml`). It covers
+We use the gold set of foundation limitations (`configs/big_four/gold_limitations.yaml`). It covers
 62 foundations from the 500 most-cited 2010–2019 papers in Lacuna, each with one or two limitations phrased
 the way a citing paper would state them, for example "self-attention has quadratic time and memory cost in
 sequence length". Excluding reviews and position papers leaves **54 foundations and 82 limitations**. The gold
@@ -144,7 +144,7 @@ accumulate citations.
 Confidence intervals come from 1,000 bootstrap resamples of whole foundations. Each paper counts once per
 foundation, with its most fix-like label.
 
-![Citation premium by label](../../../data/shaky_foundations/figures/fixer_impact_v2_premium_by_label.png)
+![Citation premium by label](../../../data/big_four/figures/fixer_impact_v2_premium_by_label.png)
 
 *Figure 1. Fixers are not more cited than other papers citing the same foundation. The x-axis shows each
 group's mean citation percentile minus that of all papers citing the same foundation in the same year, with
@@ -187,7 +187,7 @@ cutoff. It ranks foundations almost identically (Spearman 0.98 where both exist)
 the number of critics (ρ = 0.07 with log N). It also scores 458 of the top 500 foundations, against 190 under
 the old cutoff. We require at least 5 critics, which leaves 51 of the 54 gold foundations.
 
-![Fixer premium vs shakiness](../../../data/shaky_foundations/figures/fixer_impact_v2_dose.png)
+![Fixer premium vs shakiness](../../../data/big_four/figures/fixer_impact_v2_dose.png)
 
 *Figure 2. Fixers of foundations with scattered critiques do worse, but the evidence is weak. Each dot is a
 foundation: its fixers' mean citation premium over same-foundation citers (y) against its shakiness rank (x).
@@ -261,14 +261,14 @@ search.
 ## Reproduction
 
 ```bash
-bash scripts/shaky_foundations/fixer_candidates.sh   # candidates + 16 batches + judge prompt (~20 min, MPS)
+bash scripts/big_four/fixer_candidates.sh   # candidates + 16 batches + judge prompt (~20 min, MPS)
 # label batches/batch_NN.jsonl -> labels/batch_NN.jsonl (16 Claude subagents, prompt in judge_prompt.md)
-bash scripts/shaky_foundations/fixer_impact.sh       # validation, impact, dose analysis, figures
+bash scripts/big_four/fixer_impact.sh       # validation, impact, dose analysis, figures
 ```
 
-Outputs: `data/shaky_foundations/fixer_candidates_v1/` (candidates, batches, labels) and
-`data/shaky_foundations/fixer_impact_v2/` (`summary.txt`, `results.csv`, `per_foundation.csv`,
-`examples.csv`). Figures are in `data/shaky_foundations/figures/fixer_impact_v2_*`. Upstream inputs: Lacuna
+Outputs: `data/big_four/fixer_candidates_v1/` (candidates, batches, labels) and
+`data/big_four/fixer_impact_v2/` (`summary.txt`, `results.csv`, `per_foundation.csv`,
+`examples.csv`). Figures are in `data/big_four/figures/fixer_impact_v2_*`. Upstream inputs: Lacuna
 v2 package, the gold set, and the scale-up critique attributions
 (`scale_foundations_v2/hits.parquet`).
 

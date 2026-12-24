@@ -1,0 +1,12 @@
+output_dir: data/big_four/factors_v4
+measures_path: data/big_four/measures_v2/measures.parquet
+extra_measures_paths: [data/big_four/prescience_v1/prescience.parquet]
+
+# Taxonomy dimensions available so far (gap closing still missing). fang_e left out (= 1 - F - G);
+# v4: cd_nok replaces cd. Standard CD's rank here is ~(n_i - n_j) / n_k (n_k in the thousands), i.e. it tracks
+# citation volume; see factor_robustness for CD as a swap.
+# pm_distance left out (near-duplicate of DSI); novel_pair_frac = surprise at publication.
+measures: [cd_nok, fang_f, fang_g, dsi, novel_pair_frac, prescience, novel_pair_adoption, emergence, log_citers5, log_refs]
+parallel_reps: 20
+bootstrap_n: 300
+seed: 0

@@ -1,0 +1,18 @@
+output_dir: data/big_four/extra_measures_v2
+# v2: context surprise ranked within year x reference-count bin (raw version tracks reference count, rho .81).
+measures_path: data/big_four/openalex_fields_raw/measures.parquet
+fields_path: data/big_four/openalex_fields_raw/fields.parquet
+extra_paths:
+  - data/big_four/openalex_fields_extra/team.parquet
+  - data/big_four/openalex_fields_extra/context.parquet
+pooled_loadings_path: data/big_four/cross_field_rigor_v2/pooled_loadings.csv
+fields: [art, biology, business, chemistry, computer_science, economics, engineering, environmental_science, geography,
+         geology, history, materials_science, mathematics, medicine, philosophy, physics, political_science,
+         psychology, sociology]
+years: [1993, 2019]
+sample_per_field: 100000
+seed: 0
+candidates: [context_surprise_adj, context_surprise_s_adj]
+adjust_for_refs: [context_surprise, context_surprise_s]
+ref_bins: 20
+covariates: [log_team]

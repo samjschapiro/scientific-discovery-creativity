@@ -1,0 +1,13 @@
+output_dir: data/big_four/metrics14_v1
+# All 14 metrics per (work, field), 19 fields, 1993-2019: the ten original plus context surprise, Uzzi novelty
+# (both within field-year x reference-count vigintile), Sourati & Evans expert coverage, delayed recognition.
+measures_path: data/big_four/openalex_fields_raw/measures.parquet
+fields_path: data/big_four/openalex_fields_raw/fields.parquet
+extra_path: data/big_four/openalex_fields_extra/extra_measures.parquet
+uzzi_path: data/big_four/openalex_fields_extra/uzzi.parquet
+sourati_path: data/big_four/openalex_fields_extra/sourati.parquet
+years: [1993, 2019]
+ref_bins: 20
+fields: [art, biology, business, chemistry, computer_science, economics, engineering, environmental_science, geography,
+         geology, history, materials_science, mathematics, medicine, philosophy, physics, political_science,
+         psychology, sociology]

@@ -1,10 +1,10 @@
-# Test-of-time awards vs the four creativity dimensions (factor sample, shaky_foundations factors_v6).
+# Test-of-time awards vs the four creativity dimensions (factor sample, big_four factors_v6).
 output_dir: data/peer_review/test_of_time_v1
 awards_path: data/peer_review/test_of_time_raw/awards.csv     # compiled from official award pages (source_url per row)
 lacuna_dir: data/lacuna-recombination-2026-11-06-v2
-factor_papers_path: data/shaky_foundations/eclipse_scan_v3/papers.parquet   # factor percentiles + in_factor_sample
-measures_path: data/shaky_foundations/measures_v4/measures.parquet
-prescience_path: data/shaky_foundations/prescience_v2/prescience.parquet
+factor_papers_path: data/big_four/eclipse_scan_v3/papers.parquet   # factor percentiles + in_factor_sample
+measures_path: data/big_four/measures_v4/measures.parquet
+prescience_path: data/big_four/prescience_v2/prescience.parquet
 factor_names: [Selection, Variation, Dispersal, Consolidation]
 measures: [novel_pair_adoption, emergence, prescience, novel_pair_frac, dsi, cd_nok, fang_g, log_refs, fang_f, log_citers5]
 measure_labels:

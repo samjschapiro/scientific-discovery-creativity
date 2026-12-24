@@ -1,0 +1,48 @@
+# The taxonomy with established metrics only: drops our own measures (new pairs later adopted, emergence).
+# Same script as divergent_convergent; factors named by congruence with the published four (factors_v6).
+output_dir: data/big_four/established_only_v1
+measures_path: data/big_four/measures_v4/measures.parquet
+extra_measures_paths: [data/big_four/prescience_v2/prescience.parquet]
+convergence_path: data/big_four/convergence_v1/convergence.parquet
+holes_papers_path: data/big_four/hole_fillers_v1/papers.parquet   # Luo & Evans hole filling, CS 2010-19
+factors_dir: data/big_four/factors_v6
+fields_path: data/big_four/openalex_fields_v2/fields.parquet
+cs_field: Computer Science
+
+specs:
+  - name: established
+    title: "a  Established metrics (8)"
+    sample: all
+    measures: [novel_pair_frac, dsi, prescience, cd_nok, fang_g, log_refs, fang_f, log_citers5]
+  - name: established_atypicality
+    title: "b  Plus atypicality (9)"
+    sample: all
+    measures: [novel_pair_frac, dsi, atypicality, prescience, cd_nok, fang_g, log_refs, fang_f, log_citers5]
+  - name: established_no_control
+    title: "c  Without the reference-count control (7)"
+    sample: all
+    measures: [novel_pair_frac, dsi, prescience, cd_nok, fang_g, fang_f, log_citers5]
+
+measure_labels:
+  novel_pair_adoption: "New pairs later adopted"
+  emergence: "Emergence"
+  prescience: "Prescience"
+  cd_nok: "Disruption"
+  fang_g: "Generalization"
+  log_refs: "References"
+  fang_f: "Foundation"
+  log_citers5: "Citations (5 y)"
+  novel_pair_frac: "New concept pairs"
+  dsi: "Semantic spread (DSI)"
+  pm_distance: "Problem–method distance"
+  atypicality: "Atypical pairs (low PMI tail)"
+  remote_new_frac: "New pairs, remote (divergent)"
+  expected_new_frac: "New pairs, expected (convergent)"
+  new_sim: "Closeness of new pairs"
+  size_H0: "Fills a gap (H0, Luo & Evans)"
+  size_H1: "Fills a loop (H1, Luo & Evans)"
+new_factor_names:   # top-loading measure -> [factor name, measure that must load positively]
+  prescience: [Prescience, prescience]
+  atypicality: [Atypicality, atypicality]
+parallel_n: 30
+seed: 0

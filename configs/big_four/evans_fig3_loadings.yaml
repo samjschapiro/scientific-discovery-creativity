@@ -1,0 +1,24 @@
+output_dir: data/big_four/evans_fig3_loadings_v1
+# Paper Figure 3 in Evans house style: pooled loadings of the ten metrics, with each field's loadings as dots.
+measures_path: data/big_four/openalex_fields_raw/measures.parquet
+fields_path: data/big_four/openalex_fields_raw/fields.parquet
+pooled_loadings_path: data/big_four/cross_field_rigor_v2/pooled_loadings.csv
+fields: [art, biology, business, chemistry, computer_science, economics, engineering, environmental_science, geography,
+         geology, history, materials_science, mathematics, medicine, philosophy, physics, political_science,
+         psychology, sociology]
+years: [1993, 2019]
+sample_per_field: 300000
+seed: 0
+strong: 0.4
+font: Gill Sans
+metric_labels:
+  cd5: "CD index (Funk & Owen-Smith 2017)"
+  fang_g: "Generalization share (Fang & Evans 2026)"
+  log_refs: "Number of references"
+  l_surprise: "Surprise (Lockhart et al. 2026)"
+  novel_pair_frac: "New concept pairs (Wang et al. 2017)"
+  l_emergence: "Emergence (Lockhart et al. 2026)"
+  fang_f: "Foundation share (Fang & Evans 2026)"
+  log_citers5: "Citations, 5 years"
+  size_H0: "Gap closing (Luo & Evans 2026)"
+  size_H1: "Loop closing (Luo & Evans 2026)"

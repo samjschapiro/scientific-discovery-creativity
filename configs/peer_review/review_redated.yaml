@@ -4,8 +4,8 @@ redate_dir: data/peer_review/redate_measures_v1
 link_dir: data/peer_review/link_iclr_v1
 db_path: data/peer_review/iclr_database_raw/cs_conf_release.db
 lacuna_dir: data/lacuna-recombination-2026-11-06-v2
-ref_measures_path: data/shaky_foundations/measures_v4/measures.parquet     # reference population 1990-2019
-ref_prescience_path: data/shaky_foundations/prescience_v2/prescience.parquet
+ref_measures_path: data/big_four/measures_v4/measures.parquet     # reference population 1990-2019
+ref_prescience_path: data/big_four/prescience_v2/prescience.parquet
 factor_names: [Selection, Variation, Dispersal, Consolidation]
 composites:
   Selection: [novel_pair_adoption, emergence, prescience]
