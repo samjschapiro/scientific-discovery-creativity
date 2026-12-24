@@ -1,0 +1,29 @@
+# Agents4Science 2025: papers written by AI systems, for placing on the surprise-convergence plane.
+output_dir: data/big_four/agents4science_v1
+invitation: Agents4Science/2025/Conference/-/Submission
+venue_status:
+  Agents4Science/2025/Conference: accepted
+  Agents4Science/2025/Conference/Rejected_Submission: rejected
+  Agents4Science/2025/Conference/Desk_Rejected_Submission: desk_rejected
+  Agents4Science/2025/Conference/Withdrawn_Submission: withdrawn
+# From https://agents4science.stanford.edu/accepted-papers.html (OpenReview records only accept / reject).
+outstanding:
+  - "Simulating Two-Sided Job Marketplaces with AI Agents"
+  - "The Impact of Reduced Towing Fees on Vehicle Redemption Rates for Low-Income Individuals: Evidence from San Francisco's 2020 Policy"
+  - "BadScientist: Can a Research Agent Write Convincing but Unsound Papers that Fool LLM Reviewers?"
+spotlight:
+  - "Echo: A multi-agent AI system for patient-centered pharmacovigilance"
+  - "Multi-target Parallel Drug Discovery with Multi-agent Orchestration"
+  - "PsySpace: Simulating Emergent Psychological Dynamics in Long-Duration Space Missions using Multi-Agent LLMs"
+  # The site gives the subtitle "A Bond Graph-Based Method for Self-Correcting Model Reduction in Autonomous Scientific
+  # Discovery"; the only accepted "Thermodynamic Guardrails" paper on OpenReview has this title.
+  - "Thermodynamic Guardrails: Real-Time Monitoring of Physical Consistency in Stochastic Biochemical Models"
+  - "Visible Yet Unreadable: A Systematic Blind Spot of Vision–Language Models Across Writing Systems"
+  - "LLM-Driven Discovery of High-Entropy Catalysts via Retrieval-Augmented Generation"
+  - "Simulating Strategic Reasoning: A Digital Twin Approach to AI Advisors in Decision-Making"
+  - "MechSci: Scaling Clinical Science via Mechanistic Interpretability of Multimodal Medical Foundation Models"
+  - "Diverse Inference for Solving ARC at a Human Level"
+  - "Reasoning Models Outperform Standard Language Models in De Novo Protein Design"
+pdf_dir: data/big_four/agents4science_pdfs
+pdf_pause_s: 3
+rating_field: overall   # the review form's overall score
