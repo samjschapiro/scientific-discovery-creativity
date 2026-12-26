@@ -1,9 +1,11 @@
 """Paper Figure 3 (Evans house style): ten metrics load on four dimensions, the same way in every field.
 
-One panel per dimension. Bars: pooled varimax loadings (equal-weight pool of 19 fields, cross_field_rigor's
+(a) One panel per dimension. Bars: pooled varimax loadings (equal-weight pool of 19 fields, cross_field_rigor's
 pooled_loadings.csv); a bar is in the dimension's colour where |loading| >= `strong`, grey otherwise. Dots: the same
 loading fitted in each field separately (random `sample_per_field` papers, within-field-year percentiles, four
 varimax factors aligned to the pooled solution with cross_field_rigor.align).
+(b) Optional (`meta_dir`, from meta_factors.py): loadings of the four named dimensions on two meta-factors (two varimax
+components of the scale-score correlations), pooled bars and each field's fit as dots, sign-aligned to the pooled.
 
     uv run python src/big_four/scripts/evans_fig3_loadings.py configs/big_four/evans_fig3_loadings.yaml
 """
@@ -60,7 +62,30 @@ def main():
     else:
         per = per_field(config, cols, P, dims)
     per.write_csv(out / "field_loadings.csv")
-    plot(config, out, cols, P, dims, colors, titles, per)
+    meta = meta_loadings(config["meta_dir"]) if "meta_dir" in config else None
+    plot(config, out, cols, P, dims, colors, titles, per, meta)
+
+
+META_NAMES = ["Utility", "Novelty"]
+META_ROWS = ["Disruption", "Impact", "Surprise", "Convergence"]
+
+
+def meta_loadings(meta_dir):
+    """Pooled (4 x 2) route-1 meta loadings and per-field loadings {field: 4 x 2}, rows in META_ROWS order."""
+    from src.big_four.scripts.meta_factors import two_components
+    m = pl.read_csv(Path(meta_dir) / "meta_loadings.csv")
+    names = m["factor"].to_list()
+    pooled = m.select("route1_meta1", "route1_meta2").to_numpy()[[names.index(r) for r in META_ROWS]]
+    fr = pl.read_csv(Path(meta_dir) / "field_scale_corr.csv")
+    fields = {}
+    for f in fr["field"].unique(maintain_order=True):
+        R = np.eye(4)
+        for row in fr.filter(pl.col("field") == f).iter_rows(named=True):
+            if row["a"] in META_ROWS and row["b"] in META_ROWS:
+                i, j = META_ROWS.index(row["a"]), META_ROWS.index(row["b"])
+                R[i, j] = R[j, i] = row["r"]
+        fields[f] = align(pooled, two_components(R)[0])[0]
+    return pooled, fields
 
 
 def per_field(config, cols, P, dims):
@@ -81,7 +106,7 @@ def per_field(config, cols, P, dims):
     return pl.DataFrame(rows)
 
 
-def plot(config, out, cols, P, dims, colors, titles, per):
+def plot(config, out, cols, P, dims, colors, titles, per, meta=None):
 
     # metric order: grouped by the dimension each loads on most, strongest first
     dim_of = {m: dims[int(np.argmax(np.abs(P[i])))] for i, m in enumerate(cols)}
@@ -89,8 +114,11 @@ def plot(config, out, cols, P, dims, colors, titles, per):
                                                  key=lambda m: -abs(P[cols.index(m), dims.index(dname)]))]
 
     evans_style(config.get("font", "Gill Sans"))
-    fig, axes = plt.subplots(1, len(dims), figsize=(183 * MM, (52 + 4.2 * len(cols)) * MM), sharey=True)
-    fig.subplots_adjust(left=0.41, right=0.985, bottom=0.13, top=0.9, wspace=0.2)
+    ha = (52 + 4.2 * len(cols)) * MM                                # height of panel a
+    hb = 40 * MM if meta is not None else 0                          # extra height for panel b
+    H = ha + hb
+    fig, axes = plt.subplots(1, len(dims), figsize=(183 * MM, H), sharey=True)
+    fig.subplots_adjust(left=0.41, right=0.985, bottom=(0.13 * ha + hb) / H, top=1 - 0.1 * ha / H, wspace=0.2)
     ys = np.arange(len(order))
     for j, (ax, dname) in enumerate(zip(axes, dims)):
         for k, m in enumerate(order):
@@ -114,11 +142,46 @@ def plot(config, out, cols, P, dims, colors, titles, per):
             ax.axhline(k0 - 0.5, color="#e2e2e2", lw=0.5, zorder=0)
     axes[0].set_yticks(ys, [config["metric_labels"][m] for m in order], fontsize=6.4)
     axes[0].invert_yaxis()
-    fig.text(0.645, 0.045, "Loading", ha="center", fontsize=8)
+    fig.text(0.645, (0.045 * ha + hb) / H, "Loading", ha="center", fontsize=8)
+    if meta is not None:
+        panel_letter(fig, 0.01, 1 - 0.02 * ha / H, "a")
+        plot_meta(fig, axes, meta, colors, H, hb)
     save_camera_ready(fig, out, "loadings", font_scale=config.get("font_scale", 1.0),
                       paper_figure=config.get("paper_figure"))
     print(f"done -> {out}")
     print(pl.DataFrame({"measure": cols, **{d: P[:, j] for j, d in enumerate(dims)}}).with_columns(pl.col(dims).round(2)))
+
+
+def plot_meta(fig, axes, meta, colors, H, hb):
+    """Panel b under the first two columns of panel a: loadings of the four named dimensions on Utility and Novelty."""
+    pooled, fields = meta
+    panel_letter(fig, 0.01, (hb - 2 * MM) / H, "b")
+    bottom, top = (11 * MM) / H, (hb - 9 * MM) / H
+    for j, src in enumerate(axes[:2]):
+        x0, w = src.get_position().x0, src.get_position().width
+        ax = fig.add_axes([x0, bottom, w, top - bottom])
+        for k, d in enumerate(META_ROWS):
+            v = pooled[k, j]
+            ax.barh(k, v, height=0.68, color=colors[d] if abs(v) >= 0.4 else "#d4d4d4", lw=0)
+            fv = np.array([L[k, j] for L in fields.values()])
+            ax.scatter(fv, np.full_like(fv, k) + np.linspace(-0.22, 0.22, len(fv)), s=2.2, color=INK, alpha=0.55,
+                       lw=0, zorder=3)
+        ax.axvline(0, color=INK, lw=0.6)
+        ax.set_xlim(-1.0, 1.0)
+        ax.set_xticks([-1, 0, 1])
+        ax.set_xticklabels(["−1", "0", "1"])
+        ax.set_ylim(len(META_ROWS) - 0.5, -0.5)
+        ax.set_title(META_NAMES[j], color=INK, pad=5)
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        if j == 0:
+            ax.set_yticks(range(len(META_ROWS)), META_ROWS, fontsize=6.4)
+            for t, d in zip(ax.get_yticklabels(), META_ROWS):
+                t.set_color(colors[d])
+        else:
+            ax.set_yticks([])
+    fig.text((axes[0].get_position().x0 + axes[1].get_position().x1) / 2, 2.5 * MM / H, "Loading on meta-factor",
+             ha="center", fontsize=8)
 
 
 if __name__ == "__main__":
