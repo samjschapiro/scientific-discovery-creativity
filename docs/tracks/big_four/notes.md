@@ -119,3 +119,18 @@ All figures for this track are written to `data/big_four/figures/`, named
 - **Data on Midway:** lab S2AG Dec 2024 snapshot `/project/jevans/S2AG_Dec_2024_snapshot/`: `citations/` (217
   gzip JSONL named .zip, with contexts and intents); `citations_parquet/` has only the id pairs; `papers.parquet`
   externalids carry DOI and MAG. Public ODC-BY data downloaded by a lab member.
+
+## Framing: two qualities of novelty, two qualities of usefulness (2026-12-26)
+
+Creativity is usually defined as novelty plus usefulness. The four factors split each into two independent qualities:
+
+| | quality A | quality B |
+|---|---|---|
+| **Novelty** | Surprise: unexpected given prior content (new pairs, content surprise, emergence, low accessibility) | Convergence: anticipated by the field's structure, fills a visible hole (gap and loop closing) |
+| **Usefulness** | Impact: how much a paper is used (citations, foundation share, early not delayed) | Portability: how far it travels beyond its original context (CD index, generalization share) |
+
+- Citations load negatively on Portability (-.30): the most portable papers are not the most cited.
+- Imperfections: atypical combinations (Uzzi) loads on Impact (.46) rather than Surprise; content surprise has a
+  secondary .32 on Convergence (the one bridge between the novelty factors).
+- Awards through this lens: prizes reward one quality of each (Surprise, Impact) and ignore or penalize the other
+  (Convergence at chance, Portability OR .71), i.e. the infrastructural qualities go unrecognized.

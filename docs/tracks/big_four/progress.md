@@ -1117,3 +1117,8 @@ factors_v9 settings refit in each of 19 fields × 4 eras (all 1993–2019, 1993�
 - Award medians (award_profile_v3, D/S/I/C): CS best 21/72/80/48 (gap 2.97x), test-of-time 16/70/92/48 (3.19x), Cozzarelli 35/60/95/46 (1.53x), Nobel 24/80/99/56 (1.68x).
 - Google Doc: all captions written (Table 1 with linked sources); abstract and outline rebuilt around "Does science reward the work that makes its breakthroughs possible?". Framing kept descriptive: surprise is what winners share; disruption tracks tool use and awards rarely go to it; winners include gap openers and closers.
 - Next: Overleaf project in Nature format from the doc; re-point site images to numbered files.
+
+## 2026-12-26 — Meta-factors above the Big Four (meta_factors_v1)
+- Analogue of Stability/Plasticity. Scale-score correlations (pooled, 19 fields): Portability-Impact -.19 (all 19 fields -.16 to -.24), Surprise-Convergence +.13 (18/19 fields positive, .07-.20; environmental science -.04); all other pairs |r| <= .04.
+- Two varimax components of the four scales: Surprise .75 + Convergence .75 (novelty), Portability .77 vs Impact -.77 (usefulness, bipolar). Same with promax phi and a direct k=2 fit of the 14 metrics.
+- Weak: eigenvalues 1.20 and 1.12 (1.0 = no structure); far weaker than the Big Five's meta-factors. Matches the novelty/usefulness framing in notes.md.

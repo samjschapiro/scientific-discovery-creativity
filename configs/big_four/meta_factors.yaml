@@ -1,0 +1,16 @@
+output_dir: data/big_four/meta_factors_v1
+# Higher-order factors above the Big Four (analogue of Stability/Plasticity above the Big Five). Scales use each factor's
+# marker metrics from pooled14_v4_k5 (|loading| >= .4); "-" reverses a metric. Disruption = Portability (display name).
+metrics_path: data/big_four/metrics14_v1/metrics14.parquet
+pooled_loadings_path: data/big_four/pooled14_v4_k5/pooled_loadings.csv
+fields: [art, biology, business, chemistry, computer_science, economics, engineering, environmental_science, geography,
+         geology, history, materials_science, mathematics, medicine, philosophy, physics, political_science,
+         psychology, sociology]
+per_field: 100000
+seed: 0
+scales:
+  Disruption: [cd5, fang_g]
+  Surprise: [novel_pair_frac, l_surprise, l_emergence, -expert_coverage]
+  Impact: [fang_f, log_citers5, uzzi_novelty, -delayed_recognition]
+  Convergence: [size_H0, size_H1]
+  Reference-list: [log_refs, context_surprise]
